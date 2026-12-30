@@ -144,6 +144,46 @@
     },
   };
 
+  const ERROR_TAG_CATALOG = {
+    concept: '觀念斷鏈',
+    approach: '不會破題',
+    condition: '漏看條件／定義域',
+    calc: '計算粗心',
+    multi_trap: '多選陷阱',
+  };
+
+  const MATH_TRACK_PROFILES = {
+    all: {
+      label: '全部通用',
+      short: '全部',
+      guardrail: '',
+    },
+    mathA: {
+      label: '學測 數A（高一二必修・理工／商管進階）',
+      short: '數A',
+      guardrail:
+        '請嚴格限制在「台灣 108 課綱學測數A」範圍內解題（可使用平面與空間向量、外積、三角和角／疊合、二階矩陣線性變換、條件機率與數據分析）；**絕對禁止超綱使用微積分（導數／定積分）、羅必達法則、複數極式或圓錐曲線標準式！**',
+    },
+    mathB: {
+      label: '學測 數B（高一二必修・人文社會與生活情境）',
+      short: '數B',
+      guardrail:
+        '請嚴格限制在「台灣 108 課綱學測數B」範圍內解題（聚焦三角週期現象、指對數按比例成長、平面向量、球面經緯度／圓錐截痕與單點透視、轉移矩陣與條件機率）；**絕對禁止超綱使用三角和角／疊合、空間向量外積、空間平面方程式、線性變換矩陣或任何微積分！**',
+    },
+    mathJia: {
+      label: '分科測驗 數甲（高三理工選修）',
+      short: '數甲',
+      guardrail:
+        '請對齊「台灣 108 課綱分科數甲」理工選修深度（可使用數列／函數極限、多項式與三角微積分、複數極式與棣美弗定理、空間幾何、圓錐曲線與機率分布），引導時兼顧幾何直覺與嚴謹推導！',
+    },
+    mathYi: {
+      label: '分科測驗 數乙（高三商管財經選修）',
+      short: '數乙',
+      guardrail:
+        '請嚴格限制在「台灣 108 課綱分科數乙」商管財經選修範圍內（聚焦極限、多項式函數微積分與最佳化、機率分布與決策模型）；**絕對禁止超綱使用三角函數微積分、空間向量外積、複數極式或圓錐曲線標準式！**',
+    },
+  };
+
   // --------------------------------------------------------------------------
   // State
   // --------------------------------------------------------------------------
@@ -176,10 +216,14 @@
     activeSampleKind: null,
     mistakes: [],
     nbFilter: 'all',
+    nbErrorFilter: 'all',
+    draftErrorTags: [],
     promptConfig: {
       subject: 'auto',
       aiTarget: 'gemini',
       grade: 'g11',
+      mathTrack: 'all',
+      solveMode: 'guide',
       topic: 'auto',
       guidance: 'strict',
       animMode: 'steplock',
@@ -187,8 +231,10 @@
       interactiveAnim: true,
       noSpoilerAnim: true,
       bonusQuiz: true,
+      rubricCheck: true,
       voiceReadAloud: false,
       knowledgeItems: ['prereq', 'formula', 'glossary', 'warmup'],
+      selectedOptions: [],
       confusedPart: '',
       wantToKnow: '',
       linkedMathWord: null,
@@ -228,6 +274,7 @@
     changePhotoBtn: document.getElementById('changePhotoBtn'),
 
     editorShell: document.getElementById('editorShell'),
+    debugEditorHint: document.getElementById('debugEditorHint'),
     editorCanvas: document.getElementById('editorCanvas'),
     canvasWrapper: document.getElementById('canvasWrapper'),
     cropOverlay: document.getElementById('cropOverlay'),
@@ -266,6 +313,7 @@
     nextCropFromSheetBtn: document.getElementById('nextCropFromSheetBtn'),
 
     imageMeta: document.getElementById('imageMeta'),
+    saveErrorTagBar: document.getElementById('saveErrorTagBar'),
     readSampleBtn: document.getElementById('readSampleBtn'),
     saveMistakeBtn: document.getElementById('saveMistakeBtn'),
     copyImageBtn: document.getElementById('copyImageBtn'),
@@ -276,21 +324,34 @@
     simpleModeDesc: document.getElementById('simpleModeDesc'),
     toggleSimpleModeBtn: document.getElementById('toggleSimpleModeBtn'),
     advancedSettingsGroup: document.getElementById('advancedSettingsGroup'),
+    prefsSummaryBar: document.getElementById('prefsSummaryBar'),
+    prefsSummaryChips: document.getElementById('prefsSummaryChips'),
+    togglePrefsDrawerBtn: document.getElementById('togglePrefsDrawerBtn'),
+    prefsDrawerBody: document.getElementById('prefsDrawerBody'),
 
     topicSelect: document.getElementById('topicSelect'),
     topicChips: document.getElementById('topicChips'),
+    mathTrackBar: document.getElementById('mathTrackBar'),
     guidanceSelect: document.getElementById('guidanceSelect'),
     guidanceChips: document.getElementById('guidanceChips'),
     toggleInteractiveAnim: document.getElementById('toggleInteractiveAnim'),
     toggleNoSpoilerAnim: document.getElementById('toggleNoSpoilerAnim'),
     toggleBonusQuiz: document.getElementById('toggleBonusQuiz'),
+    toggleRubricCheck: document.getElementById('toggleRubricCheck'),
     toggleVoiceReadAloud: document.getElementById('toggleVoiceReadAloud'),
     knowledgeChips: document.getElementById('knowledgeChips'),
+    multiOptPills: document.getElementById('multiOptPills'),
+    clearMultiOptBtn: document.getElementById('clearMultiOptBtn'),
+    mathSymbolBar: document.getElementById('mathSymbolBar'),
+    mathSymTabs: document.getElementById('mathSymTabs'),
+    mathSymKeys: document.getElementById('mathSymKeys'),
     confusedPartInput: document.getElementById('confusedPartInput'),
     wantToKnowInput: document.getElementById('wantToKnowInput'),
     voiceConfusedBtn: document.getElementById('voiceConfusedBtn'),
     voiceWantBtn: document.getElementById('voiceWantBtn'),
     clearInquiryBtn: document.getElementById('clearInquiryBtn'),
+    promptOutputCard: document.getElementById('promptOutputCard'),
+    togglePromptPreviewBtn: document.getElementById('togglePromptPreviewBtn'),
     promptDensityToggle: document.getElementById('promptDensityToggle'),
     promptPreview: document.getElementById('promptPreview'),
     promptCharCount: document.getElementById('promptCharCount'),
@@ -298,6 +359,7 @@
     copyPromptBtn: document.getElementById('copyPromptBtn'),
     launchGeminiBtn: document.getElementById('launchGeminiBtn'),
     launchChatgptBtn: document.getElementById('launchChatgptBtn'),
+    quickFixCanvasBtn: document.getElementById('quickFixCanvasBtn'),
     sharePresetBtn: document.getElementById('sharePresetBtn'),
 
     cameraModal: document.getElementById('cameraModal'),
@@ -323,17 +385,32 @@
     notebookTotalText: document.getElementById('notebookTotalText'),
     notebookMasteredText: document.getElementById('notebookMasteredText'),
     printMistakesBtn: document.getElementById('printMistakesBtn'),
+    printHideNotesChk: document.getElementById('printHideNotesChk'),
+    notebookTopErrorsBar: document.getElementById('notebookTopErrorsBar'),
+    notebookTopErrorsChips: document.getElementById('notebookTopErrorsChips'),
     notebookFilters: document.getElementById('notebookFilters'),
+    nbDueCountBadge: document.getElementById('nbDueCountBadge'),
+    notebookErrorFilters: document.getElementById('notebookErrorFilters'),
     notebookEmptyState: document.getElementById('notebookEmptyState'),
     notebookGrid: document.getElementById('notebookGrid'),
+    exportMistakesBtn: document.getElementById('exportMistakesBtn'),
+    importMistakesBtn: document.getElementById('importMistakesBtn'),
+    importMistakesInput: document.getElementById('importMistakesInput'),
 
+    openQuickSearchBtn: document.getElementById('openQuickSearchBtn'),
     openMathWordsBtn: document.getElementById('openMathWordsBtn'),
     openMathWordsInlineBtn: document.getElementById('openMathWordsInlineBtn'),
     openMathTwinsInlineBtn: document.getElementById('openMathTwinsInlineBtn'),
+    openMathStrategyInlineBtn: document.getElementById('openMathStrategyInlineBtn'),
+    openScienceVisualInlineBtn: document.getElementById('openScienceVisualInlineBtn'),
     openMathWordsSmartMoreBtn: document.getElementById('openMathWordsSmartMoreBtn'),
     mathWordsModal: document.getElementById('mathWordsModal'),
     closeMathWordsBtn: document.getElementById('closeMathWordsBtn'),
     toggleMathTwinsBtn: document.getElementById('toggleMathTwinsBtn'),
+    globalConceptSearchBar: document.getElementById('globalConceptSearchBar'),
+    globalConceptSearchInput: document.getElementById('globalConceptSearchInput'),
+    globalConceptSearchClear: document.getElementById('globalConceptSearchClear'),
+    globalConceptSearchResults: document.getElementById('globalConceptSearchResults'),
     mathWordsModeTabs: document.getElementById('mathWordsModeTabs'),
     mathWordsOpenNewTabLink: document.getElementById('mathWordsOpenNewTabLink'),
     mathWordsLadderBar: document.getElementById('mathWordsLadderBar'),
@@ -343,6 +420,23 @@
     mathTwinsFilterGroup: document.getElementById('mathTwinsFilterGroup'),
     backToMathWordsIframeBtn: document.getElementById('backToMathWordsIframeBtn'),
     mathTwinsGrid: document.getElementById('mathTwinsGrid'),
+    mathWordsStrategyView: document.getElementById('mathWordsStrategyView'),
+    mathStrategyFilterGroup: document.getElementById('mathStrategyFilterGroup'),
+    backFromStrategyBtn: document.getElementById('backFromStrategyBtn'),
+    mathStrategyGrid: document.getElementById('mathStrategyGrid'),
+    mathWordsScienceView: document.getElementById('mathWordsScienceView'),
+    scienceFilterGroup: document.getElementById('scienceFilterGroup'),
+    backFromScienceBtn: document.getElementById('backFromScienceBtn'),
+    scienceUnitGrid: document.getElementById('scienceUnitGrid'),
+    scienceStageCard: document.getElementById('scienceStageCard'),
+    scienceStageBadge: document.getElementById('scienceStageBadge'),
+    scienceStageTitle: document.getElementById('scienceStageTitle'),
+    scienceSendGeminiBtn: document.getElementById('scienceSendGeminiBtn'),
+    scienceSvgBox: document.getElementById('scienceSvgBox'),
+    scienceReadout: document.getElementById('scienceReadout'),
+    scienceControls: document.getElementById('scienceControls'),
+    scienceSummary: document.getElementById('scienceSummary'),
+    scienceMiscon: document.getElementById('scienceMiscon'),
     mathWordsIframeWrap: document.getElementById('mathWordsIframeWrap'),
     shMathWordsFrame: document.getElementById('shMathWordsFrame'),
     jhMathWordsFrame: document.getElementById('jhMathWordsFrame'),
@@ -366,14 +460,26 @@
     toolDemoHighlight: document.getElementById('toolDemoHighlight'),
     toolDemoMask: document.getElementById('toolDemoMask'),
     drawToolVoiceBtn: document.getElementById('drawToolVoiceBtn'),
+    voiceMenuWrap: document.getElementById('voiceMenuWrap'),
+    voiceMenuBtn: document.getElementById('voiceMenuBtn'),
+    voiceMenuPopover: document.getElementById('voiceMenuPopover'),
     flowSpeakBtn: document.getElementById('flowSpeakBtn'),
     welcomeVoiceBtn: document.getElementById('welcomeVoiceBtn'),
     autoVoiceCueBtn: document.getElementById('autoVoiceCueBtn'),
     bgmToggleBtn: document.getElementById('bgmToggleBtn'),
+    studyTimerWidget: document.getElementById('studyTimerWidget'),
+    studyTimerToggleBtn: document.getElementById('studyTimerToggleBtn'),
+    studyTimerModeSelect: document.getElementById('studyTimerModeSelect'),
+    studyTimerResetBtn: document.getElementById('studyTimerResetBtn'),
     imagePanel: document.getElementById('imagePanel'),
     imagePanelBadge: document.getElementById('imagePanelBadge'),
     promptPanel: document.getElementById('promptPanel'),
     activeSubjectBadge: document.getElementById('activeSubjectBadge'),
+
+    mobileQuickDock: document.getElementById('mobileQuickDock'),
+    mobileDockSnapBtn: document.getElementById('mobileDockSnapBtn'),
+    mobileDockSearchBtn: document.getElementById('mobileDockSearchBtn'),
+    mobileDockGeminiBtn: document.getElementById('mobileDockGeminiBtn'),
 
     toast: document.getElementById('toast'),
   };
@@ -563,9 +669,160 @@
     };
   })();
 
+  // --------------------------------------------------------------------------
+  // P2: GSAT / AST Practice Timer & Focus Pomodoro (Pure Client-Side + Chime)
+  // --------------------------------------------------------------------------
+  const studyTimer = (() => {
+    let mode = 'stopwatch'; // 'stopwatch' | number (seconds countdown)
+    let running = false;
+    let elapsedSec = 0;
+    let remainSec = 0;
+    let intervalId = null;
+    let warned3 = false;
+    let warned5 = false;
+
+    function formatClock(totalSec) {
+      const s = Math.max(0, Math.floor(totalSec));
+      const hrs = Math.floor(s / 3600);
+      const mins = Math.floor((s % 3600) / 60);
+      const secs = s % 60;
+      const pad = (n) => String(n).padStart(2, '0');
+      return hrs > 0 ? `${hrs}:${pad(mins)}:${pad(secs)}` : `${pad(mins)}:${pad(secs)}`;
+    }
+
+    function playChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const c = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99];
+        notes.forEach((freq, idx) => {
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          const t = c.currentTime + idx * 0.16;
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.linearRampToValueAtTime(0.14, t + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(t);
+          osc.stop(t + 0.58);
+        });
+      } catch (_) {}
+    }
+
+    function render() {
+      if (!dom.studyTimerToggleBtn) return;
+      const displaySec = mode === 'stopwatch' ? elapsedSec : remainSec;
+      const prefix = running ? '⏸️' : mode === 1500 ? '🍅' : '⏱️';
+      dom.studyTimerToggleBtn.textContent = `${prefix} ${formatClock(displaySec)}`;
+      dom.studyTimerToggleBtn.setAttribute('aria-pressed', String(running));
+      if (dom.studyTimerWidget) {
+        dom.studyTimerWidget.classList.toggle('is-running', running);
+      }
+    }
+
+    function stopInterval() {
+      if (intervalId) {
+        clearInterval(intervalId);
+        intervalId = null;
+      }
+      running = false;
+    }
+
+    function tick() {
+      elapsedSec += 1;
+      if (mode === 'stopwatch') {
+        if (elapsedSec === 180 && !warned3) {
+          warned3 = true;
+          showToast('⏱️ 本題已作答 3 分鐘！卡關可先打開「🧭 破題決策樹」快速選招');
+        } else if (elapsedSec === 300 && !warned5) {
+          warned5 = true;
+          showToast('⏱️ 本題已作答 5 分鐘！建議切換「🔍 算式抓錯」拍手寫步驟讓 AI 抓漏');
+        }
+      } else {
+        remainSec = Math.max(0, remainSec - 1);
+        if (remainSec === 0) {
+          stopInterval();
+          playChime();
+          if (dom.studyTimerWidget) {
+            dom.studyTimerWidget.classList.add('is-alert');
+            setTimeout(() => dom.studyTimerWidget && dom.studyTimerWidget.classList.remove('is-alert'), 4000);
+          }
+          showToast(
+            mode === 1500
+              ? '🍅 25 分鐘番茄鐘完成！站起來休息 5 分鐘再繼續衝刺！'
+              : '🔔 計時時間到！檢視作答或將錯題存進錯題本吧！'
+          );
+        }
+      }
+      render();
+    }
+
+    return {
+      setMode(val) {
+        stopInterval();
+        elapsedSec = 0;
+        warned3 = false;
+        warned5 = false;
+        if (val === 'stopwatch') {
+          mode = 'stopwatch';
+          remainSec = 0;
+        } else {
+          const secs = Number(val) || 240;
+          mode = secs;
+          remainSec = secs;
+        }
+        if (dom.studyTimerWidget) dom.studyTimerWidget.classList.remove('is-alert');
+        render();
+      },
+      toggle() {
+        if (running) {
+          stopInterval();
+          render();
+          showToast(`⏸️ 已暫停計時（目前已用 ${formatClock(elapsedSec)}）`);
+          return;
+        }
+        if (mode !== 'stopwatch' && remainSec <= 0) {
+          remainSec = mode;
+          elapsedSec = 0;
+        }
+        running = true;
+        if (dom.studyTimerWidget) dom.studyTimerWidget.classList.remove('is-alert');
+        intervalId = setInterval(tick, 1000);
+        render();
+        if (mode === 1500) {
+          showToast('🍅 已啟動 25 分鐘番茄鐘！可搭配「🎹 讀書配樂」專注刷題');
+        } else if (mode === 'stopwatch') {
+          showToast('⏱️ 已開始單題刷題計時（3 分／5 分自動配速提醒，存錯題會自動記錄耗時）');
+        } else {
+          showToast(`⏱️ 已啟動 ${Math.round(mode / 60)} 分鐘實戰倒數！`);
+        }
+      },
+      reset() {
+        stopInterval();
+        elapsedSec = 0;
+        warned3 = false;
+        warned5 = false;
+        remainSec = mode === 'stopwatch' ? 0 : mode;
+        if (dom.studyTimerWidget) dom.studyTimerWidget.classList.remove('is-alert');
+        render();
+        showToast('↻ 計時器已歸零重設');
+      },
+      getSpentSeconds() {
+        return elapsedSec >= 5 ? elapsedSec : 0;
+      },
+      formatClock,
+      render,
+    };
+  })();
+
   const THEME_LABELS = {
     warm: '📘 學院藍白模式',
     mint: '🌿 護眼青瓷模式',
+    dark: '🌙 深夜刷題深色模式',
     contrast: '👁️ 高對比清晰模式',
   };
 
@@ -575,7 +832,7 @@
   // Color Management: Eye-Care Theme Switcher & Live Flow Cues
   // --------------------------------------------------------------------------
   function applyTheme(themeKey, notify = false) {
-    const valid = ['warm', 'mint', 'contrast'].includes(themeKey) ? themeKey : 'warm';
+    const valid = ['warm', 'mint', 'dark', 'contrast'].includes(themeKey) ? themeKey : 'warm';
     document.documentElement.dataset.theme = valid;
     if (dom.themeSwitcher) {
       dom.themeSwitcher.querySelectorAll('.theme-btn').forEach((btn) => {
@@ -1938,7 +2195,11 @@
     const cfg = state.promptConfig;
     const subj = SUBJECT_CATALOG[cfg.subject] || SUBJECT_CATALOG.auto;
     const isStepLock = cfg.animMode === 'steplock';
+    const isDebugMode = cfg.solveMode === 'debug';
     const isHighSchool = cfg.grade === 'highschool';
+    const chosenOpts = Array.isArray(cfg.selectedOptions)
+      ? [...cfg.selectedOptions].sort((a, b) => Number(a) - Number(b))
+      : [];
 
     const gradeProfiles = {
       g10: {
@@ -2023,8 +2284,39 @@
       activeVisualToolkit,
     ];
 
+    const trackKey = cfg.mathTrack || 'all';
+    const trackProf = MATH_TRACK_PROFILES[trackKey] || MATH_TRACK_PROFILES.all;
+    const applyTrackGuardrail = trackKey !== 'all' && (cfg.subject === 'math' || cfg.subject === 'auto') && !!trackProf.guardrail;
+
     if (cfg.promptDensity === 'compact') {
-      return buildCompactPrompt(cfg, { ...subj, roleLabel: effectiveRoleLabel }, g, isStepLock);
+      return buildCompactPrompt(cfg, { ...subj, roleLabel: effectiveRoleLabel }, g, isStepLock, isDebugMode, chosenOpts, applyTrackGuardrail ? trackProf : null);
+    }
+
+    if (applyTrackGuardrail) {
+      lines.push(
+        '',
+        `【🎓 108 課綱考科分流護欄（${trackProf.label}）】`,
+        `- ${trackProf.guardrail}`
+      );
+    }
+
+    if (isDebugMode) {
+      lines.push(
+        '',
+        '【🔍 算式抓錯（Debug 我的手寫解法）最高指令】',
+        '1. 圖片中保留了我自己手寫的解題過程或算式草稿！請先逐行檢視我的手寫步驟，找出「最早從哪一行／哪一步」開始出現觀念誤解、正負號錯誤、公式誤用、定義域遺漏或分類討論不完整。',
+        '2. **嚴禁直接替我寫出正確算式或公布最終答案！** 請用紅綠對比靜態 SVG 圖解標出那一行的具體漏洞，再提出 1 個引導問題讓我自己修正並往下算出正確答案！'
+      );
+    }
+
+    if (chosenOpts.length > 0) {
+      const optStr = chosenOpts.map((o) => `(${o})`).join('、');
+      lines.push(
+        '',
+        `【☑️ 多選題指定選項逐項診斷（請優先聚焦選項：${optStr}）】`,
+        `1. 我特別針對多選題的選項 ${optStr} 卡關或不確定！請將互動關卡直接聚焦在逐一驗證 ${optStr}，其他無疑問選項可快速帶過。`,
+        '2. 每個指定選項請搭配彩色靜態 SVG 圖解或具體反例檢驗，引導我自己判斷該選項為「正確」或「錯誤」（嚴禁直接提前公布 True／False 答案！）。'
+      );
     }
 
     if (cfg.interactiveAnim) {
@@ -2042,6 +2334,14 @@
     if (cfg.noSpoilerAnim) {
       lines.push(
         '• 嚴格防劇透鎖（關鍵）：目前步驟的圖形、動畫與文字「只能呈現這一步的已知線索與思考方向」，絕對不可在畫面或動畫中偷偷演完後續步驟或提前顯示最終答案！'
+      );
+    }
+
+    if (cfg.rubricCheck) {
+      lines.push(
+        '',
+        '【✍️ 學測／分科非選與混合題「防丟步驟分」給分檢核表】',
+        '• 等學生自己算出最終答案進入第 4 關（驗算與總結）時，請額外附上一份針對本題的大考閱卷給分檢核清單（逐項核對：定義域／真數＞0／分母≠0、算幾或柯西等號成立條件、定理引用與歸納法基底、閉區間端點與正負號檢驗、單位與答句是否完整），提醒學生正式考試不要白丟步驟分！'
       );
     }
 
@@ -2145,7 +2445,7 @@
   }
 
   // Compact High-Adherence Prompt (~900 chars, optimized for Free Gemini Canvas guaranteed rendering)
-  function buildCompactPrompt(cfg, subj, g, isStepLock) {
+  function buildCompactPrompt(cfg, subj, g, isStepLock, isDebugMode = false, chosenOpts = [], trackProf = null) {
     const aiTool =
       cfg.aiTarget === 'gemini'
         ? '完整可執行的 ```html 單一 HTML 網頁程式碼（以 `<!DOCTYPE html>` 開頭、`</html>` 結尾，讓 Gemini Canvas 觸發互動預覽；嚴禁做成 Markdown 純文字文件，不連任何外部 CDN）'
@@ -2159,17 +2459,40 @@
 
     const out = [
       `你是「${g.label} ${subj.roleLabel}」（繁體中文、${cfg.grade === 'highschool' ? '台灣 108 課綱' : '台灣高中 108 課綱'}用語）。`,
-      '請看我上傳的圖片，自動辨識【科目、題型與題目】，用「免費互動圖形與動畫」一步步引導我自己解題！',
+      isDebugMode
+        ? '我已上傳含「我自己手寫算式」的題目圖片，請開啟【🔍 算式抓錯 Debug 模式】，找出我從哪一行開始出錯並用免費互動圖解引導我自己修對！'
+        : '請看我上傳的圖片，自動辨識【科目、題型與題目】，用「免費互動圖形與動畫」一步步引導我自己解題！',
       '',
       '【Canvas 圖形必顯示 4 大鐵律（嚴防空口假裝與空白畫布！）】',
       `1. **務必真的輸出程式碼**：你必須在本次回覆中「實際寫出」${aiTool}（精簡完整 ≤220 行），**絕對禁止只口頭說「我已經在右邊準備好、請點 Preview」卻沒有輸出 HTML 程式碼！**`,
       '2. **首幀靜態 SVG 立即有圖**：第 1 關彩色圖解必須直接靜態寫在 `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" style="display:block;width:100%;max-width:640px;height:auto;min-height:260px;background:#fff;border-radius:12px;">` 標籤內（字體 ≥18px；藍＝已知、橘＝問號、綠＝答對），打開「預覽（Preview）」立刻看見彩色圖形！',
       '3. **嚴禁空白地雷**：絕對禁止用 `document.createElement("svg"/"rect"/"circle")` 建立 SVG（會隱形空白！）；動畫一律用靜態寫好的 `<svg>` 元件 ＋ CSS `@keyframes` ＋ JS 切換 class，附「▶ 播放」「↻ 重播」「💡 提示」按鈕。',
       '4. **嚴禁暴雷**：絕不可提前給最終答案、正確選項或完整算式；' +
-        (isStepLock
-          ? '採 4 關卡鎖定（找線索→找方法→動手推理→動畫驗算），答對本關才解鎖下一關！'
-          : '每回合只走 1 小步並更新圖形動畫，結尾問 1 個簡單問題停住等我回答！'),
+        (isDebugMode
+          ? '先定位我手寫算式第一個錯誤行並用紅綠對比 SVG 提示錯因，引導我自己修改後再往下推導！'
+          : isStepLock
+            ? '採 4 關卡鎖定（找線索→找方法→動手推理→動畫驗算），答對本關才解鎖下一關！'
+            : '每回合只走 1 小步並更新圖形動畫，結尾問 1 個簡單問題停住等我回答！'),
     ];
+
+    if (trackProf && trackProf.guardrail) {
+      out.push('', `【🎓 考科分流護欄（${trackProf.label}）】${trackProf.guardrail}`);
+    }
+
+    if (chosenOpts.length > 0) {
+      const optStr = chosenOpts.map((o) => `(${o})`).join('、');
+      out.push(
+        '',
+        `【☑️ 多選題指定選項逐項檢驗（聚焦：${optStr}）】請優先針對選項 ${optStr} 用靜態 SVG 圖解或具體反例引導我自己判斷對錯（嚴禁提前公布各選項對錯答案！）。`
+      );
+    }
+
+    if (cfg.rubricCheck) {
+      out.push(
+        '',
+        '【✍️ 非選給分檢核表（防丟步驟分）】等我答對進入第 4 關總結時，附上本題大考閱卷步驟分檢查清單（定義域／等號成立條件／定理依據／端點與正負號檢驗）。'
+      );
+    }
 
     if (cfg.voiceReadAloud) {
       out.push('5. 🔊 語音朗讀：每個畫面加「念給我聽」按鈕（免費 `window.speechSynthesis`, `zh-TW`），每段文字精簡好讀。');
@@ -2232,13 +2555,31 @@
 
     populateTopicOptions(cfg.subject, cfg.topic);
 
-    ['aiTarget', 'grade', 'animMode'].forEach((group) => {
+    ['aiTarget', 'grade', 'solveMode', 'animMode'].forEach((group) => {
       document.querySelectorAll(`.choice-pill[data-group="${group}"]`).forEach((btn) => {
         const selected = btn.dataset.value === cfg[group];
         btn.classList.toggle('is-selected', selected);
         btn.setAttribute('aria-pressed', String(selected));
       });
     });
+
+    if (dom.mathTrackBar) {
+      const trackVal = cfg.mathTrack || 'all';
+      dom.mathTrackBar.querySelectorAll('.track-pill-btn').forEach((btn) => {
+        const selected = btn.dataset.track === trackVal;
+        btn.classList.toggle('is-selected', selected);
+        btn.setAttribute('aria-pressed', String(selected));
+      });
+    }
+
+    if (dom.multiOptPills) {
+      const optSet = new Set(cfg.selectedOptions || []);
+      dom.multiOptPills.querySelectorAll('.multi-opt-btn').forEach((btn) => {
+        const on = optSet.has(btn.dataset.opt);
+        btn.classList.toggle('is-selected', on);
+        btn.setAttribute('aria-pressed', String(on));
+      });
+    }
 
     if (dom.promptDensityToggle) {
       dom.promptDensityToggle.querySelectorAll('.density-btn').forEach((btn) => {
@@ -2258,6 +2599,27 @@
     });
 
     dom.guidanceSelect.value = cfg.guidance;
+    if (dom.mathTrackBar) {
+      dom.mathTrackBar.querySelectorAll('.track-pill-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const track = btn.dataset.track || 'all';
+          if (!MATH_TRACK_PROFILES[track]) return;
+          state.promptConfig.mathTrack = track;
+          state.userEditedPrompt = false;
+          syncPromptControlsToState();
+          savePreferences();
+          syncShMathWordsIframe({ track });
+          if (state.activeMathWordsTab === 'strategy') renderMathStrategyGrid(mathStrategyCat);
+          const prof = MATH_TRACK_PROFILES[track];
+          showToast(
+            track === 'all'
+              ? '🎓 數學考科分流已切回「全部通用」'
+              : `🎓 已鎖定「${prof.label}」防超綱護欄並同步高中圖解篩選！`
+          );
+        });
+      });
+    }
+
     if (dom.guidanceChips) {
       dom.guidanceChips.querySelectorAll('.choice-pill[data-guidance]').forEach((btn) => {
         const selected = btn.dataset.guidance === cfg.guidance;
@@ -2268,14 +2630,301 @@
     dom.toggleInteractiveAnim.checked = cfg.interactiveAnim;
     dom.toggleNoSpoilerAnim.checked = cfg.noSpoilerAnim;
     dom.toggleBonusQuiz.checked = cfg.bonusQuiz;
+    if (dom.toggleRubricCheck) dom.toggleRubricCheck.checked = cfg.rubricCheck !== false;
     if (dom.toggleVoiceReadAloud) dom.toggleVoiceReadAloud.checked = !!cfg.voiceReadAloud;
     dom.confusedPartInput.value = cfg.confusedPart || '';
     dom.wantToKnowInput.value = cfg.wantToKnow || '';
     renderLinkedMathWordPill();
     renderSentenceHighlight();
     renderMathWordsSmartSuggestions();
+    renderPrefsSummaryChips();
+    syncDebugEditorHint();
     state.userEditedPrompt = false;
     updatePromptOutput();
+  }
+
+  // --------------------------------------------------------------------------
+  // UI-P0 & UI-P1: Preferences Summary Capsule, Collapsible Drawer/Prompt,
+  // Debug-Mode Brush Guidance, Math Symbol Bar, and Global Ctrl+K Search
+  // --------------------------------------------------------------------------
+  function renderPrefsSummaryChips() {
+    if (!dom.prefsSummaryChips) return;
+    const cfg = state.promptConfig;
+    const aiMap = { gemini: 'Gemini', chatgpt: 'ChatGPT', both: '雙平台' };
+    const gradeMap = { g10: '高一', g11: '高二', g12: '高三', highschool: '高三含以下' };
+    const trackProf = MATH_TRACK_PROFILES[cfg.mathTrack || 'all'];
+    const chips = [
+      { text: aiMap[cfg.aiTarget] || 'Gemini', accent: true },
+      { text: gradeMap[cfg.grade] || '高二', accent: false },
+    ];
+    if (cfg.mathTrack && cfg.mathTrack !== 'all' && trackProf) {
+      chips.push({ text: `🎓 ${trackProf.short}`, accent: true });
+    }
+    chips.push({ text: cfg.guidance === 'strict' ? '🛡️ 防暴雷' : '🪜 溫和鷹架', accent: false });
+    if (cfg.rubricCheck !== false) {
+      chips.push({ text: '✍️ 非選檢核', accent: false });
+    }
+    dom.prefsSummaryChips.innerHTML = '';
+    chips.forEach((c) => {
+      const span = document.createElement('span');
+      span.className = `prefs-summary-chip${c.accent ? ' is-accent' : ''}`;
+      setUiText(span, c.text);
+      dom.prefsSummaryChips.appendChild(span);
+    });
+  }
+
+  let prefsDrawerOpen = false;
+  function setPrefsDrawerOpen(open) {
+    prefsDrawerOpen = !!open;
+    if (dom.prefsDrawerBody) {
+      dom.prefsDrawerBody.classList.toggle('is-collapsed', !prefsDrawerOpen);
+    }
+    if (dom.togglePrefsDrawerBtn) {
+      dom.togglePrefsDrawerBtn.setAttribute('aria-expanded', String(prefsDrawerOpen));
+      setUiText(dom.togglePrefsDrawerBtn, prefsDrawerOpen ? '⚙️ 收合設定 ▴' : '⚙️ 修改設定 ▾');
+    }
+  }
+
+  let promptPreviewExpanded = false;
+  function setPromptPreviewExpanded(expanded) {
+    promptPreviewExpanded = !!expanded;
+    if (dom.promptOutputCard) {
+      dom.promptOutputCard.classList.toggle('is-collapsed-preview', !promptPreviewExpanded);
+    }
+    if (dom.togglePromptPreviewBtn) {
+      dom.togglePromptPreviewBtn.setAttribute('aria-expanded', String(promptPreviewExpanded));
+      setUiText(dom.togglePromptPreviewBtn, promptPreviewExpanded ? '👁️ 收合預覽 ▴' : '👁️ 展開檢視 ▾');
+    }
+  }
+
+  function syncDebugEditorHint() {
+    const isDebug = state.promptConfig.solveMode === 'debug';
+    if (dom.debugEditorHint) {
+      dom.debugEditorHint.classList.toggle('is-hidden', !isDebug);
+    }
+    if (dom.toolMask) {
+      dom.toolMask.classList.toggle('is-muted-in-debug', isDebug);
+    }
+    if (dom.toolHighlight) {
+      dom.toolHighlight.classList.toggle('is-recommended-in-debug', isDebug);
+    }
+  }
+
+  // UI-P1: High School Math Symbol Quick-Insert Bar
+  const MATH_SYMBOL_GROUPS = {
+    common: ['θ', 'π', '√', '±', '≤', '≥', '≠', '²', '³', 'log', 'sin', 'cos', 'tan', '(1)', '(2)', '(3)'],
+    geom: ['→', '⊥', '∥', '∠', '△', '⊙', '≅', '∼', '·', '×', '|a|', '°'],
+    calc: ['∫', '∑', '∞', 'lim', "f'(x)", "f''(x)", '∈', '∅', '∩', '∪', 'Δ'],
+  };
+  let activeMathSymGroup = 'common';
+  let lastActiveInquiryInput = null;
+
+  function insertSymbolAtCursor(sym) {
+    const targetEl = lastActiveInquiryInput || dom.confusedPartInput;
+    if (!targetEl) return;
+    const propKey = targetEl === dom.wantToKnowInput ? 'wantToKnow' : 'confusedPart';
+    const start = Number.isInteger(targetEl.selectionStart) ? targetEl.selectionStart : targetEl.value.length;
+    const end = Number.isInteger(targetEl.selectionEnd) ? targetEl.selectionEnd : targetEl.value.length;
+    const val = targetEl.value;
+    targetEl.value = val.slice(0, start) + sym + val.slice(end);
+    const nextPos = start + sym.length;
+    try {
+      targetEl.focus();
+      targetEl.setSelectionRange(nextPos, nextPos);
+    } catch (_) {}
+    state.promptConfig[propKey] = targetEl.value;
+    state.userEditedPrompt = false;
+    renderSentenceHighlight();
+    renderMathWordsSmartSuggestions();
+    updatePromptOutput();
+  }
+
+  function renderMathSymbolKeys(group = 'common') {
+    if (!dom.mathSymKeys) return;
+    activeMathSymGroup = MATH_SYMBOL_GROUPS[group] ? group : 'common';
+    if (dom.mathSymTabs) {
+      dom.mathSymTabs.querySelectorAll('.math-sym-tab').forEach((btn) => {
+        const on = btn.dataset.symGroup === activeMathSymGroup;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-selected', String(on));
+      });
+    }
+    dom.mathSymKeys.innerHTML = '';
+    MATH_SYMBOL_GROUPS[activeMathSymGroup].forEach((sym) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'math-sym-key';
+      btn.textContent = sym;
+      btn.title = `在游標處插入符號：${sym}`;
+      btn.addEventListener('mousedown', (e) => e.preventDefault()); // keep textarea cursor selection
+      btn.addEventListener('click', () => insertSymbolAtCursor(sym));
+      dom.mathSymKeys.appendChild(btn);
+    });
+  }
+
+  // UI-P1: Unified Cross-5-Tab Spotlight Search (116 Concepts)
+  function clearGlobalConceptSearch() {
+    if (dom.globalConceptSearchInput) dom.globalConceptSearchInput.value = '';
+    if (dom.globalConceptSearchClear) dom.globalConceptSearchClear.classList.add('is-hidden');
+    if (dom.globalConceptSearchResults) {
+      dom.globalConceptSearchResults.innerHTML = '';
+      dom.globalConceptSearchResults.classList.add('is-hidden');
+    }
+  }
+
+  function renderGlobalConceptSearch(rawQuery) {
+    if (!dom.globalConceptSearchResults) return;
+    const q = String(rawQuery || '').trim().toLowerCase();
+    if (dom.globalConceptSearchClear) {
+      dom.globalConceptSearchClear.classList.toggle('is-hidden', !q);
+    }
+    if (!q) {
+      dom.globalConceptSearchResults.innerHTML = '';
+      dom.globalConceptSearchResults.classList.add('is-hidden');
+      return;
+    }
+
+    const hits = [];
+    const shUnits = Array.isArray(window.SH_MATH_WORDS_INDEX) ? window.SH_MATH_WORDS_INDEX : [];
+    shUnits.forEach((u) => {
+      const hay = `${u.title} ${u.summary || ''} ${(u.keywords || []).join(' ')} ${u.misconception || ''}`.toLowerCase();
+      if (hay.includes(q)) {
+        const score = u.title.toLowerCase().includes(q) ? 100 : 75;
+        hits.push({
+          score,
+          badge: `📐 ${formatMathUnitShortGrade(u.grade)}數學`,
+          title: u.title,
+          sub: u.summary || '',
+          action: () => {
+            clearGlobalConceptSearch();
+            openMathWordsDrawer({ unitId: u.id, tab: 'sh' });
+          },
+        });
+      }
+    });
+
+    const trees = Array.isArray(window.SH_MATH_STRATEGY_TREES) ? window.SH_MATH_STRATEGY_TREES : [];
+    trees.forEach((t) => {
+      const brText = (t.branches || []).map((b) => `${b.cond} ${b.method} ${b.formula}`).join(' ');
+      const hay = `${t.title} ${t.trigger || ''} ${t.categoryLabel || ''} ${brText}`.toLowerCase();
+      if (hay.includes(q)) {
+        hits.push({
+          score: t.title.toLowerCase().includes(q) ? 98 : 82,
+          badge: '🧭 破題決策樹',
+          title: t.title,
+          sub: t.trigger || '',
+          action: () => {
+            clearGlobalConceptSearch();
+            switchMathWordsTab('strategy', { stratCat: t.category });
+          },
+        });
+      }
+    });
+
+    const sciUnits = Array.isArray(window.SH_SCIENCE_WORDS) ? window.SH_SCIENCE_WORDS : [];
+    sciUnits.forEach((u) => {
+      const hay = `${u.title} ${u.subjectLabel || ''} ${u.summary || ''} ${u.misconception || ''}`.toLowerCase();
+      if (hay.includes(q)) {
+        hits.push({
+          score: u.title.toLowerCase().includes(q) ? 96 : 78,
+          badge: `🧪 ${u.subjectLabel}`,
+          title: u.title,
+          sub: u.summary || '',
+          action: () => {
+            clearGlobalConceptSearch();
+            openScienceVisualDrawer({ subj: u.subject, unitId: u.id });
+          },
+        });
+      }
+    });
+
+    const twins = Array.isArray(window.MATH_WORDS_TWINS) ? window.MATH_WORDS_TWINS : [];
+    twins.forEach((tw) => {
+      const hay = `${tw.title} ${tw.mantra || ''} ${tw.left ? tw.left.label + ' ' + tw.left.term : ''} ${tw.right ? tw.right.label + ' ' + tw.right.term : ''}`.toLowerCase();
+      if (hay.includes(q)) {
+        hits.push({
+          score: tw.title.toLowerCase().includes(q) ? 94 : 74,
+          badge: '⚡ 易混詞對比',
+          title: tw.title,
+          sub: tw.mantra || '',
+          action: () => {
+            clearGlobalConceptSearch();
+            switchMathWordsTab('twins', { band: 'all', highlightTwinId: tw.id });
+          },
+        });
+      }
+    });
+
+    const jhUnits = Array.isArray(window.JH_MATH_WORDS_INDEX) ? window.JH_MATH_WORDS_INDEX : [];
+    jhUnits.forEach((u) => {
+      const hay = `${u.title} ${u.summary || ''} ${(u.keywords || []).join(' ')}`.toLowerCase();
+      if (hay.includes(q)) {
+        hits.push({
+          score: u.title.toLowerCase().includes(q) ? 80 : 60,
+          badge: `📐 ${formatMathUnitShortGrade(u.grade)}先修`,
+          title: u.title,
+          sub: u.summary || '',
+          action: () => {
+            clearGlobalConceptSearch();
+            openMathWordsDrawer({ unitId: u.id, tab: 'jh' });
+          },
+        });
+      }
+    });
+
+    hits.sort((a, b) => b.score - a.score);
+    const topHits = hits.slice(0, 18);
+    dom.globalConceptSearchResults.innerHTML = '';
+    dom.globalConceptSearchResults.classList.remove('is-hidden');
+
+    if (topHits.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'global-search-empty';
+      setUiText(empty, `找不到符合「${rawQuery}」的單元，試試輸入：極值、向量、外積、c²、餘式、斜面、滴定`);
+      dom.globalConceptSearchResults.appendChild(empty);
+      return;
+    }
+
+    topHits.forEach((item) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'global-search-item';
+      btn.role = 'option';
+      const main = document.createElement('div');
+      main.className = 'global-search-item-main';
+      const tEl = document.createElement('span');
+      tEl.className = 'global-search-item-title';
+      setUiText(tEl, item.title);
+      const sEl = document.createElement('span');
+      sEl.className = 'global-search-item-sub';
+      setUiText(sEl, item.sub);
+      main.appendChild(tEl);
+      main.appendChild(sEl);
+      const badge = document.createElement('span');
+      badge.className = 'global-search-badge';
+      setUiText(badge, item.badge);
+      btn.appendChild(main);
+      btn.appendChild(badge);
+      btn.addEventListener('click', item.action);
+      dom.globalConceptSearchResults.appendChild(btn);
+    });
+  }
+
+  function openGlobalConceptSearch() {
+    if (!dom.mathWordsModal) return;
+    stopSpeaking();
+    dom.mathWordsModal.classList.remove('is-hidden');
+    if (!state.shMathWordsFrameLoaded && state.activeMathWordsTab === 'sh') {
+      switchMathWordsTab('sh');
+    }
+    if (dom.globalConceptSearchInput) {
+      setTimeout(() => {
+        try {
+          dom.globalConceptSearchInput.focus();
+          dom.globalConceptSearchInput.select();
+        } catch (_) {}
+      }, 40);
+    }
   }
 
   function savePreferences() {
@@ -2284,12 +2933,15 @@
         subject,
         aiTarget,
         grade,
+        mathTrack,
+        solveMode,
         guidance,
         animMode,
         promptDensity,
         interactiveAnim,
         noSpoilerAnim,
         bonusQuiz,
+        rubricCheck,
         voiceReadAloud,
         knowledgeItems,
       } = state.promptConfig;
@@ -2299,12 +2951,15 @@
           subject,
           aiTarget,
           grade,
+          mathTrack,
+          solveMode,
           guidance,
           animMode,
           promptDensity,
           interactiveAnim,
           noSpoilerAnim,
           bonusQuiz,
+          rubricCheck,
           voiceReadAloud,
           knowledgeItems,
           _canvasFixV1: true,
@@ -2457,8 +3112,23 @@
         .filter((k) => KNOWLEDGE_CATALOG[k]);
     }
 
+    const solve = params.get('solve');
+    if (solve && ['guide', 'debug'].includes(solve)) {
+      state.promptConfig.solveMode = solve;
+    }
+
+    const track = params.get('track');
+    if (track && MATH_TRACK_PROFILES[track]) {
+      state.promptConfig.mathTrack = track;
+      if (track !== 'all') applied.push(MATH_TRACK_PROFILES[track].short);
+    }
+
+    const rubric = params.get('rubric');
+    if (rubric === '1' || rubric === 'true') state.promptConfig.rubricCheck = true;
+    else if (rubric === '0' || rubric === 'false') state.promptConfig.rubricCheck = false;
+
     const theme = params.get('theme');
-    if (theme && ['warm', 'mint', 'contrast'].includes(theme)) {
+    if (theme && ['warm', 'mint', 'dark', 'contrast'].includes(theme)) {
       applyTheme(theme, false);
     }
 
@@ -2474,6 +3144,9 @@
     const params = new URLSearchParams({
       subject: cfg.subject,
       grade: cfg.grade,
+      track: cfg.mathTrack || 'all',
+      solve: cfg.solveMode || 'guide',
+      rubric: cfg.rubricCheck !== false ? '1' : '0',
       ai: cfg.aiTarget,
       mode: cfg.animMode,
       style: cfg.promptDensity,
@@ -2579,17 +3252,113 @@
     }
   }
 
+  // P2: Ebbinghaus Spaced Repetition Schedule (1 → 3 → 7 → 14 → 30 days)
+  const EBBINGHAUS_DAYS = [1, 3, 7, 14, 30];
+
+  function computeNextReviewIso(reviewCount = 0, fromDate = new Date()) {
+    const idx = Math.max(0, Math.min(Number(reviewCount) || 0, EBBINGHAUS_DAYS.length - 1));
+    const d = new Date(fromDate.getTime() + EBBINGHAUS_DAYS[idx] * 86400000);
+    return d.toISOString();
+  }
+
+  function isMistakeDue(item, nowMs = Date.now()) {
+    if (!item || item.mastered) return false;
+    if (item.nextReviewAt) {
+      const ts = Date.parse(item.nextReviewAt);
+      if (Number.isFinite(ts)) return ts <= nowMs;
+    }
+    const createdTs = Date.parse(item.createdAt || '');
+    if (Number.isFinite(createdTs)) return createdTs + 86400000 <= nowMs;
+    return false;
+  }
+
+  function getReviewStatusMeta(item) {
+    if (item.mastered) {
+      return { text: '🏆 已熟練（完成間隔複習）', isDue: false };
+    }
+    const cnt = Number(item.reviewCount) || 0;
+    const nowMs = Date.now();
+    const targetTs = item.nextReviewAt
+      ? Date.parse(item.nextReviewAt)
+      : Date.parse(item.createdAt || '') + 86400000;
+    if (!Number.isFinite(targetTs) || targetTs <= nowMs) {
+      return { text: `🔥 今日待複習（第 ${cnt + 1} 輪）`, isDue: true };
+    }
+    const daysLeft = Math.max(1, Math.ceil((targetTs - nowMs) / 86400000));
+    return { text: `📅 ${daysLeft} 天後複習（已完成 ${cnt} 輪）`, isDue: false };
+  }
+
   function updateNotebookBadge() {
     if (dom.notebookCountBadge) {
       dom.notebookCountBadge.textContent = String(state.mistakes.length);
+    }
+    if (dom.nbDueCountBadge) {
+      const dueCnt = state.mistakes.filter((m) => isMistakeDue(m)).length;
+      dom.nbDueCountBadge.textContent = String(dueCnt);
     }
   }
 
   function getFilteredMistakes() {
     const f = state.nbFilter || 'all';
-    if (f === 'all') return state.mistakes;
-    if (f === 'unmastered') return state.mistakes.filter((m) => !m.mastered);
-    return state.mistakes.filter((m) => m.subject === f);
+    const ef = state.nbErrorFilter || 'all';
+    return state.mistakes.filter((m) => {
+      if (f === 'due' && !isMistakeDue(m)) return false;
+      if (f === 'unmastered' && m.mastered) return false;
+      if (f !== 'all' && f !== 'unmastered' && f !== 'due' && m.subject !== f) return false;
+      if (ef !== 'all') {
+        const tags = Array.isArray(m.errorTags) ? m.errorTags : [];
+        if (!tags.includes(ef)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderDraftErrorTags() {
+    if (!dom.saveErrorTagBar) return;
+    const set = new Set(state.draftErrorTags || []);
+    dom.saveErrorTagBar.querySelectorAll('.error-tag-chip').forEach((btn) => {
+      const on = set.has(btn.dataset.errTag);
+      btn.classList.toggle('is-selected', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+  }
+
+  function renderNotebookTopErrors() {
+    if (!dom.notebookTopErrorsBar || !dom.notebookTopErrorsChips) return;
+    const counts = new Map();
+    state.mistakes.forEach((m) => {
+      const tags = Array.isArray(m.errorTags) ? m.errorTags : [];
+      tags.forEach((t) => {
+        if (!ERROR_TAG_CATALOG[t]) return;
+        counts.set(t, (counts.get(t) || 0) + 1);
+      });
+    });
+    const top = Array.from(counts.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3);
+    if (top.length === 0) {
+      dom.notebookTopErrorsBar.classList.add('is-hidden');
+      return;
+    }
+    dom.notebookTopErrorsBar.classList.remove('is-hidden');
+    dom.notebookTopErrorsChips.innerHTML = '';
+    top.forEach(([tagKey, cnt]) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'nb-top-error-chip';
+      btn.title = `點擊篩選錯因「${ERROR_TAG_CATALOG[tagKey]}」的所有錯題`;
+      setUiText(btn, `🏷️ ${ERROR_TAG_CATALOG[tagKey]} ×${cnt}`);
+      btn.addEventListener('click', () => {
+        state.nbErrorFilter = state.nbErrorFilter === tagKey ? 'all' : tagKey;
+        if (dom.notebookErrorFilters) {
+          dom.notebookErrorFilters.querySelectorAll('[data-nb-err]').forEach((b) => {
+            b.classList.toggle('is-active', b.dataset.nbErr === state.nbErrorFilter);
+          });
+        }
+        renderNotebook();
+      });
+      dom.notebookTopErrorsChips.appendChild(btn);
+    });
   }
 
   function getNotebookRank(total, mastered) {
@@ -2637,6 +3406,7 @@
 
   function renderNotebook() {
     updateNotebookBadge();
+    renderNotebookTopErrors();
     renderNotebookTopWords();
     const total = state.mistakes.length;
     const mastered = state.mistakes.filter((m) => m.mastered).length;
@@ -2681,6 +3451,44 @@
       note.className = 'nb-card-note';
       setUiText(note, noteText);
       body.appendChild(note);
+
+      // P2: Ebbinghaus Spaced Repetition status & Practice Spent Time
+      const revMeta = getReviewStatusMeta(item);
+      const revRow = document.createElement('div');
+      revRow.className = 'nb-review-row';
+      const revPill = document.createElement('span');
+      revPill.className = `nb-review-pill${revMeta.isDue ? ' is-due' : ''}`;
+      setUiText(revPill, revMeta.text);
+      revRow.appendChild(revPill);
+      if (Number(item.spentSeconds) > 0) {
+        const spentPill = document.createElement('span');
+        spentPill.className = 'nb-spent-pill';
+        setUiText(spentPill, `⏱️ 耗時 ${studyTimer.formatClock(item.spentSeconds)}`);
+        revRow.appendChild(spentPill);
+      }
+      body.appendChild(revRow);
+
+      // Interactive per-card Error-Cause Tags (toggle anytime & auto-saved to IndexedDB)
+      const errRow = document.createElement('div');
+      errRow.className = 'nb-card-err-tags';
+      const itemTagSet = new Set(Array.isArray(item.errorTags) ? item.errorTags : []);
+      Object.entries(ERROR_TAG_CATALOG).forEach(([tagKey, tagLabel]) => {
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = `nb-err-pill${itemTagSet.has(tagKey) ? ' is-active' : ''}`;
+        pill.title = `點擊標記／取消錯因：${tagLabel}`;
+        setUiText(pill, itemTagSet.has(tagKey) ? `✓ ${tagLabel}` : `+ ${tagLabel}`);
+        pill.addEventListener('click', async () => {
+          const next = new Set(Array.isArray(item.errorTags) ? item.errorTags : []);
+          if (next.has(tagKey)) next.delete(tagKey);
+          else next.add(tagKey);
+          item.errorTags = Array.from(next);
+          await dbPutMistake(item);
+          renderNotebook();
+        });
+        errRow.appendChild(pill);
+      });
+      body.appendChild(errRow);
 
       if (item.linkedMathWord && item.linkedMathWord.title) {
         const mw = item.linkedMathWord;
@@ -2754,6 +3562,34 @@
       });
 
       actions.appendChild(masterBtn);
+      if (!item.mastered) {
+        const nextStageIdx = Math.min((Number(item.reviewCount) || 0) + 1, EBBINGHAUS_DAYS.length - 1);
+        const nextDays = EBBINGHAUS_DAYS[nextStageIdx];
+        const reviewCheckBtn = document.createElement('button');
+        reviewCheckBtn.type = 'button';
+        reviewCheckBtn.className = 'btn btn-secondary nb-review-check-btn';
+        reviewCheckBtn.title = '依艾賓浩斯記憶曲線（1→3→7→14→30天）打卡完成本輪複習並排定下次日期';
+        setUiText(reviewCheckBtn, `🧠 完成複習 (+${nextDays}天)`);
+        reviewCheckBtn.addEventListener('click', async () => {
+          const now = new Date();
+          const newCount = (Number(item.reviewCount) || 0) + 1;
+          item.reviewCount = newCount;
+          item.lastReviewedAt = now.toISOString();
+          item.nextReviewAt = computeNextReviewIso(newCount, now);
+          if (newCount >= EBBINGHAUS_DAYS.length) {
+            item.mastered = true;
+          }
+          await dbPutMistake(item);
+          triggerStarBurst(reviewCheckBtn, 'gold');
+          renderNotebook();
+          showToast(
+            item.mastered
+              ? '🏆 已完成 5 輪艾賓浩斯記憶曲線複習，自動升級為「已弄懂」！'
+              : `🧠 第 ${newCount} 輪複習打卡完成！已排定 ${EBBINGHAUS_DAYS[Math.min(newCount, EBBINGHAUS_DAYS.length - 1)]} 天後再次複習`
+          );
+        });
+        actions.appendChild(reviewCheckBtn);
+      }
       actions.appendChild(reloadBtn);
 
       if (item.linkedMathWord && Number.isInteger(item.linkedMathWord.id)) {
@@ -2830,6 +3666,12 @@
       }
     }
 
+    const autoErrorTags = new Set(state.draftErrorTags || []);
+    if (autoErrorTags.size === 0 && (state.promptConfig.selectedOptions || []).length > 0) {
+      autoErrorTags.add('multi_trap');
+    }
+
+    const spentSeconds = studyTimer.getSpentSeconds();
     const entry = {
       id: `m_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
       createdAt: now.toISOString(),
@@ -2838,12 +3680,19 @@
       grade: state.promptConfig.grade,
       confusedPart: (state.promptConfig.confusedPart || '').trim(),
       wantToKnow: (state.promptConfig.wantToKnow || '').trim(),
+      errorTags: Array.from(autoErrorTags),
       linkedMathWord: savedMathWord,
       imageDataUrl: thumb.toDataURL('image/jpeg', 0.86),
       mastered: false,
+      reviewCount: 0,
+      lastReviewedAt: null,
+      nextReviewAt: computeNextReviewIso(0, now),
+      spentSeconds,
     };
 
     state.mistakes.unshift(entry);
+    state.draftErrorTags = [];
+    renderDraftErrorTags();
     await dbPutMistake(entry);
     updateNotebookBadge();
     triggerStarBurst(dom.saveMistakeBtn, 'gold');
@@ -2869,19 +3718,29 @@
         .replace(/>/g, '&gt;');
     const fmt = (s) => esc(s);
 
+    const hideNotes = !!(dom.printHideNotesChk && dom.printHideNotesChk.checked);
     const cardsHtml = list
       .map((item, idx) => {
         const subjName = (SUBJECT_CATALOG[item.subject] || SUBJECT_CATALOG.auto).name;
         const status = item.mastered ? '⭐ 已弄懂' : '📝 待複習';
         const note = item.confusedPart || item.wantToKnow || '請試著自己再算／回答一次，寫下解題想法！';
+        const errTagLabels = (Array.isArray(item.errorTags) ? item.errorTags : [])
+          .map((k) => ERROR_TAG_CATALOG[k])
+          .filter(Boolean);
+        const errHtml = !hideNotes && errTagLabels.length > 0
+          ? `<div class="sheet-note" style="background:#fef1e1;border-color:#f59f3b;"><strong>${fmt('🏷️ 錯因標籤：')}</strong>${fmt(errTagLabels.join('、'))}</div>`
+          : '';
         const mwHtml =
-          item.linkedMathWord && item.linkedMathWord.title
+          !hideNotes && item.linkedMathWord && item.linkedMathWord.title
             ? `<div class="sheet-mw"><strong>${fmt(`📘 對應數學概念：${formatMathUnitGrade(item.linkedMathWord.grade)}「${item.linkedMathWord.title}」`)}</strong>${
                 item.linkedMathWord.misconception
                   ? ` ｜ <span>${fmt(`⚠️ 迷思提醒口訣：${item.linkedMathWord.misconception}`)}</span>`
                   : ''
               }</div>`
             : '';
+        const noteHtml = hideNotes
+          ? `<div class="sheet-note" style="background:#f1f5f9;border-color:#cbd5e1;color:#475569;">${fmt('📝 純考卷自測模式（已隱藏當時筆記與提示，請獨立作答！）')}</div>`
+          : `<div class="sheet-note"><strong>${fmt('當時不懂處：')}</strong>${fmt(note)}</div>`;
         return `
           <div class="sheet-item">
             <div class="sheet-head">
@@ -2891,9 +3750,10 @@
             <div class="sheet-grid">
               <img src="${item.imageDataUrl}" alt="題目圖" />
               <div class="sheet-work">
-                <div class="sheet-note"><strong>${fmt('當時不懂處：')}</strong>${fmt(note)}</div>
+                ${noteHtml}
+                ${errHtml}
                 ${mwHtml}
-                <div class="sheet-blank">${fmt('✍️ 段考前自我練習與驗算區：')}</div>
+                <div class="sheet-blank">${fmt('✍️ 段考／學測前自我練習與驗算區：')}</div>
               </div>
             </div>
           </div>`;
@@ -2942,7 +3802,87 @@
     if (!win) {
       showToast('瀏覽器阻擋了彈出視窗，請允許開啟新分頁來列印複習單');
     } else {
-      showToast('🖨️ 已開啟段考前錯題複習單！可直接列印或另存 PDF');
+      showToast(hideNotes ? '🖨️ 已開啟「純考卷自測版」錯題複習單！' : '🖨️ 已開啟段考／學測前錯題複習單！');
+    }
+  }
+
+  function exportMistakesJson() {
+    if (!state.mistakes.length) {
+      showToast('目前錯題本還沒有題目可匯出喔！');
+      return;
+    }
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}`;
+    const payload = {
+      app: 'senior-high-study-helper',
+      schemaVersion: 1,
+      exportedAt: now.toISOString(),
+      count: state.mistakes.length,
+      mistakes: state.mistakes,
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.download = `高中錯題本備份_${stamp}.json`;
+    link.href = url;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast(`💾 已匯出 ${state.mistakes.length} 題錯題備份檔（可跨裝置匯入或上傳雲端保存）！`);
+  }
+
+  async function importMistakesJson(file) {
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text);
+      const list = Array.isArray(parsed) ? parsed : Array.isArray(parsed && parsed.mistakes) ? parsed.mistakes : null;
+      if (!list) {
+        showToast('備份檔格式不正確，請選擇本程式匯出的 .json 檔案');
+        return;
+      }
+      const existingIds = new Set(state.mistakes.map((m) => m.id));
+      let added = 0;
+      let skipped = 0;
+      for (const item of list) {
+        if (!item || typeof item !== 'object' || !item.imageDataUrl) {
+          skipped += 1;
+          continue;
+        }
+        const entryId = String(item.id || `m_imp_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`);
+        if (existingIds.has(entryId)) {
+          skipped += 1;
+          continue;
+        }
+        const normalized = {
+          id: entryId,
+          createdAt: item.createdAt || new Date().toISOString(),
+          dateLabel: item.dateLabel || '',
+          subject: SUBJECT_CATALOG[item.subject] ? item.subject : 'auto',
+          grade: ['g10', 'g11', 'g12', 'highschool'].includes(item.grade) ? item.grade : 'g11',
+          confusedPart: String(item.confusedPart || ''),
+          wantToKnow: String(item.wantToKnow || ''),
+          errorTags: Array.isArray(item.errorTags) ? item.errorTags.filter((t) => ERROR_TAG_CATALOG[t]) : [],
+          linkedMathWord: item.linkedMathWord || null,
+          imageDataUrl: String(item.imageDataUrl),
+          mastered: !!item.mastered,
+          reviewCount: Number(item.reviewCount) || 0,
+          lastReviewedAt: item.lastReviewedAt || null,
+          nextReviewAt: item.nextReviewAt || computeNextReviewIso(Number(item.reviewCount) || 0, new Date(item.createdAt || Date.now())),
+          spentSeconds: Number(item.spentSeconds) || 0,
+        };
+        existingIds.add(entryId);
+        state.mistakes.push(normalized);
+        await dbPutMistake(normalized);
+        added += 1;
+      }
+      state.mistakes.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+      renderNotebook();
+      showToast(`📂 匯入完成：新增 ${added} 題錯題${skipped ? `（略過 ${skipped} 題重複或無效）` : ''}！`);
+    } catch (_) {
+      showToast('無法解析這份 JSON 備份檔，請確認檔案未損毀');
     }
   }
 
@@ -2958,6 +3898,10 @@
 
   let activeMathUnitId = -1;
   let mathTwinsBand = 'sh';
+  let mathStrategyCat = 'all';
+  let scienceSubjFilter = 'all';
+  let activeScienceId = 'phy_incline';
+  const scienceParamState = {};
 
   function getAllMathUnits() {
     if (Array.isArray(window.ALL_MATH_WORDS_INDEX)) return window.ALL_MATH_WORDS_INDEX;
@@ -3002,7 +3946,7 @@
 
   function getCurrentThemeKey() {
     const t = document.documentElement.dataset.theme || 'warm';
-    return t === 'mint' || t === 'contrast' ? t : 'paper';
+    return ['mint', 'contrast', 'dark'].includes(t) ? t : 'paper';
   }
 
   function syncShMathWordsIframe(payload = {}) {
@@ -3051,9 +3995,12 @@
     if (!dom.mathWordsLadderBar || !dom.mathWordsPrereqGroup || !dom.mathWordsNextGroup) return;
     const ladder = window.MATH_WORDS_LADDER || {};
     const entry = ladder[activeMathUnitId];
-    const isTwinsOpen = state.activeMathWordsTab === 'twins';
+    const isOverlayTab =
+      state.activeMathWordsTab === 'twins' ||
+      state.activeMathWordsTab === 'strategy' ||
+      state.activeMathWordsTab === 'science';
 
-    if (isTwinsOpen || activeMathUnitId < 0 || !entry || (!entry.prereqs.length && !entry.next.length)) {
+    if (isOverlayTab || activeMathUnitId < 0 || !entry || (!entry.prereqs.length && !entry.next.length)) {
       dom.mathWordsLadderBar.classList.add('is-hidden');
       return;
     }
@@ -3225,8 +4172,257 @@
     }
   }
 
-  function switchMathWordsTab(tab, { band = null, highlightTwinId = '' } = {}) {
-    const valid = ['sh', 'jh', 'twins'].includes(tab) ? tab : 'sh';
+  // P1: 8 Cross-Chapter High School Math Problem-Solving Decision Trees (破題決策樹)
+  function renderMathStrategyGrid(cat = 'all') {
+    if (!dom.mathStrategyGrid) return;
+    const trees = Array.isArray(window.SH_MATH_STRATEGY_TREES) ? window.SH_MATH_STRATEGY_TREES : [];
+    mathStrategyCat = cat || 'all';
+
+    if (dom.mathStrategyFilterGroup) {
+      dom.mathStrategyFilterGroup.querySelectorAll('.twins-filter-btn').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.stratCat === mathStrategyCat);
+      });
+    }
+
+    const activeTrack = state.promptConfig.mathTrack || 'all';
+    const filtered = trees.filter((t) => mathStrategyCat === 'all' || t.category === mathStrategyCat);
+    dom.mathStrategyGrid.innerHTML = '';
+
+    filtered.forEach((tree) => {
+      const card = document.createElement('article');
+      card.className = 'strategy-card';
+      card.dataset.strategyId = tree.id;
+
+      const head = document.createElement('div');
+      head.className = 'twin-card-head';
+      const h4 = document.createElement('h4');
+      setUiText(h4, `🧭 ${tree.title}`);
+      const badge = document.createElement('span');
+      badge.className = 'twin-band-tag';
+      const trackLabels = (tree.tracks || [])
+        .map((tk) => (MATH_TRACK_PROFILES[tk] ? MATH_TRACK_PROFILES[tk].short : tk))
+        .join('／');
+      const trackMatch = activeTrack !== 'all' && Array.isArray(tree.tracks) && tree.tracks.includes(activeTrack);
+      setUiText(badge, `${tree.categoryLabel}${trackLabels ? `｜${trackLabels}` : ''}${trackMatch ? ' ✓符合分流' : ''}`);
+      head.appendChild(h4);
+      head.appendChild(badge);
+      card.appendChild(head);
+
+      const triggerBox = document.createElement('div');
+      triggerBox.className = 'strategy-trigger';
+      setUiText(triggerBox, `🎯 ${tree.trigger}`);
+      card.appendChild(triggerBox);
+
+      const branchList = document.createElement('div');
+      branchList.className = 'strategy-branch-list';
+
+      (tree.branches || []).forEach((br, idx) => {
+        const row = document.createElement('div');
+        row.className = 'strategy-branch-row';
+
+        const top = document.createElement('div');
+        top.className = 'strategy-branch-top';
+        const cond = document.createElement('span');
+        cond.className = 'strategy-branch-cond';
+        setUiText(cond, `條件 ${idx + 1}：${br.cond}`);
+        const method = document.createElement('span');
+        method.className = 'strategy-branch-method';
+        setUiText(method, `→ ${br.method}`);
+        top.appendChild(cond);
+        top.appendChild(method);
+        row.appendChild(top);
+
+        const formula = document.createElement('div');
+        formula.className = 'strategy-branch-formula';
+        setUiText(formula, `📐 ${br.formula}`);
+        row.appendChild(formula);
+
+        const foot = document.createElement('div');
+        foot.className = 'strategy-branch-foot';
+        const trap = document.createElement('span');
+        trap.className = 'strategy-branch-trap';
+        setUiText(trap, `⚠️ ${br.trap}`);
+        foot.appendChild(trap);
+
+        const u = getMathUnitByIdSafe(br.unitId);
+        if (u) {
+          const jumpBtn = document.createElement('button');
+          jumpBtn.type = 'button';
+          jumpBtn.className = 'strategy-jump-btn';
+          jumpBtn.title = `跳轉觀看 ${formatMathUnitGrade(u.grade)}「${u.title}」互動動畫`;
+          setUiText(jumpBtn, `▶ ${formatMathUnitShortGrade(u.grade)}動畫`);
+          jumpBtn.addEventListener('click', () => {
+            openMathWordsDrawer({ unitId: u.id, term: br.method });
+          });
+          foot.appendChild(jumpBtn);
+        }
+
+        row.appendChild(foot);
+        branchList.appendChild(row);
+      });
+      card.appendChild(branchList);
+
+      const actions = document.createElement('div');
+      actions.className = 'twin-card-actions';
+      const sendBtn = document.createElement('button');
+      sendBtn.type = 'button';
+      sendBtn.className = 'btn btn-cobalt';
+      setUiText(sendBtn, '✨ 帶這套破題決策樹回主畫面問 Gemini');
+      sendBtn.addEventListener('click', () => {
+        const firstUnitId = tree.branches && tree.branches[0] ? tree.branches[0].unitId : 200;
+        const unit = getMathUnitByIdSafe(firstUnitId) || { id: firstUnitId, grade: getDefaultShGradeNum() };
+        const methodList = (tree.branches || []).map((b) => b.method).join('／');
+        const trapList = (tree.branches || []).slice(0, 2).map((b) => b.trap).join('；');
+        applyMathWordFromIframe({
+          id: unit.id,
+          grade: unit.grade || getDefaultShGradeNum(),
+          title: tree.title,
+          term: tree.categoryLabel,
+          summary: `${tree.trigger}；優先分流比較：${methodList}`,
+          misconception: `請先引導我依題目條件從「${methodList}」選出正確破題工具，並注意：${trapList}`,
+        });
+      });
+      actions.appendChild(sendBtn);
+      card.appendChild(actions);
+
+      dom.mathStrategyGrid.appendChild(card);
+    });
+  }
+
+  // P2: Senior High Physics (6) & Chemistry (6) Interactive SVG Simulator
+  function renderScienceStage(unitId) {
+    const units = Array.isArray(window.SH_SCIENCE_WORDS) ? window.SH_SCIENCE_WORDS : [];
+    const unit = units.find((u) => u.id === unitId) || units[0];
+    if (!unit || !dom.scienceSvgBox) return;
+    activeScienceId = unit.id;
+
+    if (dom.scienceUnitGrid) {
+      dom.scienceUnitGrid.querySelectorAll('.science-unit-btn').forEach((btn) => {
+        const active = btn.dataset.sciId === unit.id;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+    }
+
+    if (!scienceParamState[unit.id]) {
+      scienceParamState[unit.id] = {
+        p1: unit.params[0] ? unit.params[0].def : 0,
+        p2: unit.params[1] ? unit.params[1].def : 0,
+      };
+    }
+    const vals = scienceParamState[unit.id];
+
+    setUiText(dom.scienceStageBadge, `${unit.subjectLabel}｜${formatMathUnitShortGrade(unit.grade)}`);
+    setUiText(dom.scienceStageTitle, unit.title);
+    setUiText(dom.scienceSummary, `📘 核心原理：${unit.summary}`);
+    setUiText(dom.scienceMiscon, `⚠️ 學測／分科必防迷思：${unit.misconception}`);
+
+    const updateVisual = () => {
+      const out = unit.render(vals.p1, vals.p2);
+      dom.scienceSvgBox.innerHTML = out.svg || '';
+      setUiText(dom.scienceReadout, out.readout || '');
+    };
+    updateVisual();
+
+    if (dom.scienceControls) {
+      dom.scienceControls.innerHTML = '';
+      (unit.params || []).forEach((param) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'science-slider-item';
+        const head = document.createElement('div');
+        head.className = 'science-slider-head';
+        const lbl = document.createElement('span');
+        setUiText(lbl, param.label);
+        const valSpan = document.createElement('span');
+        valSpan.className = 'science-slider-val';
+        valSpan.textContent = `${vals[param.key]}${param.unit || ''}`;
+        head.appendChild(lbl);
+        head.appendChild(valSpan);
+
+        const input = document.createElement('input');
+        input.type = 'range';
+        input.min = String(param.min);
+        input.max = String(param.max);
+        input.step = String(param.step);
+        input.value = String(vals[param.key]);
+        input.addEventListener('input', (e) => {
+          vals[param.key] = Number(e.target.value);
+          valSpan.textContent = `${vals[param.key]}${param.unit || ''}`;
+          updateVisual();
+        });
+
+        wrap.appendChild(head);
+        wrap.appendChild(input);
+        dom.scienceControls.appendChild(wrap);
+      });
+    }
+
+    if (dom.scienceSendGeminiBtn) {
+      dom.scienceSendGeminiBtn.onclick = () => {
+        if (state.promptConfig.subject === 'math') {
+          state.promptConfig.subject = 'science';
+          updateActiveSubjectBadge('science');
+        }
+        applyMathWordFromIframe({
+          id: unit.id,
+          grade: unit.grade || 11,
+          title: `${unit.subjectLabel}・${unit.title}`,
+          term: unit.title,
+          summary: unit.summary,
+          misconception: unit.misconception,
+        });
+      };
+    }
+  }
+
+  function renderScienceUnitList(subj = 'all', preferredId = '') {
+    if (!dom.scienceUnitGrid) return;
+    const units = Array.isArray(window.SH_SCIENCE_WORDS) ? window.SH_SCIENCE_WORDS : [];
+    scienceSubjFilter = subj || 'all';
+
+    if (dom.scienceFilterGroup) {
+      dom.scienceFilterGroup.querySelectorAll('.twins-filter-btn').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.sciSubj === scienceSubjFilter);
+      });
+    }
+
+    const filtered = units.filter((u) => scienceSubjFilter === 'all' || u.subject === scienceSubjFilter);
+    dom.scienceUnitGrid.innerHTML = '';
+
+    filtered.forEach((u) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.role = 'option';
+      btn.className = `science-unit-btn${u.subject === 'chemistry' ? ' is-chem' : ''}`;
+      btn.dataset.sciId = u.id;
+      const tag = document.createElement('span');
+      tag.className = 'science-unit-tag';
+      setUiText(tag, `${u.subjectLabel}・${formatMathUnitShortGrade(u.grade)}`);
+      const name = document.createElement('span');
+      name.className = 'science-unit-name';
+      setUiText(name, u.title);
+      btn.appendChild(tag);
+      btn.appendChild(name);
+      btn.addEventListener('click', () => renderScienceStage(u.id));
+      dom.scienceUnitGrid.appendChild(btn);
+    });
+
+    const targetId =
+      (preferredId && filtered.some((u) => u.id === preferredId) && preferredId) ||
+      (filtered.some((u) => u.id === activeScienceId) && activeScienceId) ||
+      (filtered[0] && filtered[0].id);
+    if (targetId) renderScienceStage(targetId);
+  }
+
+  function openScienceVisualDrawer({ subj = 'all', unitId = '' } = {}) {
+    if (!dom.mathWordsModal) return;
+    stopSpeaking();
+    dom.mathWordsModal.classList.remove('is-hidden');
+    switchMathWordsTab('science', { sciSubj: subj, sciUnitId: unitId });
+  }
+
+  function switchMathWordsTab(tab, { band = null, highlightTwinId = '', stratCat = null, sciSubj = null, sciUnitId = '' } = {}) {
+    const valid = ['sh', 'jh', 'twins', 'strategy', 'science'].includes(tab) ? tab : 'sh';
     state.activeMathWordsTab = valid;
 
     if (dom.mathWordsModeTabs) {
@@ -3238,8 +4434,13 @@
     }
 
     const isTwins = valid === 'twins';
+    const isStrategy = valid === 'strategy';
+    const isScience = valid === 'science';
+    const isOverlay = isTwins || isStrategy || isScience;
     if (dom.mathWordsTwinsView) dom.mathWordsTwinsView.classList.toggle('is-hidden', !isTwins);
-    if (dom.mathWordsIframeWrap) dom.mathWordsIframeWrap.classList.toggle('is-hidden', isTwins);
+    if (dom.mathWordsStrategyView) dom.mathWordsStrategyView.classList.toggle('is-hidden', !isStrategy);
+    if (dom.mathWordsScienceView) dom.mathWordsScienceView.classList.toggle('is-hidden', !isScience);
+    if (dom.mathWordsIframeWrap) dom.mathWordsIframeWrap.classList.toggle('is-hidden', isOverlay);
     if (dom.shMathWordsFrame) dom.shMathWordsFrame.classList.toggle('is-hidden', valid !== 'sh');
     if (dom.jhMathWordsFrame) dom.jhMathWordsFrame.classList.toggle('is-hidden', valid !== 'jh');
 
@@ -3257,6 +4458,14 @@
       if (dom.mathWordsLadderBar) dom.mathWordsLadderBar.classList.add('is-hidden');
       const targetBand = band || (highlightTwinId ? 'all' : mathTwinsBand);
       renderMathTwinsGrid(targetBand, highlightTwinId);
+    } else if (isStrategy) {
+      syncMathWordsIframe({ stop: true });
+      if (dom.mathWordsLadderBar) dom.mathWordsLadderBar.classList.add('is-hidden');
+      renderMathStrategyGrid(stratCat || mathStrategyCat || 'all');
+    } else if (isScience) {
+      syncMathWordsIframe({ stop: true });
+      if (dom.mathWordsLadderBar) dom.mathWordsLadderBar.classList.add('is-hidden');
+      renderScienceUnitList(sciSubj || scienceSubjFilter || 'all', sciUnitId || '');
     } else if (valid === 'sh') {
       syncJhMathWordsIframe({ stop: true });
       if (!state.shMathWordsFrameLoaded && dom.shMathWordsFrame) {
@@ -3285,6 +4494,13 @@
     stopSpeaking();
     dom.mathWordsModal.classList.remove('is-hidden');
     switchMathWordsTab('twins', { band, highlightTwinId });
+  }
+
+  function openMathStrategyDrawer({ cat = 'all' } = {}) {
+    if (!dom.mathWordsModal) return;
+    stopSpeaking();
+    dom.mathWordsModal.classList.remove('is-hidden');
+    switchMathWordsTab('strategy', { stratCat: cat });
   }
 
   // #3: Word-Problem Sentence Math-Word Highlighter
@@ -3440,7 +4656,7 @@
 
     if (targetTab === 'sh' && dom.shMathWordsFrame) {
       switchMathWordsTab('sh');
-      const syncPayload = { theme: getCurrentThemeKey() };
+      const syncPayload = { theme: getCurrentThemeKey(), track: state.promptConfig.mathTrack || 'all' };
       if (isShUnit) {
         syncPayload.unitId = unitId;
         renderMathWordsLadder(unitId);
@@ -3647,6 +4863,15 @@
       if (!['g10', 'g11', 'g12', 'highschool'].includes(state.promptConfig.grade)) {
         state.promptConfig.grade = 'g11';
       }
+      if (!['guide', 'debug'].includes(state.promptConfig.solveMode)) {
+        state.promptConfig.solveMode = 'guide';
+      }
+      if (!MATH_TRACK_PROFILES[state.promptConfig.mathTrack]) {
+        state.promptConfig.mathTrack = 'all';
+      }
+      if (typeof state.promptConfig.rubricCheck !== 'boolean') {
+        state.promptConfig.rubricCheck = true;
+      }
       // 程式啟動／重新整理（reload）時，目標 AI 內定為 Gemini
       state.promptConfig.aiTarget = 'gemini';
       if (!saved._canvasFixV1) {
@@ -3835,8 +5060,98 @@
     if (dom.saveMistakeBtn) {
       dom.saveMistakeBtn.addEventListener('click', saveCurrentToNotebook);
     }
+    if (dom.saveErrorTagBar) {
+      dom.saveErrorTagBar.querySelectorAll('.error-tag-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tag = btn.dataset.errTag;
+          if (!tag) return;
+          const set = new Set(state.draftErrorTags || []);
+          if (set.has(tag)) set.delete(tag);
+          else set.add(tag);
+          state.draftErrorTags = Array.from(set);
+          renderDraftErrorTags();
+        });
+      });
+    }
     if (dom.nextCropFromSheetBtn) {
       dom.nextCropFromSheetBtn.addEventListener('click', continueNextCropFromSheet);
+    }
+
+    // UI-P0: Voice Guide Collapsible Popover
+    if (dom.voiceMenuBtn && dom.voiceMenuPopover) {
+      dom.voiceMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = dom.voiceMenuPopover.classList.contains('is-hidden');
+        dom.voiceMenuPopover.classList.toggle('is-hidden', !willOpen);
+        dom.voiceMenuBtn.setAttribute('aria-expanded', String(willOpen));
+      });
+      document.addEventListener('click', (e) => {
+        if (dom.voiceMenuWrap && !dom.voiceMenuWrap.contains(e.target)) {
+          dom.voiceMenuPopover.classList.add('is-hidden');
+          dom.voiceMenuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    // UI-P0: Preferences Summary Capsule Drawer & Collapsible Prompt Preview
+    if (dom.togglePrefsDrawerBtn) {
+      dom.togglePrefsDrawerBtn.addEventListener('click', () => setPrefsDrawerOpen(!prefsDrawerOpen));
+    }
+    if (dom.togglePromptPreviewBtn) {
+      dom.togglePromptPreviewBtn.addEventListener('click', () => setPromptPreviewExpanded(!promptPreviewExpanded));
+    }
+    if (dom.promptPreview) {
+      dom.promptPreview.addEventListener('focus', () => {
+        if (!promptPreviewExpanded) setPromptPreviewExpanded(true);
+      });
+    }
+    if (dom.quickFixCanvasBtn) {
+      dom.quickFixCanvasBtn.addEventListener('click', () => {
+        const firstRescue = document.querySelector('.rescue-chip');
+        if (firstRescue) firstRescue.click();
+      });
+    }
+
+    // UI-P0: Mobile Bottom Sticky Quick Dock
+    if (dom.mobileDockSnapBtn) {
+      dom.mobileDockSnapBtn.addEventListener('click', () => {
+        if (dom.pickFileBtn) dom.pickFileBtn.click();
+      });
+    }
+    if (dom.mobileDockSearchBtn) {
+      dom.mobileDockSearchBtn.addEventListener('click', () => openGlobalConceptSearch());
+    }
+    if (dom.mobileDockGeminiBtn) {
+      dom.mobileDockGeminiBtn.addEventListener('click', () => {
+        if (dom.launchGeminiBtn) dom.launchGeminiBtn.click();
+      });
+    }
+
+    // UI-P1: High School Math Symbol Quick-Insert Bar
+    if (dom.mathSymTabs) {
+      dom.mathSymTabs.querySelectorAll('.math-sym-tab').forEach((btn) => {
+        btn.addEventListener('click', () => renderMathSymbolKeys(btn.dataset.symGroup || 'common'));
+      });
+    }
+    if (dom.confusedPartInput) {
+      dom.confusedPartInput.addEventListener('focus', () => { lastActiveInquiryInput = dom.confusedPartInput; });
+    }
+    if (dom.wantToKnowInput) {
+      dom.wantToKnowInput.addEventListener('focus', () => { lastActiveInquiryInput = dom.wantToKnowInput; });
+    }
+
+    // UI-P1: Global Cross-5-Tab Spotlight Search
+    if (dom.openQuickSearchBtn) {
+      dom.openQuickSearchBtn.addEventListener('click', () => openGlobalConceptSearch());
+    }
+    if (dom.globalConceptSearchInput) {
+      dom.globalConceptSearchInput.addEventListener('input', (e) => renderGlobalConceptSearch(e.target.value));
+    }
+    if (dom.globalConceptSearchClear) {
+      dom.globalConceptSearchClear.addEventListener('click', () => {
+        clearGlobalConceptSearch();
+        if (dom.globalConceptSearchInput) dom.globalConceptSearchInput.focus();
+      });
     }
 
     // Simple Focus Mode Toggle
@@ -3884,6 +5199,15 @@
         applyBgmEnabled(!state.bgmEnabled, true);
       });
     }
+    if (dom.studyTimerToggleBtn) {
+      dom.studyTimerToggleBtn.addEventListener('click', () => studyTimer.toggle());
+    }
+    if (dom.studyTimerModeSelect) {
+      dom.studyTimerModeSelect.addEventListener('change', (e) => studyTimer.setMode(e.target.value));
+    }
+    if (dom.studyTimerResetBtn) {
+      dom.studyTimerResetBtn.addEventListener('click', () => studyTimer.reset());
+    }
     if (dom.readSampleBtn) {
       dom.readSampleBtn.addEventListener('click', () => {
         if (!state.activeSampleKind) return;
@@ -3927,12 +5251,39 @@
           } else if (val === 'g12') {
             showToast('已切換「高三（十二年級・學測／分科衝刺）」：著重微積分、圓錐曲線與跨冊統整');
           }
+        } else if (group === 'solveMode') {
+          showToast(
+            val === 'debug'
+              ? '🔍 已切換「算式抓錯模式」：保留手寫算式免白筆遮蓋，AI 只指點錯誤行並引導修正！'
+              : '🪜 已切換「標準分步引導模式」：從題意一步步拆解觀念'
+          );
         }
         state.userEditedPrompt = false;
         syncPromptControlsToState();
         savePreferences();
       });
     });
+
+    if (dom.mathTrackBar) {
+      dom.mathTrackBar.querySelectorAll('.track-pill-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const track = btn.dataset.track || 'all';
+          if (!MATH_TRACK_PROFILES[track]) return;
+          state.promptConfig.mathTrack = track;
+          state.userEditedPrompt = false;
+          syncPromptControlsToState();
+          savePreferences();
+          syncShMathWordsIframe({ track });
+          if (state.activeMathWordsTab === 'strategy') renderMathStrategyGrid(mathStrategyCat);
+          const prof = MATH_TRACK_PROFILES[track];
+          showToast(
+            track === 'all'
+              ? '🎓 數學考科分流已切回「全部通用」'
+              : `🎓 已鎖定「${prof.label}」防超綱護欄並同步高中圖解篩選！`
+          );
+        });
+      });
+    }
 
     if (dom.guidanceChips) {
       dom.guidanceChips.querySelectorAll('.choice-pill[data-guidance]').forEach((btn) => {
@@ -3995,6 +5346,15 @@
       savePreferences();
     });
 
+    if (dom.toggleRubricCheck) {
+      dom.toggleRubricCheck.addEventListener('change', (e) => {
+        state.promptConfig.rubricCheck = e.target.checked;
+        state.userEditedPrompt = false;
+        updatePromptOutput();
+        savePreferences();
+      });
+    }
+
     if (dom.toggleVoiceReadAloud) {
       dom.toggleVoiceReadAloud.addEventListener('change', (e) => {
         state.promptConfig.voiceReadAloud = e.target.checked;
@@ -4049,10 +5409,43 @@
       });
     }
 
+    if (dom.mathTrackBar) {
+      const trackVal = cfg.mathTrack || 'all';
+      dom.mathTrackBar.querySelectorAll('.track-pill-btn').forEach((btn) => {
+        const selected = btn.dataset.track === trackVal;
+        btn.classList.toggle('is-selected', selected);
+        btn.setAttribute('aria-pressed', String(selected));
+      });
+    }
+
+    if (dom.multiOptPills) {
+      dom.multiOptPills.querySelectorAll('.multi-opt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const opt = btn.dataset.opt;
+          if (!opt) return;
+          const cur = new Set(state.promptConfig.selectedOptions || []);
+          if (cur.has(opt)) cur.delete(opt);
+          else cur.add(opt);
+          state.promptConfig.selectedOptions = Array.from(cur).sort((a, b) => Number(a) - Number(b));
+          state.userEditedPrompt = false;
+          syncPromptControlsToState();
+        });
+      });
+    }
+    if (dom.clearMultiOptBtn) {
+      dom.clearMultiOptBtn.addEventListener('click', () => {
+        state.promptConfig.selectedOptions = [];
+        state.userEditedPrompt = false;
+        syncPromptControlsToState();
+        showToast('已清除多選題指定選項');
+      });
+    }
+
     if (dom.clearInquiryBtn) {
       dom.clearInquiryBtn.addEventListener('click', () => {
         state.promptConfig.confusedPart = '';
         state.promptConfig.wantToKnow = '';
+        state.promptConfig.selectedOptions = [];
         state.promptConfig.linkedMathWord = null;
         dom.confusedPartInput.value = '';
         dom.wantToKnowInput.value = '';
@@ -4060,8 +5453,8 @@
         renderSentenceHighlight();
         renderMathWordsSmartSuggestions();
         state.userEditedPrompt = false;
-        updatePromptOutput();
-        showToast('已清空「不懂處與想知道什麼」欄位');
+        syncPromptControlsToState();
+        showToast('已清空「不懂處、多選指定選項與想知道什麼」欄位');
       });
     }
 
@@ -4221,8 +5614,30 @@
         });
       });
     }
+    if (dom.notebookErrorFilters) {
+      dom.notebookErrorFilters.querySelectorAll('[data-nb-err]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.nbErrorFilter = btn.dataset.nbErr || 'all';
+          dom.notebookErrorFilters.querySelectorAll('[data-nb-err]').forEach((b) => {
+            b.classList.toggle('is-active', b === btn);
+          });
+          renderNotebook();
+        });
+      });
+    }
     if (dom.printMistakesBtn) {
       dom.printMistakesBtn.addEventListener('click', printMistakeReviewSheet);
+    }
+    if (dom.exportMistakesBtn) {
+      dom.exportMistakesBtn.addEventListener('click', exportMistakesJson);
+    }
+    if (dom.importMistakesBtn && dom.importMistakesInput) {
+      dom.importMistakesBtn.addEventListener('click', () => dom.importMistakesInput.click());
+      dom.importMistakesInput.addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (f) importMistakesJson(f);
+        e.target.value = '';
+      });
     }
 
     // Unified Math Concept Center (高中 36 單元 ＋ 國中 36 單元 ＋ 24 對易混詞) Drawer & postMessage Bridge
@@ -4239,6 +5654,16 @@
         openMathTwinsDrawer({ band });
       });
     }
+    if (dom.openMathStrategyInlineBtn) {
+      dom.openMathStrategyInlineBtn.addEventListener('click', () => {
+        openMathStrategyDrawer({ cat: 'all' });
+      });
+    }
+    if (dom.openScienceVisualInlineBtn) {
+      dom.openScienceVisualInlineBtn.addEventListener('click', () => {
+        openScienceVisualDrawer({ subj: 'all' });
+      });
+    }
     if (dom.openMathWordsSmartMoreBtn) {
       dom.openMathWordsSmartMoreBtn.addEventListener('click', () => openMathWordsDrawer({ tab: 'sh' }));
     }
@@ -4248,6 +5673,10 @@
           const tab = btn.dataset.mwTab || 'sh';
           if (tab === 'twins') {
             switchMathWordsTab('twins', { band: mathTwinsBand || 'sh' });
+          } else if (tab === 'strategy') {
+            switchMathWordsTab('strategy', { stratCat: mathStrategyCat || 'all' });
+          } else if (tab === 'science') {
+            switchMathWordsTab('science', { sciSubj: scienceSubjFilter || 'all' });
           } else {
             openMathWordsDrawer({ tab });
           }
@@ -4268,10 +5697,34 @@
         openMathWordsDrawer({ tab: 'sh' });
       });
     }
+    if (dom.backFromStrategyBtn) {
+      dom.backFromStrategyBtn.addEventListener('click', () => {
+        openMathWordsDrawer({ tab: 'sh' });
+      });
+    }
+    if (dom.backFromScienceBtn) {
+      dom.backFromScienceBtn.addEventListener('click', () => {
+        openMathWordsDrawer({ tab: 'sh' });
+      });
+    }
     if (dom.mathTwinsFilterGroup) {
       dom.mathTwinsFilterGroup.querySelectorAll('.twins-filter-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           renderMathTwinsGrid(btn.dataset.twinBand || 'sh');
+        });
+      });
+    }
+    if (dom.mathStrategyFilterGroup) {
+      dom.mathStrategyFilterGroup.querySelectorAll('.twins-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          renderMathStrategyGrid(btn.dataset.stratCat || 'all');
+        });
+      });
+    }
+    if (dom.scienceFilterGroup) {
+      dom.scienceFilterGroup.querySelectorAll('.twins-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          renderScienceUnitList(btn.dataset.sciSubj || 'all');
         });
       });
     }
@@ -4318,11 +5771,37 @@
     }
 
     window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
+        e.preventDefault();
+        openGlobalConceptSearch();
+        return;
+      }
       if (e.key === 'Escape') {
+        if (dom.voiceMenuPopover && !dom.voiceMenuPopover.classList.contains('is-hidden')) {
+          dom.voiceMenuPopover.classList.add('is-hidden');
+          if (dom.voiceMenuBtn) dom.voiceMenuBtn.setAttribute('aria-expanded', 'false');
+        }
+        if (
+          dom.mathWordsModal &&
+          !dom.mathWordsModal.classList.contains('is-hidden') &&
+          dom.globalConceptSearchInput &&
+          dom.globalConceptSearchInput.value.trim()
+        ) {
+          clearGlobalConceptSearch();
+          return;
+        }
         if (dom.mathWordsModal && !dom.mathWordsModal.classList.contains('is-hidden')) closeMathWordsDrawer();
         if (dom.manualModal && !dom.manualModal.classList.contains('is-hidden')) closeManual();
         if (dom.notebookModal && !dom.notebookModal.classList.contains('is-hidden')) closeNotebook();
         if (dom.cameraModal && !dom.cameraModal.classList.contains('is-hidden')) closeCamera();
+      } else if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        const anyModalOpen = [dom.mathWordsModal, dom.manualModal, dom.notebookModal, dom.cameraModal].some(
+          (m) => m && !m.classList.contains('is-hidden')
+        );
+        if (!anyModalOpen && dom.launchGeminiBtn) {
+          e.preventDefault();
+          dom.launchGeminiBtn.click();
+        }
       }
     });
   }
@@ -4355,6 +5834,10 @@
   applySimpleMode(state.simpleMode, false);
   applyAutoVoiceCues(state.autoVoiceCues, false);
   applyBgmEnabled(false, false);
+  studyTimer.render();
+  renderMathSymbolKeys('common');
+  setPrefsDrawerOpen(false);
+  setPromptPreviewExpanded(false);
   hydrateSeniorHighStudioVoices();
   loadMistakes();
 })();

@@ -62,6 +62,33 @@
       --border: #94a3b8;
       --border-strong: #475569;
     }
+    html[data-tutor-theme="dark"] {
+      color-scheme: dark;
+      --bg-page: #0f172a;
+      --bg-surface: #162235;
+      --bg-subtle: #1e2e47;
+      --bg-scene: #131e30;
+      --ink-primary: #edf2fa;
+      --ink-secondary: #c4d1e6;
+      --ink-muted: #8fa3c2;
+      --accent: #748ffc;
+      --accent-hover: #5c7cfa;
+      --accent-soft: rgba(116, 143, 252, 0.2);
+      --teal: #22b8cf;
+      --teal-soft: rgba(34, 184, 207, 0.18);
+      --amber: #f59f3b;
+      --amber-soft: rgba(245, 159, 59, 0.18);
+      --green: #4ade80;
+      --green-soft: rgba(74, 222, 128, 0.18);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.18);
+      --border: #283a57;
+      --border-strong: #3b5278;
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.36);
+    }
+    html[data-tutor-theme="dark"] .svg-box svg { background: #e8eef7; border-color: #3b5278; }
+    html[data-tutor-theme="dark"] .quiz-opt.is-ok { color: #dcfce7; }
+    html[data-tutor-theme="dark"] .quiz-opt.is-no { color: #fee2e2; }
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -143,6 +170,22 @@
     }
     .unit-card:hover { transform: translateY(-2px); border-color: var(--accent); }
     .unit-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .track-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; align-items: center; }
+    .track-pills-label { font-size: 0.78rem; font-weight: 700; color: var(--ink-muted); margin-right: 4px; }
+    .track-pill {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .track-pill.is-active { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .unit-tracks { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+    .unit-track-chip { font-size: 0.68rem; font-weight: 700; padding: 1px 6px; border-radius: 6px; background: var(--bg-subtle); color: var(--ink-secondary); }
     .grade-tag {
       display: inline-block;
       padding: 2px 9px;
@@ -422,6 +465,14 @@
         </div>
         <input id="searchBox" class="search-input" type="search" placeholder="🔍 搜尋單元、公式或關鍵詞（如：三角函數、向量、矩陣、微積分、圓錐曲線...）" />
       </div>
+      <div class="track-pills" id="trackPills" role="group" aria-label="依學測與分科考科分流篩選">
+        <span class="track-pills-label">🎓 考科分流：</span>
+        <button type="button" class="track-pill is-active" data-track="all">全部考科（36）</button>
+        <button type="button" class="track-pill" data-track="mathA">學測 數A</button>
+        <button type="button" class="track-pill" data-track="mathB">學測 數B</button>
+        <button type="button" class="track-pill" data-track="mathJia">分科 數甲</button>
+        <button type="button" class="track-pill" data-track="mathYi">分科 數乙</button>
+      </div>
       <div id="unitGrid" class="unit-grid"></div>
     </section>
 
@@ -522,6 +573,7 @@
       homeView: document.getElementById('homeView'),
       labView: document.getElementById('labView'),
       gradePills: document.getElementById('gradePills'),
+      trackPills: document.getElementById('trackPills'),
       searchBox: document.getElementById('searchBox'),
       unitGrid: document.getElementById('unitGrid'),
       backListBtn: document.getElementById('backListBtn'),
@@ -557,6 +609,7 @@
 
     const st = {
       gradeFilter: 'all',
+      trackFilter: 'all',
       query: '',
       activeUnit: null,
       step: 0,
@@ -564,6 +617,8 @@
       p2: 0,
       animTimer: null,
     };
+
+    const TRACK_LABELS = { mathA: '數A', mathB: '數B', mathJia: '數甲', mathYi: '數乙' };
 
     const TRANSFORM_NAMES = ['逆時針旋轉 45°', '對 x 軸鏡射', '水平伸縮 ×1.6', '水平推移 Shear'];
 
@@ -1423,25 +1478,33 @@
       const q = (st.query || '').trim().toLowerCase();
       const filtered = UNITS.filter((u) => {
         if (st.gradeFilter !== 'all' && String(u.grade) !== st.gradeFilter) return false;
+        if (st.trackFilter !== 'all') {
+          const tr = Array.isArray(u.tracks) ? u.tracks : [];
+          if (!tr.includes(st.trackFilter)) return false;
+        }
         if (!q) return true;
         const hay = `${u.title} ${u.summary} ${u.misconception} ${(u.keywords || []).join(' ')}`.toLowerCase();
         return hay.includes(q);
       });
       dom.unitGrid.innerHTML = '';
       if (filtered.length === 0) {
-        dom.unitGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--ink-muted);padding:28px;">找不到符合條件的高中數學單元，請換個關鍵詞試試！</p>';
+        dom.unitGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--ink-muted);padding:28px;">目前篩選條件下沒有對應單元，試著切換考科分流或全部年級！</p>';
         return;
       }
       filtered.forEach((u) => {
         const card = document.createElement('article');
         card.className = 'unit-card';
         const gLabel = u.grade === 10 ? '高一（10年級）' : u.grade === 11 ? '高二（11年級）' : '高三（12年級）';
+        const trackBadges = (Array.isArray(u.tracks) ? u.tracks : [])
+          .map((t) => `<span class="unit-track-chip">${TRACK_LABELS[t] || t}</span>`)
+          .join('');
         card.innerHTML = `
           <div class="unit-card-head">
             <span class="grade-tag g${u.grade}">${gLabel}</span>
             <span style="font-size:0.74rem;color:var(--ink-muted);font-weight:700;">#${u.id - 199}</span>
           </div>
           <h3>${esc(u.title)}</h3>
+          <div class="unit-tracks">${trackBadges}</div>
           <p>${esc(u.summary)}</p>
           <div class="unit-miscon-mini">⚠️ ${esc(u.misconception)}</div>
         `;
@@ -1625,6 +1688,15 @@
         renderUnitGrid();
       });
     });
+    if (dom.trackPills) {
+      dom.trackPills.querySelectorAll('.track-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          st.trackFilter = btn.dataset.track || 'all';
+          dom.trackPills.querySelectorAll('.track-pill').forEach((b) => b.classList.toggle('is-active', b === btn));
+          renderUnitGrid();
+        });
+      });
+    }
     dom.searchBox.addEventListener('input', () => {
       st.query = dom.searchBox.value;
       renderUnitGrid();
@@ -1688,6 +1760,12 @@
       if (!msg || typeof msg !== 'object') return;
       if (msg.type === 'SH_MATH_WORDS_SYNC') {
         if (msg.theme) document.documentElement.dataset.tutorTheme = msg.theme;
+        if (msg.track && ['all', 'mathA', 'mathB', 'mathJia', 'mathYi'].includes(msg.track)) {
+          st.trackFilter = msg.track;
+          if (dom.trackPills) {
+            dom.trackPills.querySelectorAll('.track-pill').forEach((b) => b.classList.toggle('is-active', b.dataset.track === st.trackFilter));
+          }
+        }
         if (msg.stop) { stopAutoAnim(); return; }
         if (Number.isInteger(msg.unitId) && msg.unitId >= 200) {
           openUnit(msg.unitId);
@@ -1697,15 +1775,16 @@
           dom.gradePills.querySelectorAll('.pill-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.g === st.gradeFilter));
           if (typeof msg.query === 'string') { st.query = msg.query; dom.searchBox.value = msg.query; }
           renderUnitGrid();
-        } else if (msg.showHome) {
-          showHome();
+        } else if (msg.showHome || msg.track) {
+          if (msg.showHome) showHome();
+          renderUnitGrid();
         }
       }
     });
 
     try {
       const t = localStorage.getItem('sh_tutor_color_theme_v1');
-      if (t) document.documentElement.dataset.tutorTheme = t === 'mint' || t === 'contrast' ? t : 'paper';
+      if (t) document.documentElement.dataset.tutorTheme = ['mint', 'contrast', 'dark'].includes(t) ? t : 'paper';
     } catch (_) {}
 
     renderUnitGrid();

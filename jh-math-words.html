@@ -62,6 +62,33 @@
       --border: #94a3b8;
       --border-strong: #475569;
     }
+    html[data-tutor-theme="dark"] {
+      color-scheme: dark;
+      --bg-page: #0f172a;
+      --bg-surface: #162235;
+      --bg-subtle: #1e2e47;
+      --bg-scene: #131e30;
+      --ink-primary: #edf2fa;
+      --ink-secondary: #c4d1e6;
+      --ink-muted: #8fa3c2;
+      --accent: #748ffc;
+      --accent-hover: #5c7cfa;
+      --accent-soft: rgba(116, 143, 252, 0.2);
+      --teal: #22b8cf;
+      --teal-soft: rgba(34, 184, 207, 0.18);
+      --amber: #f59f3b;
+      --amber-soft: rgba(245, 159, 59, 0.18);
+      --green: #4ade80;
+      --green-soft: rgba(74, 222, 128, 0.18);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.18);
+      --border: #283a57;
+      --border-strong: #3b5278;
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.36);
+    }
+    html[data-tutor-theme="dark"] .svg-box svg { background: #e8eef7; border-color: #3b5278; }
+    html[data-tutor-theme="dark"] .quiz-opt.is-ok { color: #dcfce7; }
+    html[data-tutor-theme="dark"] .quiz-opt.is-no { color: #fee2e2; }
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -1735,7 +1762,7 @@
     // Init theme from localStorage when opened standalone
     try {
       const t = localStorage.getItem('sh_tutor_color_theme_v1') || localStorage.getItem('jh_tutor_color_theme_v1');
-      if (t) document.documentElement.dataset.tutorTheme = t === 'mint' || t === 'contrast' ? t : 'paper';
+      if (t) document.documentElement.dataset.tutorTheme = ['mint', 'contrast', 'dark'].includes(t) ? t : 'paper';
     } catch (_) {}
 
     renderUnitGrid();

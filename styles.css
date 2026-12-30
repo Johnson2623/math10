@@ -1,5 +1,5 @@
 /* ==========================================================================
-   國中全科圖解小幫手 — Academic Focus Palette & Eye-Care Theme System
+   高中全科圖解小幫手 — Academic Focus Palette & Eye-Care Theme System
    色彩語意：步驟 1 上傳（深海青）｜步驟 2 修圖下載（琥珀橘）｜步驟 3 問 AI（學院靛藍）
    ========================================================================== */
 
@@ -134,6 +134,44 @@ html[data-theme="contrast"] {
   --shadow-md: 0 4px 16px rgba(10, 16, 26, 0.12);
 }
 
+/* Midnight Study Dark Theme (深夜刷題深色護眼模式：低眩光深藍灰，夜間刷題不刺眼) */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-page: #0f172a;
+  --bg-surface: #162235;
+  --bg-subtle: #1e2e47;
+  --bg-canvas: #0b1220;
+  --bg-header: rgba(15, 23, 42, 0.95);
+  --ink-primary: #edf2fa;
+  --ink-secondary: #c4d1e6;
+  --ink-muted: #8fa3c2;
+  --border-soft: #283a57;
+  --border-strong: #3b5278;
+  --step-1: #22b8cf;
+  --step-1-hover: #15aabf;
+  --step-1-soft: rgba(34, 184, 207, 0.16);
+  --step-2: #f59f3b;
+  --step-2-hover: #e68a1e;
+  --step-2-soft: rgba(245, 159, 59, 0.16);
+  --step-3: #748ffc;
+  --step-3-hover: #5c7cfa;
+  --step-3-soft: rgba(116, 143, 252, 0.18);
+  --accent-coral: #f87171;
+  --accent-coral-soft: rgba(248, 113, 113, 0.18);
+  --accent-slate: #94a3b8;
+  --accent-slate-soft: #1e2d45;
+  --subj-auto: #22b8cf;
+  --subj-math: #748ffc;
+  --subj-chinese: #f87171;
+  --subj-english: #a78bfa;
+  --subj-science: #4ade80;
+  --subj-social: #fbbf24;
+  --subj-life: #38bdf8;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.56);
+}
+
 *,
 *::before,
 *::after {
@@ -160,7 +198,8 @@ body {
 }
 
 html[data-theme="mint"] body,
-html[data-theme="contrast"] body {
+html[data-theme="contrast"] body,
+html[data-theme="dark"] body {
   background-image: none;
 }
 
@@ -3815,4 +3854,1134 @@ html[data-theme="mint"] .twin-mantra {
 }
 .math-words-iframe.is-hidden {
   display: none !important;
+}
+
+/* ==========================================================================
+   P0 Senior High Upgrades: Dark Mode Polish, Debug Mode, Multi-Choice Selector,
+   Error-Cause Tags, Print Hide-Notes Toggle & JSON Backup Controls
+   ========================================================================== */
+html[data-theme="dark"] .select-input,
+html[data-theme="dark"] .inquiry-textarea,
+html[data-theme="dark"] #promptPreview,
+html[data-theme="dark"] .choice-pill,
+html[data-theme="dark"] .subject-chip,
+html[data-theme="dark"] .option-chip,
+html[data-theme="dark"] .sample-chip,
+html[data-theme="dark"] .quick-tag,
+html[data-theme="dark"] .rescue-chip,
+html[data-theme="dark"] .btn-secondary,
+html[data-theme="dark"] .tool-btn,
+html[data-theme="dark"] .nb-card,
+html[data-theme="dark"] .twin-card,
+html[data-theme="dark"] .twin-side,
+html[data-theme="dark"] .manual-card,
+html[data-theme="dark"] .modal-card {
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  border-color: var(--border-strong);
+}
+
+html[data-theme="dark"] .twin-side-svg {
+  background: #e8eef7;
+  border-radius: 8px;
+  padding: 4px;
+}
+
+html[data-theme="dark"] .btn-primary,
+html[data-theme="dark"] .btn-cobalt,
+html[data-theme="dark"] .btn-amber {
+  color: #0b1220;
+}
+
+html[data-theme="dark"] .math-words-iframe-wrap {
+  background: #0f172a;
+}
+
+/* Subtle calmer motion for Senior High grades (g10/g11/g12) */
+html[data-grade="g10"] .owl-body-group,
+html[data-grade="g11"] .owl-body-group,
+html[data-grade="g12"] .owl-body-group {
+  animation: none;
+}
+
+/* Multi-Choice Specific Option Selector ((1)~(5)) */
+.multi-opt-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-soft);
+}
+.multi-opt-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+.multi-opt-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.multi-opt-btn {
+  min-width: 38px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.multi-opt-btn:hover {
+  border-color: var(--step-3);
+  color: var(--step-3);
+}
+.multi-opt-btn.is-selected {
+  background: var(--step-3);
+  border-color: var(--step-3);
+  color: #ffffff;
+}
+html[data-theme="dark"] .multi-opt-btn.is-selected {
+  color: #0b1220;
+}
+
+/* Error-Cause Tag Picker (Editor Save Bar & Notebook Cards) */
+.error-tag-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  border: 1px dashed var(--border-strong);
+}
+.error-tag-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  margin-right: 2px;
+}
+.error-tag-chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.error-tag-chip:hover {
+  border-color: var(--step-2);
+  color: var(--step-2);
+}
+.error-tag-chip.is-selected {
+  background: var(--step-2-soft);
+  border-color: var(--step-2);
+  color: var(--step-2);
+}
+
+/* Notebook Upgraded Toolbar: Print Options, Error Tag Badges, JSON Backup */
+.nb-print-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.nb-hide-notes-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+.nb-card-err-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 4px 0 6px;
+}
+.nb-err-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--ink-muted);
+  font-size: 0.71rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.nb-err-pill.is-active {
+  background: var(--step-2-soft);
+  border-color: var(--step-2);
+  color: var(--step-2);
+}
+.nb-err-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 0 18px 8px;
+}
+.nb-err-filter-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+.nb-io-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.nb-top-error-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--step-2-soft);
+  border: 1px solid var(--step-2);
+  color: var(--step-2);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   P1 Senior High Upgrades: Math Track Selector (數A/數B/數甲/數乙) &
+   Cross-Chapter Math Strategy Decision Trees (破題決策樹)
+   ========================================================================== */
+.math-track-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-soft);
+}
+.math-track-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  margin-right: 2px;
+}
+.track-pill-btn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-size: 0.77rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.track-pill-btn:hover {
+  border-color: var(--step-1);
+  color: var(--step-1);
+}
+.track-pill-btn.is-selected {
+  background: var(--step-1);
+  border-color: var(--step-1);
+  color: #ffffff;
+}
+html[data-theme="dark"] .track-pill-btn.is-selected {
+  color: #0b1220;
+}
+
+.math-words-strategy-view {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 14px 18px 24px;
+  background: var(--bg-page);
+}
+.math-words-strategy-view.is-hidden {
+  display: none !important;
+}
+.strategy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(430px, 1fr));
+  gap: 14px;
+}
+@media (max-width: 600px) {
+  .strategy-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.strategy-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.strategy-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.strategy-card-head h4 {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--ink-primary);
+}
+.strategy-trigger {
+  font-size: 0.78rem;
+  color: var(--step-1);
+  background: var(--step-1-soft);
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+.strategy-branch-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.strategy-branch-row {
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.strategy-branch-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.strategy-branch-cond {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+.strategy-branch-method {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--step-3);
+}
+.strategy-branch-formula {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+}
+.strategy-branch-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 2px;
+}
+.strategy-branch-trap {
+  font-size: 0.74rem;
+  color: var(--step-2);
+  font-weight: 600;
+  flex: 1 1 200px;
+}
+.strategy-jump-btn {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--step-3);
+  background: var(--bg-surface);
+  color: var(--step-3);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.strategy-jump-btn:hover {
+  background: var(--step-3);
+  color: #ffffff;
+}
+html[data-theme="dark"] .strategy-jump-btn:hover {
+  color: #0b1220;
+}
+
+/* ==========================================================================
+   P2 Upgrades: Study Timer / Pomodoro, Physics & Chemistry 12-Unit Simulator,
+   and Ebbinghaus Spaced Repetition Mistake Review Badges
+   ========================================================================== */
+.study-timer-widget {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px 2px 4px;
+  border-radius: 999px;
+  border: 1px solid var(--border-mid);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+.study-timer-widget.is-running {
+  border-color: var(--step-3);
+  background: var(--step-3-soft);
+}
+.study-timer-widget.is-alert {
+  border-color: #d97706;
+  background: rgba(245, 158, 11, 0.16);
+}
+.timer-play-btn {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.study-timer-widget.is-running .timer-play-btn {
+  color: var(--step-3);
+}
+.timer-mode-select {
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+.timer-reset-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.timer-reset-btn:hover {
+  border-color: var(--step-1);
+  color: var(--step-1);
+}
+
+/* Science Button Accent */
+.math-words-twins-btn.is-science-btn {
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #047857;
+}
+html[data-theme="dark"] .math-words-twins-btn.is-science-btn {
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.4);
+}
+
+/* P2: Physics & Chemistry 12-Unit Simulator View */
+.math-words-science-view {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 14px 18px 22px;
+  background: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.science-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 275px) 1fr;
+  gap: 14px;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .science-layout {
+    grid-template-columns: 1fr;
+  }
+}
+.science-unit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 540px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.science-unit-btn {
+  text-align: left;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-soft);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: all var(--transition-fast);
+}
+.science-unit-btn:hover {
+  border-color: var(--step-1);
+  background: var(--step-1-soft);
+}
+.science-unit-btn.is-active {
+  border-color: var(--step-3);
+  background: var(--step-3-soft);
+  box-shadow: 0 2px 8px rgba(59, 76, 192, 0.14);
+}
+.science-unit-tag {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--step-1);
+}
+.science-unit-btn.is-chem .science-unit-tag {
+  color: #059669;
+}
+html[data-theme="dark"] .science-unit-btn.is-chem .science-unit-tag {
+  color: #34d399;
+}
+.science-unit-name {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+.science-stage-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+}
+.science-stage-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.science-stage-head h4 {
+  margin: 4px 0 0;
+  font-size: 1.05rem;
+  color: var(--ink-primary);
+}
+.science-svg-box {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+  background: #f8fafc;
+}
+.science-svg-box svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+}
+.science-readout {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--step-3-soft);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.science-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+.science-slider-item {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.science-slider-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+.science-slider-val {
+  font-family: var(--font-mono);
+  color: var(--step-3);
+}
+.science-slider-item input[type="range"] {
+  width: 100%;
+  accent-color: var(--step-3);
+  cursor: pointer;
+}
+.science-summary {
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+.science-miscon {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.12);
+  border-left: 3.5px solid #d97706;
+  color: var(--ink-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* P2: Ebbinghaus Spaced Repetition Mistake Review Badges & Buttons */
+.nb-filter-btn.is-due-filter {
+  border-color: rgba(234, 88, 12, 0.45);
+  color: #c2410c;
+}
+html[data-theme="dark"] .nb-filter-btn.is-due-filter {
+  color: #fb923c;
+  border-color: rgba(251, 146, 60, 0.45);
+}
+.nb-filter-btn.is-due-filter.is-active {
+  background: #ea580c;
+  border-color: #ea580c;
+  color: #ffffff;
+}
+.nb-due-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  margin-left: 3px;
+  border-radius: 999px;
+  background: #ea580c;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+.nb-filter-btn.is-active .nb-due-badge {
+  background: rgba(255, 255, 255, 0.28);
+}
+.nb-review-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+.nb-review-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-soft);
+  color: var(--ink-secondary);
+}
+.nb-review-pill.is-due {
+  background: rgba(234, 88, 12, 0.14);
+  border-color: rgba(234, 88, 12, 0.45);
+  color: #c2410c;
+}
+html[data-theme="dark"] .nb-review-pill.is-due {
+  color: #fb923c;
+}
+.nb-spent-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--step-3-soft);
+  color: var(--step-3);
+  font-family: var(--font-mono);
+}
+.nb-review-check-btn {
+  border-color: #16a34a !important;
+  color: #15803d !important;
+}
+html[data-theme="dark"] .nb-review-check-btn {
+  color: #4ade80 !important;
+}
+.nb-review-check-btn:hover {
+  background: #16a34a !important;
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   UI-P0 & UI-P1: Senior High Sleek Workstation, Sticky Action Dock,
+   Preferences Summary Capsule, Collapsible Prompt, Math Symbol Bar,
+   Global Ctrl+K Spotlight Search, and Debug-Mode Brush Linkage
+   ========================================================================== */
+
+/* 1. Sleek Senior High Top Bar (Hide playful owl & swatch legend on g10/g11/g12) */
+html[data-grade="g10"] .mascot-owl-btn,
+html[data-grade="g11"] .mascot-owl-btn,
+html[data-grade="g12"] .mascot-owl-btn,
+html[data-grade="g10"] .color-legend,
+html[data-grade="g11"] .color-legend,
+html[data-grade="g12"] .color-legend {
+  display: none;
+}
+
+html[data-grade="g10"] .flow-cue-bar,
+html[data-grade="g11"] .flow-cue-bar,
+html[data-grade="g12"] .flow-cue-bar {
+  padding: 6px 14px;
+  gap: 8px;
+}
+
+.quick-search-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-mid);
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+.quick-search-trigger-btn:hover {
+  border-color: var(--step-3);
+  background: var(--step-3-soft);
+  color: var(--step-3);
+}
+.kbd-hint {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  color: var(--ink-muted);
+}
+
+/* Collapsible Voice Guide Popover */
+.voice-menu-wrap {
+  position: relative;
+  display: inline-flex;
+}
+.voice-menu-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 60;
+  min-width: 175px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-mid);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.voice-menu-popover.is-hidden {
+  display: none;
+}
+.voice-menu-popover .speak-pill-btn {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+/* 2. Preferences Summary Capsule & Collapsible Semester Drawer */
+.prefs-summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  border: 1.5px solid var(--border-soft);
+}
+.prefs-summary-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.prefs-summary-icon {
+  font-size: 0.95rem;
+}
+.prefs-summary-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.prefs-summary-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  color: var(--ink-primary);
+}
+.prefs-summary-chip.is-accent {
+  background: var(--step-3-soft);
+  border-color: rgba(59, 76, 192, 0.35);
+  color: var(--step-3);
+}
+.prefs-drawer-btn {
+  white-space: nowrap;
+  font-size: 0.76rem;
+  padding: 4px 10px;
+}
+.prefs-drawer-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px dashed var(--border-mid);
+  background: var(--bg-subtle);
+}
+.prefs-drawer-body.is-collapsed {
+  display: none;
+}
+
+.quick-highfreq-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.quick-highfreq-block .math-track-bar {
+  margin-top: 0;
+}
+.choice-grid.is-compact-mode .choice-pill {
+  padding: 8px 11px;
+}
+.choice-grid.is-compact-mode .choice-pill-sub {
+  font-size: 0.73rem;
+}
+
+.math-words-inline-bar.is-always-visible {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-soft);
+}
+
+/* 3. Collapsible Prompt Preview Card */
+.prompt-head-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.prompt-collapse-btn {
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-mid);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.prompt-collapse-btn:hover {
+  border-color: var(--step-3);
+  color: var(--step-3);
+}
+.prompt-output-card.is-collapsed-preview #promptPreview {
+  min-height: 44px;
+  height: 44px;
+  max-height: 44px;
+  overflow: hidden;
+  opacity: 0.78;
+  resize: none;
+  cursor: pointer;
+}
+
+/* 4. Sticky Action Dock inside Right Panel + Mobile Sticky Bottom Dock */
+.prompt-cta-bar.is-sticky-dock {
+  position: sticky;
+  bottom: 0;
+  z-index: 25;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-mid);
+  box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.08);
+}
+html[data-theme="dark"] .prompt-cta-bar.is-sticky-dock {
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.48);
+}
+.prompt-cta-bar.is-sticky-dock .ai-launch-row {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr 1fr;
+  gap: 6px;
+}
+.prompt-cta-bar.is-sticky-dock .ai-launch-row .btn {
+  font-size: 0.78rem;
+  padding: 7px 8px;
+}
+
+.mobile-quick-dock {
+  display: none;
+}
+@media (max-width: 768px) {
+  body {
+    padding-bottom: 66px;
+  }
+  .mobile-quick-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 80;
+    display: grid;
+    grid-template-columns: 1fr 0.9fr 1.35fr;
+    gap: 8px;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: var(--bg-surface);
+    border-top: 1.5px solid var(--border-mid);
+    box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.12);
+  }
+  .mobile-dock-btn {
+    padding: 9px 8px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border-mid);
+    background: var(--bg-subtle);
+    color: var(--ink-primary);
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .mobile-dock-btn.is-primary {
+    background: var(--step-3);
+    border-color: var(--step-3);
+    color: #ffffff;
+  }
+  html[data-theme="dark"] .mobile-dock-btn.is-primary {
+    color: #0b1220;
+  }
+  .prompt-cta-bar.is-sticky-dock {
+    position: static;
+  }
+}
+
+/* 5. UI-P1: High School Math Symbol Quick-Insert Bar */
+.math-symbol-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-soft);
+  margin-bottom: 6px;
+}
+.math-sym-tabs {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.math-sym-tab {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.math-sym-tab.is-active {
+  background: var(--step-3-soft);
+  border-color: rgba(59, 76, 192, 0.3);
+  color: var(--step-3);
+}
+.math-sym-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.math-sym-key {
+  min-width: 28px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 7px;
+  border: 1px solid var(--border-mid);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.math-sym-key:hover {
+  border-color: var(--step-3);
+  background: var(--step-3);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+html[data-theme="dark"] .math-sym-key:hover {
+  color: #0b1220;
+}
+
+/* 6. UI-P1: Global Cross-5-Tab Spotlight Search inside Concept Center */
+.global-concept-search-bar {
+  position: relative;
+  padding: 10px 18px 8px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-soft);
+}
+.global-search-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.global-search-icon {
+  position: absolute;
+  left: 12px;
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+.global-search-input {
+  width: 100%;
+  padding: 9px 36px 9px 36px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-mid);
+  background: var(--bg-subtle);
+  color: var(--ink-primary);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.global-search-input:focus {
+  outline: none;
+  border-color: var(--step-3);
+  background: var(--bg-surface);
+  box-shadow: 0 0 0 3px var(--step-3-soft);
+}
+.global-search-clear {
+  position: absolute;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: none;
+  background: var(--border-soft);
+  color: var(--ink-secondary);
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.global-search-results {
+  margin-top: 8px;
+  max-height: 260px;
+  overflow-y: auto;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-mid);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-md);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.global-search-results.is-hidden {
+  display: none;
+}
+.global-search-item {
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.global-search-item:hover {
+  background: var(--step-3-soft);
+  border-color: rgba(59, 76, 192, 0.25);
+}
+.global-search-item-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.global-search-item-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+.global-search-item-sub {
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.global-search-badge {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-soft);
+  color: var(--step-1);
+}
+.global-search-empty {
+  padding: 14px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+/* 7. UI-P1: Debug Mode Banner & Brush Visual Guidance */
+.debug-editor-hint {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(59, 76, 192, 0.1);
+  border: 1.5px solid rgba(59, 76, 192, 0.35);
+  color: var(--ink-primary);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  margin-bottom: 8px;
+}
+.tool-btn.is-muted-in-debug {
+  opacity: 0.45;
+}
+.tool-btn.is-recommended-in-debug {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.18);
 }

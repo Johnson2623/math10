@@ -537,10 +537,162 @@
     { phrase: '雙曲線', unitId: 234, twinId: 'sh_ellipse_hyperbola', note: '易混詞：雙曲線是「c 最大（c²=a²+b²）」，開口方向看正號項！' }
   ];
 
+  // Taiwan 108 Curriculum Exam Track Mapping per Unit (mathA / mathB / mathJia / mathYi)
+  const ALL_TRACKS = ['mathA', 'mathB', 'mathJia', 'mathYi'];
+  const SH_UNIT_TRACKS = {
+    200: ALL_TRACKS, 201: ALL_TRACKS, 202: ALL_TRACKS, 203: ALL_TRACKS,
+    204: ALL_TRACKS, 205: ALL_TRACKS, 206: ALL_TRACKS, 207: ALL_TRACKS,
+    208: ALL_TRACKS, 209: ALL_TRACKS, 210: ALL_TRACKS, 211: ALL_TRACKS,
+    212: ['mathA', 'mathB', 'mathJia'],
+    213: ['mathA', 'mathJia'],
+    214: ALL_TRACKS,
+    215: ALL_TRACKS,
+    216: ['mathA', 'mathJia', 'mathYi'],
+    217: ['mathA', 'mathJia', 'mathYi'],
+    218: ['mathA', 'mathB', 'mathJia'],
+    219: ['mathA', 'mathJia'],
+    220: ['mathA', 'mathJia'],
+    221: ALL_TRACKS,
+    222: ['mathA', 'mathJia'],
+    223: ALL_TRACKS,
+    224: ['mathJia', 'mathYi'],
+    225: ['mathJia', 'mathYi'],
+    226: ['mathJia', 'mathYi'],
+    227: ['mathJia', 'mathYi'],
+    228: ['mathJia', 'mathYi'],
+    229: ['mathJia', 'mathYi'],
+    230: ['mathJia'],
+    231: ['mathJia', 'mathYi'],
+    232: ['mathJia'],
+    233: ['mathJia'],
+    234: ['mathJia'],
+    235: ['mathJia', 'mathYi'],
+  };
+  SH_UNITS.forEach((u) => {
+    u.tracks = SH_UNIT_TRACKS[u.id] || ALL_TRACKS;
+  });
+
+  // 8 Cross-Chapter High School Math Problem-Solving Decision Trees (破題決策樹)
+  const SH_STRATEGY_TREES = [
+    {
+      id: 'tree_extrema',
+      category: 'extrema',
+      categoryLabel: '極值問題',
+      title: '看到「求最大值／最小值（極值）」→ 5 路破題分流',
+      trigger: '題目關鍵詞：最大值、最小值、極大值、極小值、最高利潤、最短距離',
+      tracks: ALL_TRACKS,
+      branches: [
+        { cond: '二次函數（開口拋物線）', method: '配方法求頂點 (h, k)', formula: 'y = a(x-h)² + k', trap: '有限制範圍時，頂點若不在區間內必改代端點！', unitId: 130 },
+        { cond: '兩正數「和」與「積」互求', method: '算幾不等式', formula: '(a+b)/2 ≥ √(ab)', trap: '一正、二定、三相等（必驗 a = b 可成立！）', unitId: 200 },
+        { cond: '「平方和」配「一次式」', method: '柯西不等式', formula: '(a₁²+a₂²)(b₁²+b₂²) ≥ (a₁b₁+a₂b₂)²', trap: '等號成立條件為兩向量平行（成比例）', unitId: 216 },
+        { cond: '同角 a sinθ + b cosθ', method: '三角函數疊合', formula: '√(a²+b²) sin(θ+φ)', trap: '若限制 θ 區間，必畫單位圓檢驗邊界！', unitId: 213 },
+        { cond: '三次以上高次函數（數甲／數乙）', method: '一階導數 f\'(x) = 0', formula: '臨界點 ＋ 閉區間兩端點比大小', trap: 'f\'(c)=0 不一定是極值（如 x³ 在 0 是反曲點）', unitId: 227 }
+      ]
+    },
+    {
+      id: 'tree_triangle_area',
+      category: 'geometry',
+      categoryLabel: '幾何與空間',
+      title: '看到「解三角形／求長度與面積」→ 4 路破題分流',
+      trigger: '題目關鍵詞：外接圓半徑 R、兩邊夾角、三邊長、三角形面積、平行四邊形面積',
+      tracks: ALL_TRACKS,
+      branches: [
+        { cond: '已知兩邊一夾角（SAS）或三邊（SSS）', method: '餘弦定理', formula: 'c² = a² + b² - 2ab cosC', trap: '已知三邊求角記得移項 cosC = (a²+b²-c²)/2ab', unitId: 211 },
+        { cond: '已知兩角一邊或出現外接圓半徑 R', method: '正弦定理', formula: 'a/sinA = b/sinB = c/sinC = 2R', trap: '常漏乘 2（是直徑 2R 不是 R）；SSA 留意兩解！', unitId: 211 },
+        { cond: '平面坐標三頂點或兩平面向量', method: '二階行列式面積公式', formula: '△ = ½ |ad - bc|', trap: '行列式有正負號，求面積必加絕對值並乘 ½', unitId: 217 },
+        { cond: '空間三頂點或兩空間向量（數A／數甲）', method: '空間向量外積', formula: '△ = ½ |a × b|', trap: '向量須先共用同一起點（如 AB × AC）', unitId: 219 }
+      ]
+    },
+    {
+      id: 'tree_space',
+      category: 'geometry',
+      categoryLabel: '幾何與空間',
+      title: '看到「空間距離／夾角／交點／歪斜線」→ 4 路破題分流',
+      trigger: '題目關鍵詞：點到平面、點到空間直線、兩面角、垂足、歪斜線、投影點',
+      tracks: ['mathA', 'mathJia'],
+      branches: [
+        { cond: '點到平面距離', method: '點到平面距離公式', formula: 'd = |ax₀+by₀+cz₀-d| / √(a²+b²+c²)', trap: '平面方程式常數項移到同一側再代入！', unitId: 219 },
+        { cond: '點到空間直線距離／求垂足', method: '設直線參數式 P(t)', formula: 'P(t) 滿足 向量QP · 方向向量v = 0', trap: '參數式是空間直線最萬用的鑰匙，解出 t 即得垂足', unitId: 220 },
+        { cond: '求兩平面夾角（兩面角）', method: '兩法向量內積求夾角', formula: 'cosθ = (n₁·n₂) / (|n₁||n₂|)', trap: '兩平面有銳角與鈍角兩組夾角（互補），依題意取捨', unitId: 219 },
+        { cond: '判斷空間兩直線關係', method: '比對方向向量＋解參數聯立', formula: '不成比例且聯立無解 ⇒ 歪斜線', trap: '空間中不相交不一定平行，必須先排除歪斜線！', unitId: 220 }
+      ]
+    },
+    {
+      id: 'tree_roots',
+      category: 'algebra',
+      categoryLabel: '代數與微積分',
+      title: '看到「求實根個數／餘式／因式分解」→ 4 路破題分流',
+      trigger: '題目關鍵詞：幾個實根、重根、無實數解、除以某式的餘式、在區間 (a,b) 有根',
+      tracks: ALL_TRACKS,
+      branches: [
+        { cond: '一元二次方程式判根', method: '判別式 D = b² - 4ac', formula: 'D > 0 兩異根；D = 0 重根；D < 0 無實根', trap: '係數含未知數時別忘檢查最高次項係數 ≠ 0', unitId: 117 },
+        { cond: '多項式除以一次／二次式求餘式', method: '餘式定理與除法原理', formula: 'f(x) = (x-a)(x-b)Q(x) + (rx + s)', trap: '除式為二次時，餘式須設一次式 rx + s！', unitId: 204 },
+        { cond: '判斷區間 (a, b) 內有無實根', method: '勘根定理（中間值定理）', formula: 'f(a)·f(b) < 0 ⇒ 必有奇數個實根', trap: 'f(a)·f(b) > 0 可能有偶數個實根（不能斷言無根！）', unitId: 231 },
+        { cond: '三次以上方程式實根個數', method: '移項作圖＋微分找波峰波谷', formula: 'f(x) = k ⇔ 曲線與水平線交點數', trap: '先算極大值與極小值高度，再比較水平線 k 的位置', unitId: 227 }
+      ]
+    },
+    {
+      id: 'tree_counting',
+      category: 'prob',
+      categoryLabel: '機率與矩陣',
+      title: '看到「排列組合／分球／條件機率」→ 4 路破題分流',
+      trigger: '題目關鍵詞：選法、排法、分給不同人、相同球、已知發生求機率、獨立／互斥',
+      tracks: ALL_TRACKS,
+      branches: [
+        { cond: '不同物選出後「有順序差」', method: '排列 P(n, k) 或先選再排', formula: 'P(n, k) = C(n, k) × k!', trap: '問自己「甲乙互換算不算不同結果」再決定 P 或 C', unitId: 208 },
+        { cond: '不同物選出「無順序差」', method: '組合 C(n, k)', formula: 'C(n, k) = n! / [k!(n-k)!]', trap: '平分成人數相同的 k 堆，務必除以 k! 去重！', unitId: 208 },
+        { cond: '「相同物」分給不同人／非負整數解', method: '重複組合 H(n, k)', formula: 'H(n, k) = C(n+k-1, k)', trap: '若每人「至少 1 個」，先每人發 1 個再套 H！', unitId: 208 },
+        { cond: '已知結果反推原因（如快篩陽性）', method: '條件機率與貝氏樹狀圖', formula: 'P(A|B) = P(A∩B) / P(B)', trap: '分母是所有導致 B 的分支總和；互斥 ≠ 獨立！', unitId: 209 }
+      ]
+    },
+    {
+      id: 'tree_conics',
+      category: 'geometry',
+      categoryLabel: '幾何與空間',
+      title: '看到「圓／拋物線／橢圓／雙曲線」→ 4 路破題分流',
+      trigger: '題目關鍵詞：焦點、準線、正焦弦、長軸短軸、漸近線、相切弦長',
+      tracks: ['mathA', 'mathB', 'mathJia'],
+      branches: [
+        { cond: '圓與直線交點、切線或弦長', method: '圓心距 d 與半徑 r 比大小', formula: '弦長 = 2√(r² - d²)', trap: '過圓外一點必有 2 條切線（小心漏掉鉛直切線！）', unitId: 203 },
+        { cond: '到定點 F 與定直線 L 等距', method: '拋物線標準式（一次項定開口）', formula: 'y² = 4cx，正焦弦長 |4c|', trap: '4c 是正焦弦長、|c| 才是焦距！', unitId: 232 },
+        { cond: '到兩焦點距離「和」固定（2a）', method: '橢圓標準式（分母大定長軸）', formula: 'x²/a² + y²/b² = 1，a² = b² + c²', trap: '橢圓焦點在內 ⇒ a 最大！且需滿足 2a > 2c', unitId: 233 },
+        { cond: '到兩焦點距離「差」固定（2a）', method: '雙曲線標準式（正號項定開口）', formula: 'x²/a² - y²/b² = 1，c² = a² + b²', trap: '雙曲線焦點在外 ⇒ c 最大！看正負不看分母大小', unitId: 234 }
+      ]
+    },
+    {
+      id: 'tree_calculus',
+      category: 'algebra',
+      categoryLabel: '代數與微積分',
+      title: '看到「極限／切線／反曲點／曲邊面積」→ 4 路破題分流',
+      trigger: '題目關鍵詞：無窮等比、切線方程式、遞增遞減、反曲點、所圍面積、旋轉體',
+      tracks: ['mathJia', 'mathYi'],
+      branches: [
+        { cond: '無窮等比級數求和', method: '檢驗公比收斂區間', formula: 'S = a₁ / (1 - r)（限 |r| < 1）', trap: 'r = 1 時數列收斂但級數發散，必先檢查 |r| < 1！', unitId: 224 },
+        { cond: '求曲線某點切線或過外點切線', method: '導數斜率 f\'(t) ＋ 點斜式', formula: 'y - f(t) = f\'(t)(x - t)', trap: '題目若給「曲線外」一點，必先設切點 (t, f(t))！', unitId: 226 },
+        { cond: '求凹凸區間與反曲點', method: '二階導數 f\'\'(x) 正負表', formula: 'f\'\' > 0 凹向上；f\'\' 變號 ⇒ 反曲點', trap: '不只算 f\'\'(c)=0，還要確認左右真的變號！', unitId: 227 },
+        { cond: '求曲線與 x 軸或兩曲線圍成「面積」', method: '先解交點，分段定積分', formula: '面積 = ∫(上曲線 - 下曲線)dx', trap: 'x 軸下方定積分為負值，切勿直接從頭積到尾抵銷！', unitId: 229 }
+      ]
+    },
+    {
+      id: 'tree_matrix_seq',
+      category: 'prob',
+      categoryLabel: '機率與矩陣',
+      title: '看到「遞迴數列／轉移矩陣／線性變換」→ 3 路破題分流',
+      trigger: '題目關鍵詞：aₙ₊₁ 與 aₙ、數學歸納法、長期市佔率、穩定狀態、旋轉鏡射面積',
+      tracks: ALL_TRACKS,
+      branches: [
+        { cond: '遞迴關係求一般項或證明通式', method: '列前 4 項找規律 ＋ 數學歸納法', formula: '基底 n=1 ＋ 假設 n=k 推 n=k+1', trap: '歸納法第二步務必明確代入 n=k 的假設！', unitId: 206 },
+        { cond: '多期比例流轉求長期穩定態', method: '馬可夫轉移矩陣解 AX = X', formula: '每直行元素 ≥ 0 且總和 = 1', trap: '記得補上狀態總和 x + y = 1 才能解出唯一穩定態！', unitId: 221 },
+        { cond: '二階矩陣旋轉／鏡射／伸縮與面積', method: '線性變換矩陣與行列式倍率', formula: '新面積 = |det(A)| × 原面積', trap: '先 A 後 B 的合成矩陣是 BA（由右往左乘向量）！', unitId: 222 }
+      ]
+    }
+  ];
+
   // Expose dedicated Senior High globals
   window.SH_MATH_WORDS_INDEX = SH_UNITS;
   window.SH_MATH_WORDS_TWINS = SH_TWINS;
   window.SH_MATH_WORDS_TRAPS = SH_TRAPS;
+  window.SH_MATH_STRATEGY_TREES = SH_STRATEGY_TREES;
 
   // Merge unified 7–12 Grade Spiral Ladder + Collections (SH 200–235 first, then JH 100–135)
   const jhUnits = Array.isArray(window.JH_MATH_WORDS_INDEX) ? window.JH_MATH_WORDS_INDEX : [];
