@@ -145,6 +145,13 @@
       </div>
     </div>
 
+    <!-- Mobile 3-Step Wizard Tabs (Matches 國中全科圖解小幫手 scrolling behavior on <=768px) -->
+    <nav id="mobileStepTabs" class="mobile-step-tabs" role="tablist" aria-label="手機三步驟操作分頁">
+      <button type="button" class="mobile-step-tab is-active" data-mobile-step="photo" aria-selected="true">1. 📸 拍題修圖</button>
+      <button type="button" class="mobile-step-tab" data-mobile-step="setup" aria-selected="false">2. ⚙️ 選需求</button>
+      <button type="button" class="mobile-step-tab" data-mobile-step="launch" aria-selected="false">3. 🚀 前往 Gemini</button>
+    </nav>
+
     <div class="workspace-grid">
       <!-- LEFT PANEL: Step 1 & 2 Subject Field + Image Upload + Interactive Editor -->
       <section id="imagePanel" class="panel panel-image" aria-labelledby="imagePanelHeading">
@@ -458,6 +465,7 @@
         </div>
 
         <div class="panel-body">
+          <div class="mobile-setup-only">
           <!-- UI-P0: Compact Settings Summary Capsule (Collapses one-time semester settings by default) -->
           <div id="prefsSummaryBar" class="prefs-summary-bar" role="region" aria-label="目前學習偏好摘要">
             <div class="prefs-summary-left">
@@ -815,7 +823,9 @@
               </div>
             </div>
           </div>
+          </div><!-- /.mobile-setup-only -->
 
+          <div class="mobile-launch-only">
           <!-- Generated Prompt Output (UI-P0: Collapsed preview by default to minimize scrolling) -->
           <div id="promptOutputCard" class="prompt-output-card is-collapsed-preview">
             <div class="prompt-output-head">
@@ -887,6 +897,7 @@
               <li><strong>若開了 Canvas 沒看到圖形</strong>：① 請點 Canvas 右上角從「<strong>程式碼（Code）</strong>」切換為<strong>「預覽（Preview）」</strong>；② 若出現純文字文件或空白圖框，直接點上方<strong>「🖼️ Canvas 沒顯示圖形！立刻修復」</strong>貼給 Gemini 即可立刻重畫！</li>
             </ol>
           </div>
+          </div><!-- /.mobile-launch-only -->
         </div>
       </section>
     </div>

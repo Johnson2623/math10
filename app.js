@@ -476,6 +476,7 @@
     promptPanel: document.getElementById('promptPanel'),
     activeSubjectBadge: document.getElementById('activeSubjectBadge'),
 
+    mobileStepTabs: document.getElementById('mobileStepTabs'),
     mobileQuickDock: document.getElementById('mobileQuickDock'),
     mobileDockSnapBtn: document.getElementById('mobileDockSnapBtn'),
     mobileDockSearchBtn: document.getElementById('mobileDockSearchBtn'),
@@ -5092,9 +5093,32 @@
       });
     }
 
+    // Mobile 3-Step Wizard Tabs (exact scrolling parity with 國中全科圖解小幫手)
+    const setMobileStep = (step) => {
+      const valid = ['photo', 'setup', 'launch'].includes(step) ? step : 'photo';
+      document.body.dataset.mobileTab = valid;
+      if (dom.mobileStepTabs) {
+        dom.mobileStepTabs.querySelectorAll('.mobile-step-tab').forEach((b) => {
+          const on = b.dataset.mobileStep === valid;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', String(on));
+        });
+      }
+    };
+    setMobileStep('photo');
+    if (dom.mobileStepTabs) {
+      dom.mobileStepTabs.querySelectorAll('.mobile-step-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setMobileStep(btn.dataset.mobileStep);
+          try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) {}
+        });
+      });
+    }
+
     // UI-P0: Mobile Bottom Sticky Quick Dock
     if (dom.mobileDockSnapBtn) {
       dom.mobileDockSnapBtn.addEventListener('click', () => {
+        setMobileStep('photo');
         if (dom.pickFileBtn) dom.pickFileBtn.click();
       });
     }
