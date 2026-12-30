@@ -1722,7 +1722,7 @@ button {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 80;
+  z-index: 120;
   background: rgba(20, 28, 34, 0.7);
   backdrop-filter: blur(4px);
   display: grid;
@@ -1988,7 +1988,7 @@ button {
   left: 50%;
   bottom: 24px;
   transform: translateX(-50%) translateY(20px);
-  z-index: 100;
+  z-index: 200;
   padding: 11px 18px;
   border-radius: var(--radius-pill);
   background: var(--ink-primary);
@@ -3356,11 +3356,27 @@ html[data-theme="mint"] .math-words-iframe-wrap {
 }
 
 @media (max-width: 720px) {
+  .modal-backdrop {
+    padding: 8px;
+  }
   .math-words-modal-card {
-    width: 100vw;
-    height: 96vh;
-    max-height: 96vh;
-    border-radius: 14px 14px 0 0;
+    width: 100%;
+    max-width: 100%;
+    height: 94vh;
+    max-height: 94vh;
+    border-radius: 14px;
+  }
+  .math-words-modal-head {
+    padding: 10px 12px;
+  }
+  .math-words-modal-head .modal-head-actions {
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  .math-words-modal-sub {
+    display: none;
   }
 }
 
@@ -4758,7 +4774,7 @@ html[data-theme="dark"] .prompt-cta-bar.is-sticky-dock {
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 80;
+    z-index: 70;
     display: grid;
     grid-template-columns: 1fr 0.9fr 1.35fr;
     gap: 8px;
@@ -4984,4 +5000,9 @@ html[data-theme="dark"] .math-sym-key:hover {
 .tool-btn.is-recommended-in-debug {
   border-color: #dc2626 !important;
   box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.18);
+}
+
+/* Global utility: guarantees any .is-hidden element is truly hidden regardless of display mode */
+.is-hidden {
+  display: none !important;
 }

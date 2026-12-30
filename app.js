@@ -2599,27 +2599,6 @@
     });
 
     dom.guidanceSelect.value = cfg.guidance;
-    if (dom.mathTrackBar) {
-      dom.mathTrackBar.querySelectorAll('.track-pill-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const track = btn.dataset.track || 'all';
-          if (!MATH_TRACK_PROFILES[track]) return;
-          state.promptConfig.mathTrack = track;
-          state.userEditedPrompt = false;
-          syncPromptControlsToState();
-          savePreferences();
-          syncShMathWordsIframe({ track });
-          if (state.activeMathWordsTab === 'strategy') renderMathStrategyGrid(mathStrategyCat);
-          const prof = MATH_TRACK_PROFILES[track];
-          showToast(
-            track === 'all'
-              ? '🎓 數學考科分流已切回「全部通用」'
-              : `🎓 已鎖定「${prof.label}」防超綱護欄並同步高中圖解篩選！`
-          );
-        });
-      });
-    }
-
     if (dom.guidanceChips) {
       dom.guidanceChips.querySelectorAll('.choice-pill[data-guidance]').forEach((btn) => {
         const selected = btn.dataset.guidance === cfg.guidance;
@@ -4697,6 +4676,7 @@
 
   function closeMathWordsDrawer() {
     stopSpeaking();
+    clearGlobalConceptSearch();
     syncMathWordsIframe({ stop: true });
     if (dom.mathWordsModal) dom.mathWordsModal.classList.add('is-hidden');
   }
@@ -5409,15 +5389,6 @@
       });
     }
 
-    if (dom.mathTrackBar) {
-      const trackVal = cfg.mathTrack || 'all';
-      dom.mathTrackBar.querySelectorAll('.track-pill-btn').forEach((btn) => {
-        const selected = btn.dataset.track === trackVal;
-        btn.classList.toggle('is-selected', selected);
-        btn.setAttribute('aria-pressed', String(selected));
-      });
-    }
-
     if (dom.multiOptPills) {
       dom.multiOptPills.querySelectorAll('.multi-opt-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -5810,6 +5781,7 @@
   // Init
   // --------------------------------------------------------------------------
   async function hydrateSeniorHighStudioVoices() {
+    if (window.location && window.location.protocol === 'file:') return;
     try {
       const res = await fetch('audio/voices.json', { cache: 'no-store' });
       if (!res.ok) return;
