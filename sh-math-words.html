@@ -1,0 +1,1718 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>高中數學概念圖解｜高一至高三 36 單元離線互動動畫詞典</title>
+  <style>
+    :root {
+      --bg-page: #f3f6fb;
+      --bg-surface: #ffffff;
+      --bg-subtle: #e7edf6;
+      --bg-scene: #f8fbff;
+      --ink-primary: #141f33;
+      --ink-secondary: #41516b;
+      --ink-muted: #687891;
+      --accent: #3b4cc0;
+      --accent-hover: #2d3b9e;
+      --accent-soft: #eaeefc;
+      --teal: #0e7490;
+      --teal-soft: #e0f3f8;
+      --amber: #c86b0d;
+      --amber-soft: #fef1e1;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --red: #c73e3a;
+      --red-soft: #fdeceb;
+      --border: #d7e0ee;
+      --border-strong: #b7c5db;
+      --shadow: 0 6px 20px rgba(20, 31, 51, 0.08);
+    }
+    html[data-tutor-theme="mint"] {
+      --bg-page: #c4d5ce;
+      --bg-surface: #d5e2dc;
+      --bg-subtle: #b8cdc4;
+      --bg-scene: #cddcd6;
+      --ink-primary: #112224;
+      --ink-secondary: #284245;
+      --ink-muted: #3e5b5f;
+      --accent: #2d3c9b;
+      --accent-hover: #202c78;
+      --accent-soft: #bfc7e3;
+      --teal: #0b5d73;
+      --teal-soft: #b6d4dc;
+      --amber: #9c5308;
+      --amber-soft: #d9ceb5;
+      --border: #96b2a8;
+      --border-strong: #729488;
+    }
+    html[data-tutor-theme="contrast"] {
+      --bg-page: #ffffff;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f4f9;
+      --bg-scene: #f8fafc;
+      --ink-primary: #0a101a;
+      --ink-secondary: #1e2c40;
+      --ink-muted: #3c4f68;
+      --accent: #2a39a8;
+      --accent-hover: #1d2982;
+      --accent-soft: #dee4fc;
+      --teal: #095c74;
+      --teal-soft: #d5f0f8;
+      --border: #94a3b8;
+      --border-strong: #475569;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    body.is-tutor-embedded { padding-bottom: 84px; }
+    .topbar {
+      background: linear-gradient(135deg, var(--teal) 0%, var(--accent) 100%);
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    body.is-tutor-embedded .topbar { display: none; }
+    .topbar h1 { margin: 0; font-size: 1.18rem; }
+    .topbar p { margin: 2px 0 0; font-size: 0.82rem; opacity: 0.92; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 14px 16px 28px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .grade-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill-btn {
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+    .pill-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .pill-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .search-input {
+      flex: 1 1 220px;
+      min-width: 180px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font: inherit;
+      font-size: 0.88rem;
+    }
+    .search-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59, 76, 192, 0.15); }
+    .unit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 12px;
+    }
+    .unit-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 140ms ease, border-color 140ms ease;
+    }
+    .unit-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .unit-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .grade-tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .grade-tag.g10 { background: var(--teal-soft); color: var(--teal); }
+    .grade-tag.g11 { background: var(--accent-soft); color: var(--accent); }
+    .grade-tag.g12 { background: var(--amber-soft); color: var(--amber); }
+    .unit-card h3 { margin: 0; font-size: 0.98rem; color: var(--ink-primary); }
+    .unit-card p { margin: 0; font-size: 0.82rem; color: var(--ink-secondary); }
+    .unit-miscon-mini {
+      font-size: 0.76rem;
+      color: var(--amber);
+      background: var(--amber-soft);
+      border-radius: 8px;
+      padding: 4px 8px;
+      margin-top: auto;
+    }
+    .is-hidden { display: none !important; }
+    .lab-shell {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 16px 18px;
+    }
+    .lab-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .lab-head-left { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .lab-head h2 { margin: 0; font-size: 1.2rem; color: var(--ink-primary); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1.5px solid transparent;
+      border-radius: 10px;
+      padding: 7px 13px;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-sec { background: var(--bg-subtle); color: var(--ink-primary); border-color: var(--border-strong); }
+    .btn-sec:hover { border-color: var(--accent); color: var(--accent); }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.42fr) minmax(270px, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 820px) { .lab-grid { grid-template-columns: 1fr; } }
+    .stage-card {
+      background: var(--bg-scene);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .stage-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 14px;
+      background: var(--bg-subtle);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+    .svg-box { padding: 10px 12px 4px; background: var(--bg-scene); }
+    .svg-box svg { width: 100%; height: auto; display: block; border-radius: 10px; background: #ffffff; border: 1px solid var(--border); }
+    .formula-bar {
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--accent);
+      padding: 10px 12px;
+      font-variant-numeric: tabular-nums;
+      border-top: 1px solid var(--border);
+      background: var(--bg-surface);
+    }
+    .step-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 8px 12px 0;
+      background: var(--bg-surface);
+    }
+    .step-tab {
+      border: none;
+      border-radius: 8px;
+      padding: 7px 6px;
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .step-tab.is-active { background: var(--accent); color: #fff; }
+    .step-explain {
+      padding: 10px 14px;
+      background: var(--bg-surface);
+      font-size: 0.88rem;
+      color: var(--ink-primary);
+      min-height: 62px;
+    }
+    .stage-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 14px 12px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+    }
+    .side-stack { display: flex; flex-direction: column; gap: 12px; }
+    .side-box {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .side-box h3 { margin: 0 0 8px; font-size: 0.92rem; color: var(--ink-primary); }
+    .ctrl-row { margin-bottom: 10px; }
+    .ctrl-row:last-child { margin-bottom: 0; }
+    .ctrl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .ctrl-val {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .ctrl-slider-wrap { display: flex; align-items: center; gap: 8px; }
+    .ctrl-slider-wrap input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
+    .mini-step-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .miscon-box {
+      background: var(--amber-soft);
+      border-color: rgba(200, 107, 13, 0.35);
+    }
+    .miscon-box h3 { color: var(--amber); }
+    .miscon-box p { margin: 0; font-size: 0.85rem; color: var(--ink-primary); }
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 6px 0;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .quiz-opt:hover { border-color: var(--accent); }
+    .quiz-opt.is-ok { background: var(--green-soft); border-color: var(--green); color: #14532d; }
+    .quiz-opt.is-no { background: var(--red-soft); border-color: var(--red); color: #7f1d1d; }
+    .quiz-feedback {
+      margin-top: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+    .lab-nav-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .tutor-send-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 900;
+      background: linear-gradient(90deg, var(--teal) 0%, var(--accent) 100%);
+      color: #fff;
+      padding: 10px 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 -4px 18px rgba(20, 31, 51, 0.2);
+    }
+    body.is-tutor-embedded .tutor-send-bar.is-visible { display: flex; flex-wrap: wrap; }
+    .tutor-send-info { min-width: 0; flex: 1 1 240px; }
+    .tutor-send-info strong { display: block; font-size: 0.9rem; }
+    .tutor-send-info span { display: block; font-size: 0.78rem; opacity: 0.94; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tutor-send-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-gold { background: #fbbf24; color: #1e293b; border: none; }
+    .btn-gold:hover { background: #f59e0b; }
+    .btn-ghost-white { background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.45); }
+    .btn-ghost-white:hover { background: rgba(255, 255, 255, 0.28); }
+    dialog.prompt-dlg {
+      max-width: min(680px, 94vw);
+      width: 100%;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 18px;
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    dialog.prompt-dlg textarea {
+      width: 100%;
+      min-height: 210px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      padding: 10px;
+      font: inherit;
+      font-size: 0.84rem;
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      margin: 8px 0 12px;
+    }
+    .dlg-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>📐 高中數學概念圖解｜高一至高三 36 單元離線互動動畫詞典</h1>
+      <p>對齊台灣高中 108 課綱（數A／數B／數甲／數乙）與學測分科高頻觀念・動手調參數看懂原理、避開陷阱、一鍵帶回 Gemini Canvas</p>
+    </div>
+    <a href="index.html" class="btn btn-ghost-white" style="text-decoration:none;">← 回到高中全科圖解小幫手</a>
+  </header>
+
+  <main class="wrap">
+    <!-- Home List View -->
+    <section id="homeView">
+      <div class="toolbar">
+        <div class="grade-pills" id="gradePills" role="group" aria-label="依高中學年篩選">
+          <button type="button" class="pill-btn is-active" data-g="all">全部 36 單元</button>
+          <button type="button" class="pill-btn" data-g="10">高一（十年級・12）</button>
+          <button type="button" class="pill-btn" data-g="11">高二（十一年級・12）</button>
+          <button type="button" class="pill-btn" data-g="12">高三（十二年級選修・12）</button>
+        </div>
+        <input id="searchBox" class="search-input" type="search" placeholder="🔍 搜尋單元、公式或關鍵詞（如：三角函數、向量、矩陣、微積分、圓錐曲線...）" />
+      </div>
+      <div id="unitGrid" class="unit-grid"></div>
+    </section>
+
+    <!-- Interactive Unit Lab View -->
+    <section id="labView" class="lab-shell is-hidden">
+      <div class="lab-head">
+        <div class="lab-head-left">
+          <button type="button" id="backListBtn" class="btn btn-sec">← 返回 36 單元清單</button>
+          <span id="labGradeTag" class="grade-tag g11">高二</span>
+          <h2 id="labTitle">單元名稱</h2>
+        </div>
+        <button type="button" id="openPromptDlgBtn" class="btn btn-primary">🚀 用 Gemini Canvas 深度學這單元</button>
+      </div>
+
+      <div class="lab-grid">
+        <div class="stage-card">
+          <div class="stage-legend">
+            <span id="labExampleText">範例情境</span>
+            <span>🔵 已知線索 ｜ 🟠 調整焦點 ｜ 🟢 驗證結論</span>
+          </div>
+          <div id="svgStage" class="svg-box"></div>
+          <div id="formulaBar" class="formula-bar"></div>
+          <div class="step-tabs" id="stepTabs" role="tablist">
+            <button type="button" class="step-tab is-active" data-step="0">① 核心定義</button>
+            <button type="button" class="step-tab" data-step="1">② 動態推導</button>
+            <button type="button" class="step-tab" data-step="2">③ 破除迷思</button>
+          </div>
+          <div id="stepExplain" class="step-explain"></div>
+          <div class="stage-tools">
+            <button type="button" id="playAnimBtn" class="btn btn-teal">▶ 自動演示動畫</button>
+            <button type="button" id="resetParamBtn" class="btn btn-sec">↻ 重設參數</button>
+          </div>
+        </div>
+
+        <div class="side-stack">
+          <div class="side-box">
+            <h3>🎛️ 動手調參數看圖形變化</h3>
+            <div id="controlsHost"></div>
+          </div>
+
+          <div class="side-box miscon-box">
+            <h3>⚠️ 108 課綱／學測分科必檢迷思</h3>
+            <p id="labMisconText"></p>
+          </div>
+
+          <div class="side-box">
+            <h3>🎯 10 秒迷思快測</h3>
+            <p id="quizQuestion" style="margin:0 0 6px;font-size:0.86rem;font-weight:700;"></p>
+            <div id="quizOptions"></div>
+            <div id="quizFeedback" class="quiz-feedback is-hidden"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-nav-foot">
+        <button type="button" id="prevUnitBtn" class="btn btn-sec">⬅️ 上一單元</button>
+        <span id="unitCounter" style="font-size:0.82rem;color:var(--ink-muted);font-weight:700;"></span>
+        <button type="button" id="nextUnitBtn" class="btn btn-sec">下一單元 ➡️</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Bottom Send-Back Bar (Visible in Embedded Drawer) -->
+  <div id="tutorSendBar" class="tutor-send-bar">
+    <div class="tutor-send-info">
+      <strong id="tutorSendTitle">✨ 目前圖解</strong>
+      <span id="tutorSendMiscon">點右方按鈕，把這個高中觀念與迷思提醒一鍵帶回主畫面配考卷問 Gemini！</span>
+    </div>
+    <div class="tutor-send-actions">
+      <button type="button" id="tutorSendBtn" class="btn btn-gold">✨ 帶回主畫面・配考卷問 Gemini</button>
+      <button type="button" id="tutorBarGeminiBtn" class="btn btn-ghost-white">🚀 直接開 Gemini Canvas</button>
+    </div>
+  </div>
+
+  <!-- Gemini Canvas Prompt Dialog -->
+  <dialog id="promptDlg" class="prompt-dlg">
+    <h3 style="margin:0 0 6px;">🚀 高中數學 Gemini Canvas 互動圖解提問</h3>
+    <p style="margin:0;font-size:0.82rem;color:var(--ink-secondary);">複製後前往 Gemini，開啟輸入框下方「工具 → Canvas」貼上送出，即可啟動 4 關防暴雷彩色互動教學！</p>
+    <textarea id="promptText"></textarea>
+    <div class="dlg-actions">
+      <button type="button" id="closeDlgBtn" class="btn btn-sec">關閉</button>
+      <button type="button" id="copyPromptOnlyBtn" class="btn btn-sec">📋 僅複製指令</button>
+      <button type="button" id="copyLaunchGeminiBtn" class="btn btn-primary">🚀 複製並前往 Gemini ↗</button>
+    </div>
+  </dialog>
+
+  <script src="jh-math-words-index.js"></script>
+  <script src="sh-math-words-index.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    const UNITS = Array.isArray(window.SH_MATH_WORDS_INDEX) ? window.SH_MATH_WORDS_INDEX : [];
+    const isEmbedded = window.parent && window.parent !== window;
+    if (isEmbedded) document.body.classList.add('is-tutor-embedded');
+
+    const dom = {
+      homeView: document.getElementById('homeView'),
+      labView: document.getElementById('labView'),
+      gradePills: document.getElementById('gradePills'),
+      searchBox: document.getElementById('searchBox'),
+      unitGrid: document.getElementById('unitGrid'),
+      backListBtn: document.getElementById('backListBtn'),
+      labGradeTag: document.getElementById('labGradeTag'),
+      labTitle: document.getElementById('labTitle'),
+      labExampleText: document.getElementById('labExampleText'),
+      svgStage: document.getElementById('svgStage'),
+      formulaBar: document.getElementById('formulaBar'),
+      stepTabs: document.getElementById('stepTabs'),
+      stepExplain: document.getElementById('stepExplain'),
+      playAnimBtn: document.getElementById('playAnimBtn'),
+      resetParamBtn: document.getElementById('resetParamBtn'),
+      controlsHost: document.getElementById('controlsHost'),
+      labMisconText: document.getElementById('labMisconText'),
+      quizQuestion: document.getElementById('quizQuestion'),
+      quizOptions: document.getElementById('quizOptions'),
+      quizFeedback: document.getElementById('quizFeedback'),
+      prevUnitBtn: document.getElementById('prevUnitBtn'),
+      nextUnitBtn: document.getElementById('nextUnitBtn'),
+      unitCounter: document.getElementById('unitCounter'),
+      tutorSendBar: document.getElementById('tutorSendBar'),
+      tutorSendTitle: document.getElementById('tutorSendTitle'),
+      tutorSendMiscon: document.getElementById('tutorSendMiscon'),
+      tutorSendBtn: document.getElementById('tutorSendBtn'),
+      tutorBarGeminiBtn: document.getElementById('tutorBarGeminiBtn'),
+      openPromptDlgBtn: document.getElementById('openPromptDlgBtn'),
+      promptDlg: document.getElementById('promptDlg'),
+      promptText: document.getElementById('promptText'),
+      closeDlgBtn: document.getElementById('closeDlgBtn'),
+      copyPromptOnlyBtn: document.getElementById('copyPromptOnlyBtn'),
+      copyLaunchGeminiBtn: document.getElementById('copyLaunchGeminiBtn'),
+    };
+
+    const st = {
+      gradeFilter: 'all',
+      query: '',
+      activeUnit: null,
+      step: 0,
+      p1: 0,
+      p2: 0,
+      animTimer: null,
+    };
+
+    const TRANSFORM_NAMES = ['逆時針旋轉 45°', '對 x 軸鏡射', '水平伸縮 ×1.6', '水平推移 Shear'];
+
+    // Per-unit parameter specs & 10-second misconception check quizzes for all 36 SH units (200–235)
+    const LAB_SPECS = {
+      200: { c1: ['正數 a', 1, 9, 1, 2], c2: ['正數 b', 1, 9, 1, 8], q: '套用算幾不等式求 x + 9/x（x > 0）最小值時，必須滿足哪個等號成立條件？', opts: ['x = 9/x，即 x = 3', 'x = 1', '任意正數皆成立'], ans: 0, exp: '算幾不等式 (a+b)/2 ≥ √(ab) 等號成立於 a = b，即 x = 9/x → x = 3 時得最小值 6！' },
+      201: { c1: ['指數 n（2ⁿ）', 2, 20, 1, 10], c2: ['底數選擇（2 或 3）', 2, 3, 1, 2], q: '下列哪一個對數運算規則是「錯誤」的？', opts: ['log(ab) = log a + log b', 'log(aⁿ) = n log a', 'log(a + b) = log a + log b'], ans: 2, exp: '對數只能把真數的「乘除」化成加減，真數相加 log(a+b) 絕對不能直接拆開！' },
+      202: { c1: ['直線斜率 m', -3, 3, 0.5, 1.5], c2: ['測點 x₀', -3, 3, 1, 2], q: '若直線 L₁ 斜率為 2，則與 L₁ 垂直的直線 L₂ 斜率為何？', opts: ['-2', '-1/2（兩斜率乘積為 -1）', '1/2'], ans: 1, exp: '兩非鉛直直線互相垂直 ⇔ 斜率乘積 m₁·m₂ = -1，所以 m₂ = -1/2！' },
+      203: { c1: ['圓半徑 r', 1, 5, 0.5, 3], c2: ['直線距圓心 d', 0, 6, 0.5, 2], q: '當圓心到直線的垂直距離 d 與圓半徑 r 滿足什麼條件時，直線與圓「相切」？', opts: ['d < r', 'd = r（恰交於一點）', 'd > r'], ans: 1, exp: 'd < r 交兩點（割線）、d = r 交一點（切線）、d > r 不相交！' },
+      204: { c1: ['除式根 c（x-c）', -3, 3, 1, 2], c2: ['常數項 k', -4, 4, 1, -2], q: '多項式 f(x) 除以二次式 (x-1)(x-2) 時，餘式應假設為？', opts: ['常數 r', '一次以下多項式 ax + b', '二次式 ax² + bx + c'], ans: 1, exp: '餘式的次數必須「嚴格小於」除式的次數，除式為二次時餘式必設 ax + b！' },
+      205: { c1: ['一次項係數 p', -4, 4, 1, -3], c2: ['對稱中心 h', -2, 2, 1, 0], q: '三次函數 f(x) = a(x-h)³ + p(x-h) + k（a > 0）何時會有局部波峰與波谷？', opts: ['p > 0（與 a 同號）', 'p < 0（與 a 異號）', '任何 p 都會有'], ans: 1, exp: '只有當 a 與 p 異號（a·p < 0）時，三次函數才會在對稱中心兩側形成局部極大與極小值！' },
+      206: { c1: ['公比倍率 r', 1, 3, 0.5, 2], c2: ['項數 n', 2, 6, 1, 5], q: '使用數學歸納法證明命題對所有正整數 n 成立時，哪一步絕不能省略？', opts: ['檢查起始值 n = 1 成立，且證 n = k ⇒ n = k+1', '只要驗算 n = 1, 2, 3 就好', '只需假設 n = k 成立即可'], ans: 0, exp: '就像推倒骨牌：第一步 n=1 推倒第一張，第二步確保第 k 張必能推倒第 k+1 張！' },
+      207: { c1: ['線性縮放倍率 a', 0.5, 2, 0.25, 1], c2: ['全體平移加分 b', -10, 20, 5, 10], q: '全班數學段考每人統一加 10 分後，平均數與標準差的變化是？', opts: ['平均數 +10、標準差也 +10', '平均數 +10、標準差「不變」', '兩者都不變'], ans: 1, exp: '全體平移只會移動中心位置（平均數 +10），資料彼此間距完全沒變，所以標準差不變！' },
+      208: { c1: ['總人數 n', 4, 8, 1, 5], c2: ['選取數 k', 1, 4, 1, 3], q: '從 6 位同學中選出「2 位代表」（職位完全相同），應使用哪一個公式？', opts: ['排列 P(6, 2) = 30', '組合 C(6, 2) = 15（無順序差）', '重複組合 H(6, 2)'], ans: 1, exp: '兩位代表沒有順序差別，{甲,乙} 與 {乙,甲} 視為同一組，故用組合 C(6,2) = 15！' },
+      209: { c1: ['基礎盛行率 (%)', 5, 50, 5, 10], c2: ['快篩偽陽性率 (%)', 2, 30, 2, 10], q: '關於條件機率 P(B|A) 與 P(A|B)，下列敘述何者正確？', opts: ['兩者一定相等', '兩者意義不同：分母分別為 P(A) 與 P(B)', 'P(B|A) = P(A) + P(B)'], ans: 1, exp: 'P(B|A) = P(A∩B)/P(A) 是已知 A 發生下 B 的機率，與 P(A|B) 的分母基準不同！' },
+      210: { c1: ['旋轉角 θ (°)', 0, 360, 15, 135], c2: ['顯示參考角', 1, 1, 1, 1], q: '當廣義角 θ = 135°（第二象限）時，(cos 135°, sin 135°) 的正負號分別為？', opts: ['(+, +)', '(-, +)（第二象限 x 負 y 正）', '(+, -)'], ans: 1, exp: '單位圓上 x = cosθ、y = sinθ，第二象限 x < 0、y > 0，故 cos 135° < 0、sin 135° > 0！' },
+      211: { c1: ['夾角 ∠C (°)', 30, 150, 10, 60], c2: ['邊長 a', 4, 9, 1, 7], q: '在 △ABC 中，正弦定理 a / sin A 等於下列何者（R 為外接圓半徑）？', opts: ['R', '2R（外接圓直徑！）', 'R²'], ans: 1, exp: 'a / sin A = b / sin B = c / sin C = 2R，常考陷阱是漏掉乘以 2！' },
+      212: { c1: ['角頻率 ω', 0.5, 3, 0.5, 2], c2: ['振幅 A', 1, 3, 0.5, 2], q: '函數 y = 2 sin(3x) 的週期 T 是多少？', opts: ['6π', '2π / 3（ω 越大週期越短！）', '2π'], ans: 1, exp: 'y = A sin(ωx) 的週期公式為 T = 2π / |ω|，ω = 3 代表水平壓縮 3 倍，週期為 2π/3！' },
+      213: { c1: ['係數 a（sinθ）', 1, 5, 1, 3], c2: ['係數 b（cosθ）', 1, 5, 1, 4], q: '展開餘弦和角公式 cos(α + β) 正確結果是？', opts: ['cosαcosβ + sinαsinβ', 'cosαcosβ − sinαsinβ（中間變號！）', 'sinαcosβ + cosαsinβ'], ans: 1, exp: 'cos 和角公式記「cos cos 減 sin sin」，括號內加號展開會變成減號！' },
+      214: { c1: ['底數 a（試調 <1！）', 0.25, 3, 0.25, 2], c2: ['測試點 x', 1, 4, 0.5, 2], q: '解對數不等式 log_{0.5}(x) > log_{0.5}(3) 時，正確的解是？', opts: ['x > 3', '0 < x < 3（底數 <1 變號且真數 >0！）', 'x < 3'], ans: 1, exp: '底數 0 < a < 1 為嚴格遞減函數，去對數必變號，且別忘記真數條件 x > 0！' },
+      215: { c1: ['向量夾角 θ (°)', 0, 180, 15, 60], c2: ['向量 |a| 長度', 2, 6, 1, 4], q: '若兩非零向量 a 與 b 互相垂直，則它們的內積 a · b 等於？', opts: ['1', '0（因為 cos 90° = 0）', '|a||b|'], ans: 1, exp: 'a · b = |a||b|cos 90° = 0，因此檢驗兩向量垂直最快的方法就是算內積為 0！' },
+      216: { c1: ['向量夾角 θ (°)', 0, 150, 15, 45], c2: ['向量 |a| 長度', 2, 6, 1, 5], q: '向量 a 在非零向量 b 上的「正射影（向量）」公式中，分母應為？', opts: ['|b|', '|b|²（正射影向量要除 |b|² 再乘 b！）', '|a|'], ans: 1, exp: '正射影是向量 [(a·b)/|b|²] b，而正射影「長」才是純量 |a·b|/|b|！' },
+      217: { c1: ['向量 u = (a, 1) 之 a', -2, 5, 1, 4], c2: ['向量 v = (1, d) 之 d', 1, 5, 1, 3], q: '以兩向量 u, v 構成的二階行列式 Δ = -10，則兩向量張成的「三角形」面積為何？', opts: ['-10', '10', '5（取絕對值再除以 2！）'], ans: 2, exp: '平行四邊形面積＝|Δ|＝10，三角形面積為其一半＝½|Δ|＝5！' },
+      218: { c1: ['點 P 之 x', 1, 5, 1, 3], c2: ['點 P 之 z（高度）', 1, 5, 1, 4], q: '空間中一點 P(3, 4, 12) 到「x 軸」的垂直距離是多少？', opts: ['3', '√(4² + 12²) = √160（看另外兩坐標 y, z！）', '12'], ans: 1, exp: '點到 x 軸的垂足是 (3, 0, 0)，距離等於 √(y² + z²)；到 yz 平面距離才是 |x| = 3！' },
+      219: { c1: ['夾角 θ (°)', 15, 165, 15, 60], c2: ['交換順序（a×b vs b×a）', 0, 1, 1, 0], q: '關於空間向量外積 a × b，下列敘述何者正確？', opts: ['結果是一個數字（純量）', 'a × b = b × a', 'a × b 同時垂直 a 與 b，且 b × a = -(a × b)'], ans: 2, exp: '外積是空間法向量，遵循右手定則，交換順序會完全反向（加負號）！' },
+      220: { c1: ['動點參數 t', -2, 3, 0.5, 1], c2: ['關係展示（0歪斜/1平行）', 0, 1, 1, 0], q: '空間中兩條直線「沒有任何交點」，它們的位置關係可能是？', opts: ['一定互相平行', '互相平行「或」歪斜（不共平面）', '一定互相垂直'], ans: 1, exp: '立體空間裡不相交的兩直線，共面才是平行，不共面就是歪斜線！' },
+      221: { c1: ['轉移步數 n', 0, 8, 1, 2], c2: ['A 品牌留客率 (%)', 50, 90, 10, 80], q: '下列哪一個條件是「馬可夫轉移矩陣」必須滿足的？', opts: ['每一「列」元素和為 1', '每一「行（直行）」元素皆 ≥ 0 且總和為 1', '對角線元素全為 1'], ans: 1, exp: '高中課綱以行向量表示狀態 X_{n+1} = A X_n，故轉移矩陣每「直行」和必為 1！' },
+      222: { c1: ['變換種類', 0, 3, 1, 0], c2: ['變換強度參數', 1, 3, 0.5, 1.5], q: '點 P 先經矩陣 A 變換、再經矩陣 B 變換，合成線性變換矩陣為？', opts: ['AB', 'BA（矩陣由右往左依序作用於向量 x！）', 'A + B'], ans: 1, exp: '先算 A(x) 再算 B(Ax) = (BA)x，順序不可顛倒，因為矩陣乘法不具交換律！' },
+      223: { c1: ['交集 P(A∩B) (%)', 0, 40, 2, 12], c2: ['P(A) (%)', 20, 60, 10, 40], q: '若 P(A) = 0.4、P(B) = 0.3 且 A、B 為「互斥事件」，則 A 與 B 是否獨立？', opts: ['是，互斥一定獨立', '否！互斥時 P(A∩B)=0 ≠ 0.12，必不獨立', '無法判斷'], ans: 1, exp: '兩正機率事件只要互斥（交集為 0），就不可能等於 P(A)·P(B) > 0，故必不獨立！' },
+      224: { c1: ['公比 r（試調負值與 1！）', -0.9, 1.1, 0.1, 0.5], c2: ['顯示項數 n', 3, 10, 1, 7], q: '無窮等比「級數」∑ a·rⁿ⁻¹ 收斂的條件為何？', opts: ['-1 < r ≤ 1', '-1 < r < 1（r = 1 時級數會發散！）', 'r < 1'], ans: 1, exp: '數列 rⁿ 在 r = 1 收斂於 1，但級數 1+1+1+… 會爆到無窮大，故級數收斂必為 |r| < 1！' },
+      225: { c1: ['右側跳躍高度 Δ', -2, 2, 0.5, 0], c2: ['空心點移位 δ', -2, 2, 0.5, 0], q: '若函數在 x = a 處「左極限＝右極限＝5」，但 f(a) = 2，則下列何者正確？', opts: ['在 x = a 極限存在（=5），但不連續', '在 x = a 極限不存在', '在 x = a 連續且可微'], ans: 0, exp: '極限只看 x 逼近 a 的趨勢（=5），不看 f(a)；但連續必須極限值等於函數值 f(a)！' },
+      226: { c1: ['切點 x = a', -2, 3, 0.5, 1], c2: ['割線間距 h（縮向 0！）', 0.1, 2.5, 0.2, 1.3], q: '關於函數「可微分」與「連續」的關係，何者正確？', opts: ['連續一定可微分', '可微分必連續，但連續不一定可微（如 y=|x| 尖點）', '兩者毫無關聯'], ans: 1, exp: '尖點（如 |x| 在 x=0）左右斜率不同，雖然線沒斷（連續），但沒有唯一切線（不可微）！' },
+      227: { c1: ['三次項係數 a', -1, 1, 2, 1], c2: ['掃描點 x₀', -2.5, 2.5, 0.25, 1], q: '函數 f(x) = x³ 在 x = 0 處 f\'(0) = 0，請問 x = 0 是？', opts: ['局部極小值', '局部極大值', '反曲點（f\' 左右都 ≥ 0 沒變號，非極值！）'], ans: 2, exp: 'f\'(c) = 0 只是極值候選人！x³ 在 0 左右皆遞增、凹凸性改變，所以是反曲點而非極值！' },
+      228: { c1: ['矩形分割數 n', 2, 24, 2, 6], c2: ['右端點 b', 1, 3, 0.5, 2], q: '隨著區間分割數 n 越來越大，黎曼上和與下和會如何變化？', opts: ['兩者差距越來越大', '上和遞減、下和遞增，夾擠逼近精確定積分值', '始終維持不變'], ans: 1, exp: '切得越細，矩形多出與不足的誤差總和趨近 0，上下和共同收斂於定積分 ∫f(x)dx！' },
+      229: { c1: ['右界 b（試跨過 x=2！）', 0.5, 4, 0.5, 3], c2: ['面積模式（0有號 / 1真實面積）', 0, 1, 1, 1], q: '求曲線 y = x - 2 與 x 軸在 [0, 4] 所圍成的「面積」，為何不能直接算 ∫₀⁴ (x-2)dx？', opts: ['因為 [0, 2] 在 x 軸下方積分是負值，會和 [2, 4] 正負抵銷成 0！', '因為無法積分', '其實可以直接算'], ans: 0, exp: '求面積必須先找與 x 軸交點 x=2，分段取絕對值：|-2| + |+2| = 4，絕不能讓正負抵銷！' },
+      230: { c1: ['主輻角 θ (°)', 15, 120, 15, 30], c2: ['次方 n（隸美弗 zⁿ）', 1, 6, 1, 3], q: '複數 z = r(cosθ + i sinθ) 取 n 次方時，根據隸美弗定理結果為？', opts: ['nr(cosθ + i sinθ)', 'rⁿ(cos nθ + i sin nθ)（模長次方、輻角乘 n！）', 'rⁿ(cos θⁿ + i sin θⁿ)'], ans: 1, exp: '複數相乘就是「長度相乘、角度相加」，所以連乘 n 次就是 rⁿ 與角度 nθ！' },
+      231: { c1: ['左端點 a', -3, 1, 0.5, -1.5], c2: ['右端點 b', -1, 3, 0.5, 1.5], q: '若實係數多項式滿足 f(1)·f(3) > 0，則區間 (1, 3) 內實根的情況為何？', opts: ['一定沒有實根', '必有偶數個實根（可能是 0 個、2 個…，不能斷言無根！）', '一定恰有一個實根'], ans: 1, exp: '勘根定理只保證異號 f(a)f(b) < 0 必有奇數個實根；同號時曲線可能往下穿過再穿回來（2 根）！' },
+      232: { c1: ['焦距參數 c（試調負值！）', -3, 3, 0.5, 2], c2: ['動點 y 位置', -4, 4, 0.5, 3], q: '拋物線 y² = 8x（即 4cx，c = 2）的「正焦弦長」是多少？', opts: ['2', '4', '8（正焦弦長 = |4c|！）'], ans: 2, exp: '焦點為 (2, 0)，過焦點垂直對稱軸的弦長（正焦弦長）永遠等於 |4c| = 8！' },
+      233: { c1: ['長半軸 a', 3, 6, 0.5, 5], c2: ['短半軸 b（< a）', 2, 5, 0.5, 3], q: '橢圓 x²/25 + y²/9 = 1 中，半焦距 c 應如何計算？', opts: ['c = √(25 + 9)', 'c = √(25 - 9) = 4（橢圓是 a 最大：a² = b² + c²！）', 'c = 25 - 9'], ans: 1, exp: '橢圓焦點在圖形內部，故 a > c，必滿足 a² = b² + c²，得 c = √(25-9) = 4！' },
+      234: { c1: ['半貫軸 a', 1.5, 4, 0.5, 3], c2: ['半共軛軸 b', 1.5, 4, 0.5, 2], q: '雙曲線 y²/9 - x²/16 = 1 的開口方向與半焦距 c 為何？', opts: ['左右開口、c = √7', '上下開口（y² 前為正號！）、c = √(9+16) = 5', '左右開口、c = 5'], ans: 1, exp: '雙曲線看「正號項」定方向（y² 正⇒上下開口），且 c 最大：c² = a² + b² = 25 ⇒ c = 5！' },
+      235: { c1: ['試驗次數 n', 4, 16, 2, 10], c2: ['成功機率 p', 0.2, 0.8, 0.1, 0.5], q: '二項分布 X ~ B(10, 0.4) 的期望值 E(X) 與變異數 Var(X) 分別為？', opts: ['E = 4, Var = 2.4（np 與 np(1-p)）', 'E = 4, Var = 4', 'E = 0.4, Var = 0.24'], ans: 0, exp: '二項分布期望值 E = np = 10×0.4 = 4；變異數 Var = np(1-p) = 4×0.6 = 2.4！' }
+    };
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function fmtNum(v, d = 2) {
+      const n = Number(v);
+      if (!Number.isFinite(n)) return '0';
+      return Number(n.toFixed(d)).toString();
+    }
+
+    function fact(n) {
+      let r = 1;
+      for (let i = 2; i <= n; i++) r *= i;
+      return r;
+    }
+
+    function comb(n, k) {
+      if (k < 0 || k > n) return 0;
+      return Math.round(fact(n) / (fact(k) * fact(n - k)));
+    }
+
+    function renderAxes(ox, oy, xLabel = 'x', yLabel = 'y', w = 600, h = 300) {
+      return `
+        <line x1="36" y1="${oy}" x2="${w - 28}" y2="${oy}" stroke="#94a3b8" stroke-width="1.6"/>
+        <polygon points="${w - 24},${oy} ${w - 34},${oy - 5} ${w - 34},${oy + 5}" fill="#94a3b8"/>
+        <line x1="${ox}" y1="${h - 24}" x2="${ox}" y2="20" stroke="#94a3b8" stroke-width="1.6"/>
+        <polygon points="${ox},14 ${ox - 5},24 ${ox + 5},24" fill="#94a3b8"/>
+        <text x="${w - 18}" y="${oy + 5}" font-size="13" font-weight="700" fill="#475569">${xLabel}</text>
+        <text x="${ox + 9}" y="26" font-size="13" font-weight="700" fill="#475569">${yLabel}</text>
+        <text x="${ox - 12}" y="${oy + 15}" font-size="11" fill="#64748b">O</text>
+      `;
+    }
+
+    function sampleCurvePath(fn, xMin, xMax, steps, mapX, mapY, yClampMin = -20, yClampMax = 320) {
+      let d = '';
+      let penDown = false;
+      for (let i = 0; i <= steps; i++) {
+        const x = xMin + (xMax - xMin) * (i / steps);
+        const y = fn(x);
+        if (!Number.isFinite(y)) { penDown = false; continue; }
+        const sx = mapX(x);
+        const sy = mapY(y);
+        if (sy < yClampMin || sy > yClampMax) { penDown = false; continue; }
+        d += (penDown ? ' L' : ' M') + sx.toFixed(1) + ',' + sy.toFixed(1);
+        penDown = true;
+      }
+      return d;
+    }
+
+    // Bespoke interactive SVG builders for all 36 High School Math units (200–235)
+    function buildScene(unit, p1, p2, step) {
+      const id = unit.id;
+      let svg = '';
+      let formula = '';
+      let explain = '';
+
+      if (id === 200) {
+        const a = Math.max(1, p1), b = Math.max(1, p2);
+        const am = (a + b) / 2, gm = Math.sqrt(a * b);
+        const scale = 340 / (a + b);
+        const r = (a + b) * scale / 2;
+        const cx = 300, cy = 225, xLeft = cx - r, xSplit = xLeft + a * scale;
+        const hGm = gm * scale;
+        svg = `
+          <path d="M ${xLeft} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}" fill="#eef4ff" stroke="#3b4cc0" stroke-width="2.5"/>
+          <line x1="${xLeft}" y1="${cy}" x2="${xSplit}" y2="${cy}" stroke="#0e7490" stroke-width="5"/>
+          <line x1="${xSplit}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="#c86b0d" stroke-width="5"/>
+          <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - r}" stroke="#3b4cc0" stroke-width="2.6" stroke-dasharray="5 3"/>
+          <line x1="${xSplit}" y1="${cy}" x2="${xSplit}" y2="${cy - hGm}" stroke="#15803d" stroke-width="4"/>
+          <circle cx="${xSplit}" cy="${cy - hGm}" r="5" fill="#15803d"/>
+          <text x="${(xLeft + xSplit) / 2}" y="${cy + 24}" text-anchor="middle" font-size="14" font-weight="800" fill="#0e7490">a = ${a}</text>
+          <text x="${(xSplit + cx + r) / 2}" y="${cy + 24}" text-anchor="middle" font-size="14" font-weight="800" fill="#c86b0d">b = ${b}</text>
+          <text x="${cx + 12}" y="${cy - r / 2}" font-size="13" font-weight="800" fill="#3b4cc0">半徑 = (a+b)/2 = ${fmtNum(am)}</text>
+          <text x="${xSplit + 8}" y="${cy - hGm - 8}" font-size="13" font-weight="800" fill="#15803d">垂線 = √(ab) = ${fmtNum(gm)}</text>
+          <text x="300" y="34" text-anchor="middle" font-size="14" font-weight="800" fill="${a === b ? '#15803d' : '#141f33'}">${a === b ? '✅ a = b！垂線剛好等於半徑（等號成立！）' : '半圓內任一垂線高度 √(ab) 恆小於半徑 (a+b)/2'}</text>
+        `;
+        formula = `(a+b)/2 = ${fmtNum(am)}  ${a === b ? '＝' : '＞'}  √(ab) = ${fmtNum(gm)}`;
+        explain = step === 0 ? '以 a + b 為直徑畫半圓：半徑剛好是算術平均 (a+b)/2，分割點作垂線剛好是幾何平均 √(ab)！' : step === 1 ? '把 a 與 b 調到相等時，分割點移到圓心，綠色垂線與藍色半徑重合，達成等號！' : '必檢三條件：「一正（a,b>0）、二定（和或積定值）、三相等（等號 a=b 需可發生）」。';
+      } else if (id === 201) {
+        const n = Math.round(p1), base = Math.round(p2);
+        const logVal = n * Math.log10(base);
+        const digits = Math.floor(logVal) + 1;
+        const mant = logVal - Math.floor(logVal);
+        const lead = Math.floor(Math.pow(10, mant));
+        const pct = Math.min(1, logVal / 10);
+        svg = `
+          <rect x="60" y="42" width="480" height="72" rx="12" fill="#eaeefc" stroke="#3b4cc0" stroke-width="2"/>
+          <text x="300" y="72" text-anchor="middle" font-size="18" font-weight="800" fill="#1e293b">log₁₀(${base}^${n}) = ${n} × log₁₀(${base}) ≈ ${fmtNum(logVal, 4)}</text>
+          <text x="300" y="98" text-anchor="middle" font-size="13.5" font-weight="700" fill="#3b4cc0">首數（整數）= ${Math.floor(logVal)} ｜ 尾數（小數）≈ ${fmtNum(mant, 4)}</text>
+          <rect x="80" y="148" width="440" height="24" rx="12" fill="#e2e8f0"/>
+          <rect x="80" y="148" width="${Math.max(18, pct * 440)}" height="24" rx="12" fill="#0e7490"/>
+          <text x="300" y="206" text-anchor="middle" font-size="15" font-weight="800" fill="#15803d">科學記號 ≈ ${fmtNum(Math.pow(10, mant), 2)} × 10^${Math.floor(logVal)} → 共 ${digits} 位數、最高位數字為 ${lead}</text>
+          <text x="300" y="246" text-anchor="middle" font-size="13" font-weight="700" fill="#c73e3a">⚠️ 提醒：log(a·b) = log a + log b，但 log(a+b) 絕不等於 log a + log b！</text>
+        `;
+        formula = `${base}^${n} 共 ${digits} 位數（log₁₀ ≈ ${fmtNum(logVal, 3)}）`;
+        explain = step === 0 ? '常用對數 log₁₀ N 把指數降階為乘法，是估算天文巨大數字位數的神器！' : step === 1 ? '把 log₁₀ N 寫成「首數 + 尾數」，位數等於首數 + 1，最高位數字看 10^(尾數)！' : '解對數題永遠先寫定義域：真數 > 0、底數 > 0 且底數 ≠ 1！';
+      } else if (id === 202) {
+        const m = p1, x0 = p2, y0 = 2;
+        const ox = 290, oy = 165, sc = 28;
+        const mx = (x) => ox + x * sc, my = (y) => oy - y * sc;
+        // Line y = m*x - 1 => m*x - y - 1 = 0
+        const a = m, b = -1, c = -1;
+        const denom = a * a + b * b;
+        const t = (a * x0 + b * y0 + c) / denom;
+        const fx = x0 - a * t, fy = y0 - b * t;
+        const dist = Math.abs(a * x0 + b * y0 + c) / Math.sqrt(denom);
+        const linePath = sampleCurvePath((x) => m * x - 1, -8, 8, 20, mx, my);
+        svg = renderAxes(ox, oy) + `
+          <path d="${linePath}" stroke="#3b4cc0" stroke-width="3" fill="none"/>
+          <line x1="${mx(x0)}" y1="${my(y0)}" x2="${mx(fx)}" y2="${my(fy)}" stroke="#15803d" stroke-width="3" stroke-dasharray="5 3"/>
+          <circle cx="${mx(x0)}" cy="${my(y0)}" r="6" fill="#c86b0d"/>
+          <circle cx="${mx(fx)}" cy="${my(fy)}" r="5" fill="#15803d"/>
+          <text x="${mx(x0) + 10}" y="${my(y0) - 8}" font-size="13" font-weight="800" fill="#c86b0d">P(${x0}, ${y0})</text>
+          <text x="115" y="42" font-size="13" font-weight="800" fill="#3b4cc0">L: ${fmtNum(m)}x - y - 1 = 0</text>
+          <text x="115" y="64" font-size="13" font-weight="800" fill="#15803d">垂直距離 d = ${fmtNum(dist)}</text>
+        `;
+        formula = `d(P, L) = |${fmtNum(m)}(${x0}) - ${y0} - 1| / √(${fmtNum(m)}² + 1) = ${fmtNum(dist)}`;
+        explain = step === 0 ? '斜率 m = Δy/Δx 決定直線傾斜度；點到直線的最短距離必為垂直線段（垂足連線）！' : step === 1 ? '改變斜率 m 與測點 P(x₀, 2)，觀察綠色垂線段長度 d 如何隨公式即時更新！' : '鉛直線無斜率；套用兩平行線距離公式 |c₁-c₂|/√(a²+b²) 前，兩式 x, y 係數必須先對齊！';
+      } else if (id === 203) {
+        const r = p1, d = p2;
+        const cx = 250, cy = 155, sc = 24;
+        const lx = cx + d * sc;
+        const status = d < r - 0.01 ? '相交於 2 點（割線）' : Math.abs(d - r) <= 0.05 ? '恰相切於 1 點（切線）' : '不相交（相離）';
+        const col = d < r - 0.01 ? '#15803d' : Math.abs(d - r) <= 0.05 ? '#c86b0d' : '#c73e3a';
+        let chordSvg = '';
+        if (d < r) {
+          const half = Math.sqrt(r * r - d * d) * sc;
+          chordSvg = `<circle cx="${lx}" cy="${cy - half}" r="5" fill="#15803d"/><circle cx="${lx}" cy="${cy + half}" r="5" fill="#15803d"/><line x1="${cx}" y1="${cy}" x2="${lx}" y2="${cy - half}" stroke="#0e7490" stroke-width="2" stroke-dasharray="4 2"/>`;
+        } else if (Math.abs(d - r) <= 0.05) {
+          chordSvg = `<circle cx="${lx}" cy="${cy}" r="6" fill="#c86b0d"/>`;
+        }
+        svg = `
+          <circle cx="${cx}" cy="${cy}" r="${r * sc}" fill="#eaeefc" stroke="#3b4cc0" stroke-width="2.8"/>
+          <circle cx="${cx}" cy="${cy}" r="4.5" fill="#141f33"/>
+          <line x1="${lx}" y1="24" x2="${lx}" y2="282" stroke="${col}" stroke-width="3"/>
+          <line x1="${cx}" y1="${cy}" x2="${lx}" y2="${cy}" stroke="#c86b0d" stroke-width="2.4" stroke-dasharray="5 3"/>
+          ${chordSvg}
+          <text x="${cx - 14}" y="${cy + 18}" font-size="12" font-weight="800" fill="#141f33">O</text>
+          <text x="${(cx + lx) / 2}" y="${cy - 8}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#c86b0d">d = ${d}</text>
+          <rect x="380" y="34" width="196" height="58" rx="10" fill="#f8fafc" stroke="${col}" stroke-width="2"/>
+          <text x="478" y="58" text-anchor="middle" font-size="13.5" font-weight="800" fill="${col}">${status}</text>
+          <text x="478" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">半徑 r = ${r} ｜ 距 d = ${d}</text>
+        `;
+        formula = d < r ? `d (${d}) < r (${r}) ⇒ 弦長 = 2√(r² - d²) = ${fmtNum(2 * Math.sqrt(r * r - d * d))}` : Math.abs(d - r) <= 0.05 ? `d = r = ${r} ⇒ 直線與圓相切！` : `d (${d}) > r (${r}) ⇒ 直線與圓不相交`;
+        explain = step === 0 ? '判斷直線與圓關係不必硬解聯立判別式，直接比對「圓心到直線距離 d」與「半徑 r」最快！' : step === 1 ? '當 d < r 時，半徑 r、弦心距 d 與半弦長構成直角三角形，秒求弦長 2√(r²-d²)！' : '過「圓外」一點必有兩條切線；若設斜率 m 只解出一個 m，代表另一條是鉛直切線！';
+      } else if (id === 204) {
+        const c = Math.round(p1), k = Math.round(p2);
+        // f(x) = x^2 - x + k
+        const rem = c * c - c + k;
+        const ox = 290, oy = 185, sc = 28;
+        const mx = (x) => ox + x * sc, my = (y) => oy - y * sc;
+        const curve = sampleCurvePath((x) => x * x - x + k, -4.5, 5.5, 80, mx, my);
+        svg = renderAxes(ox, oy) + `
+          <path d="${curve}" stroke="#3b4cc0" stroke-width="3" fill="none"/>
+          <line x1="${mx(c)}" y1="${oy}" x2="${mx(c)}" y2="${my(rem)}" stroke="#c86b0d" stroke-width="2.6" stroke-dasharray="4 3"/>
+          <circle cx="${mx(c)}" cy="${my(rem)}" r="6" fill="${rem === 0 ? '#15803d' : '#c86b0d'}"/>
+          <text x="${mx(c) + 10}" y="${Math.max(36, Math.min(270, my(rem) - 8))}" font-size="13" font-weight="800" fill="${rem === 0 ? '#15803d' : '#c86b0d'}">f(${c}) = ${rem}${rem === 0 ? '（是因式！）' : '（即餘式）'}</text>
+          <text x="64" y="42" font-size="13.5" font-weight="800" fill="#141f33">f(x) = x² - x ${k >= 0 ? '+ ' + k : '- ' + Math.abs(k)}</text>
+        `;
+        formula = `f(x) ÷ (x ${c >= 0 ? '- ' + c : '+ ' + Math.abs(c)}) 的餘式 ＝ f(${c}) ＝ ${rem}`;
+        explain = step === 0 ? '由除法原理 f(x) = (x - c)Q(x) + r，直接代入 x = c 讓商式歸零，立刻得到餘式 r = f(c)！' : step === 1 ? '當調整 c 或常數 k 使 f(c) 剛好等於 0，代表點 (c, 0) 落在 x 軸上，(x - c) 就是 f(x) 的因式！' : '若除式是二次式 (x-a)(x-b)，餘式必須設成一次式 rx + s，再代入兩根聯立求解！';
+      } else if (id === 205) {
+        const p = p1, h = p2;
+        const ox = 290, oy = 155, sx = 34, sy = 16;
+        const mx = (x) => ox + x * sx, my = (y) => oy - y * sy;
+        const f = (x) => Math.pow(x - h, 3) + p * (x - h);
+        const curve = sampleCurvePath(f, -4.5, 4.5, 110, mx, my);
+        const tanLine = sampleCurvePath((x) => p * (x - h), h - 1.6, h + 1.6, 10, mx, my);
+        svg = renderAxes(ox, oy) + `
+          <path d="${curve}" stroke="#3b4cc0" stroke-width="3" fill="none"/>
+          <path d="${tanLine}" stroke="#c86b0d" stroke-width="2.4" stroke-dasharray="5 3" fill="none"/>
+          <circle cx="${mx(h)}" cy="${my(0)}" r="6" fill="#15803d"/>
+          <text x="${mx(h) + 10}" y="${my(0) - 10}" font-size="13" font-weight="800" fill="#15803d">對稱中心 (${h}, 0)</text>
+          <text x="58" y="38" font-size="13" font-weight="800" fill="#3b4cc0">${p < 0 ? 'a·p < 0 ⇒ 出現明顯波峰與波谷！' : 'a·p ≥ 0 ⇒ 單調遞增無波峰波谷'}</text>
+        `;
+        formula = `f(x) = (x ${h >= 0 ? '- ' + h : '+ ' + Math.abs(h)})³ ${p >= 0 ? '+ ' + p : '- ' + Math.abs(p)}(x ${h >= 0 ? '- ' + h : '+ ' + Math.abs(h)})`;
+        explain = step === 0 ? '任意三次多項式配立方後皆以 (h, k) 為點對稱中心，轉 180° 與自身完全重合！' : step === 1 ? '橘色虛線是對稱中心附近的局部近似直線 y = p(x-h)；把 p 調負立刻長出波峰與波谷！' : '別誤以為所有三次函數都像 N 字型有起伏：只有 a·p < 0 時才有局部極值！';
+      } else if (id === 206) {
+        const r = p1, n = Math.round(p2);
+        let vals = [1];
+        for (let i = 1; i < n; i++) vals.push(+(r * vals[i - 1] + 1).toFixed(2));
+        const maxV = Math.max(...vals, 1);
+        const bw = 54, gap = 22, startX = 65;
+        let bars = '';
+        vals.forEach((v, i) => {
+          const bh = Math.max(16, (v / maxV) * 175);
+          const x = startX + i * (bw + gap);
+          const y = 245 - bh;
+          bars += `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="6" fill="${i === 0 ? '#0e7490' : i === n - 1 ? '#c86b0d' : '#3b4cc0'}" opacity="0.88"/>
+            <text x="${x + bw / 2}" y="${y - 7}" text-anchor="middle" font-size="12" font-weight="800" fill="#141f33">${fmtNum(v)}</text>
+            <text x="${x + bw / 2}" y="266" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">a${i + 1}</text>`;
+          if (i < n - 1) {
+            bars += `<text x="${x + bw + gap / 2}" y="254" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">→</text>`;
+          }
+        });
+        svg = bars + `<text x="300" y="30" text-anchor="middle" font-size="13.5" font-weight="800" fill="#141f33">遞迴推演：a₁ = 1，aₙ₊₁ = ${r}·aₙ + 1（骨牌式逐項推進）</text>`;
+        formula = `數列前 ${n} 項：${vals.map((v) => fmtNum(v)).join(', ')}`;
+        explain = step === 0 ? '遞迴關係就像骨牌：只要知道首項 a₁（基底）與前後項轉換規則，整條數列就被唯一決定！' : step === 1 ? '當 r = 2 時得 1, 3, 7, 15, 31…，歸納猜測 aₙ = 2ⁿ - 1，再用數學歸納法嚴格證明！' : '數學歸納法務必寫齊兩步：① 驗證 n=1；② 假設 n=k 成立，代入遞迴式推出 n=k+1 成立！';
+      } else if (id === 207) {
+        const a = p1, b = p2;
+        const orig = [50, 60, 70, 80, 90];
+        const mean0 = 70, sd0 = Math.sqrt(200);
+        const trans = orig.map((v) => +(a * v + b).toFixed(1));
+        const mean1 = a * mean0 + b, sd1 = Math.abs(a) * sd0;
+        const mapX = (v) => 55 + Math.max(0, Math.min(180, v)) * 2.7;
+        svg = `
+          <line x1="45" y1="110" x2="555" y2="110" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="45" y1="215" x2="555" y2="215" stroke="#94a3b8" stroke-width="2"/>
+          <text x="48" y="80" font-size="13" font-weight="800" fill="#0e7490">原分數 X：平均 μ = 70，標準差 σ ≈ ${fmtNum(sd0)}</text>
+          <text x="48" y="185" font-size="13" font-weight="800" fill="#3b4cc0">調分後 Y = ${a}X ${b >= 0 ? '+ ' + b : '- ' + Math.abs(b)}：平均 μ' = ${fmtNum(mean1)}，標準差 σ' ≈ ${fmtNum(sd1)}</text>
+          ${orig.map((v) => `<circle cx="${mapX(v)}" cy="110" r="6" fill="#0e7490"/><text x="${mapX(v)}" y="132" text-anchor="middle" font-size="10.5" fill="#475569">${v}</text>`).join('')}
+          ${trans.map((v) => `<circle cx="${mapX(v)}" cy="215" r="6" fill="#c86b0d"/><text x="${mapX(v)}" y="237" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c86b0d">${v}</text>`).join('')}
+          <line x1="${mapX(mean0)}" y1="96" x2="${mapX(mean0)}" y2="124" stroke="#15803d" stroke-width="3"/>
+          <line x1="${mapX(mean1)}" y1="201" x2="${mapX(mean1)}" y2="229" stroke="#15803d" stroke-width="3"/>
+        `;
+        formula = `μ(aX+b) = ${fmtNum(mean1)} ｜ σ(aX+b) = |${a}|·σ(X) ≈ ${fmtNum(sd1)}（加分 b 不改標準差！）`;
+        explain = step === 0 ? '標準差衡量點與點之間的「寬窄分散度」；綠線代表平均數中心位置！' : step === 1 ? '試著只調「全體平移加分 b」：整排橘點一起左右移動，寬度完全沒變，所以 σ 不變！' : '只有乘上倍率 a 才會伸縮點距（σ\' = |a|σ）；相關係數 r 對正向線性變換更是完全不變！';
+      } else if (id === 208) {
+        const n = Math.round(p1), k = Math.min(Math.round(p2), n);
+        const pVal = Math.round(fact(n) / fact(n - k));
+        const cVal = comb(n, k);
+        const hVal = comb(n + k - 1, k);
+        const maxBar = Math.max(pVal, cVal, hVal, 1);
+        const items = [
+          { lbl: `排列 P(${n},${k})`, val: pVal, col: '#3b4cc0', sub: '有順序差' },
+          { lbl: `組合 C(${n},${k})`, val: cVal, col: '#0e7490', sub: '不計順序（÷k!）' },
+          { lbl: `重複組合 H(${n},${k})`, val: hVal, col: '#c86b0d', sub: '相同物分不同盒' },
+        ];
+        svg = items.map((it, i) => {
+          const y = 55 + i * 74;
+          const w = Math.max(24, (it.val / maxBar) * 320);
+          return `<text x="36" y="${y + 20}" font-size="13.5" font-weight="800" fill="${it.col}">${it.lbl}</text>
+            <text x="36" y="${y + 38}" font-size="11" fill="#64748b">${it.sub}</text>
+            <rect x="195" y="${y + 4}" width="${w}" height="32" rx="8" fill="${it.col}" opacity="0.88"/>
+            <text x="${205 + w}" y="${y + 26}" font-size="14" font-weight="800" fill="#141f33">${it.val}</text>`;
+        }).join('');
+        formula = `P(${n},${k}) = ${pVal} ｜ C(${n},${k}) = ${cVal} ｜ H(${n},${k}) = C(${n + k - 1},${k}) = ${hVal}`;
+        explain = step === 0 ? '排列 P 考量先後次序；組合 C 把同組內 k! 種排法視為相同；重複組合 H 解決相同物分配問題！' : step === 1 ? '注意 P(n,k) 永遠等於 C(n,k) × k!，先選再排是複雜排列題最穩的拆解策略！' : '分堆問題若出現兩堆人數完全相同（如 6 人分 3, 3 兩堆），別忘記除以相同堆數的階乘！';
+      } else if (id === 209) {
+        const prev = p1 / 100, fp = p2 / 100, sens = 0.95;
+        const tp = prev * sens, fpos = (1 - prev) * fp;
+        const totalPos = tp + fpos;
+        const post = totalPos > 0 ? tp / totalPos : 0;
+        svg = `
+          <circle cx="72" cy="150" r="24" fill="#eaeefc" stroke="#3b4cc0" stroke-width="2"/>
+          <text x="72" y="155" text-anchor="middle" font-size="12" font-weight="800" fill="#3b4cc0">全體</text>
+          <line x1="96" y1="142" x2="220" y2="85" stroke="#c86b0d" stroke-width="2.4"/>
+          <line x1="96" y1="158" x2="220" y2="215" stroke="#0e7490" stroke-width="2.4"/>
+          <rect x="220" y="62" width="115" height="44" rx="8" fill="#fef1e1" stroke="#c86b0d"/>
+          <text x="277" y="82" text-anchor="middle" font-size="12" font-weight="800" fill="#9a5008">患病 ${(prev * 100).toFixed(0)}%</text>
+          <text x="277" y="99" text-anchor="middle" font-size="11" fill="#9a5008">靈敏度 95%</text>
+          <rect x="220" y="194" width="115" height="44" rx="8" fill="#e0f3f8" stroke="#0e7490"/>
+          <text x="277" y="214" text-anchor="middle" font-size="12" font-weight="800" fill="#0a5a70">健康 ${((1 - prev) * 100).toFixed(0)}%</text>
+          <text x="277" y="231" text-anchor="middle" font-size="11" fill="#0a5a70">偽陽性 ${(fp * 100).toFixed(0)}%</text>
+          <line x1="335" y1="84" x2="412" y2="84" stroke="#15803d" stroke-width="2.5"/>
+          <line x1="335" y1="216" x2="412" y2="216" stroke="#c73e3a" stroke-width="2.5"/>
+          <rect x="412" y="62" width="156" height="44" rx="8" fill="#dcfce7" stroke="#15803d"/>
+          <text x="490" y="82" text-anchor="middle" font-size="12" font-weight="800" fill="#14532d">真陽性 ${(tp * 100).toFixed(1)}%</text>
+          <text x="490" y="99" text-anchor="middle" font-size="10.5" fill="#15803d">分子項</text>
+          <rect x="412" y="194" width="156" height="44" rx="8" fill="#fdeceb" stroke="#c73e3a"/>
+          <text x="490" y="214" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">偽陽性 ${(fpos * 100).toFixed(1)}%</text>
+          <text x="490" y="231" text-anchor="middle" font-size="10.5" fill="#c73e3a">干擾分支</text>
+          <text x="300" y="278" text-anchor="middle" font-size="14" font-weight="800" fill="#3b4cc0">貝氏反推：測出陽性時，真的患病機率 ＝ ${(post * 100).toFixed(1)}%</text>
+        `;
+        formula = `P(患病 | 陽性) = ${(tp * 100).toFixed(1)}% / (${(tp * 100).toFixed(1)}% + ${(fpos * 100).toFixed(1)}%) = ${(post * 100).toFixed(1)}%`;
+        explain = step === 0 ? '條件機率把樣本空間縮小到「所有測出陽性的人（真陽＋偽陽）」，再算其中真患病的比例！' : step === 1 ? '當基礎盛行率很低（5%）時，即便快篩準確率 95%，偽陽性人數仍可能超過真陽性！' : '大考遇貝氏定理先畫兩層樹狀圖：分母＝所有通往「已知結果」的分支總和！';
+      } else if (id === 210) {
+        const deg = p1, rad = (deg * Math.PI) / 180;
+        const cx = 250, cy = 155, R = 98;
+        const px = cx + R * Math.cos(rad), py = cy - R * Math.sin(rad);
+        const cV = Math.cos(rad), sV = Math.sin(rad);
+        svg = renderAxes(cx, cy, 'x (cos)', 'y (sin)', 460, 300) + `
+          <circle cx="${cx}" cy="${cy}" r="${R}" fill="#f8fbff" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="${cx}" y1="${cy}" x2="${px}" y2="${cy}" stroke="#0e7490" stroke-width="3.2"/>
+          <line x1="${px}" y1="${cy}" x2="${px}" y2="${py}" stroke="#c86b0d" stroke-width="3.2"/>
+          <line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="#3b4cc0" stroke-width="3"/>
+          <circle cx="${px}" cy="${py}" r="6" fill="#3b4cc0"/>
+          <rect x="405" y="42" width="175" height="122" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+          <text x="492" y="68" text-anchor="middle" font-size="14" font-weight="800" fill="#3b4cc0">θ = ${deg}°</text>
+          <text x="492" y="96" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0e7490">cos θ = ${fmtNum(cV, 3)}</text>
+          <text x="492" y="122" text-anchor="middle" font-size="13.5" font-weight="800" fill="#c86b0d">sin θ = ${fmtNum(sV, 3)}</text>
+          <text x="492" y="148" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">tan θ = ${Math.abs(cV) < 0.001 ? '無意義' : fmtNum(sV / cV, 2)}</text>
+        `;
+        formula = `P(cos ${deg}°, sin ${deg}°) = (${fmtNum(cV, 2)}, ${fmtNum(sV, 2)}) ｜ cos²θ + sin²θ = 1`;
+        explain = step === 0 ? '單位圓（半徑 1）上終邊交點的橫坐標就是 cosθ、縱坐標就是 sinθ，完美推廣到 0°~360°！' : step === 1 ? '旋轉 θ 跨越四象限，親眼驗證口訣「一全正、二 sin 正、三 tan 正、四 cos 正」！' : '用「奇變偶不變、符號看象限」化簡時，務必先將 θ 當作銳角來判定原三角比正負！';
+      } else if (id === 211) {
+        const degC = p1, a = p2, b = 6;
+        const radC = (degC * Math.PI) / 180;
+        const c = Math.sqrt(a * a + b * b - 2 * a * b * Math.cos(radC));
+        const R = c / (2 * Math.sin(radC));
+        const sc = 22;
+        const Cx = 210, Cy = 228;
+        const Bx = Cx + b * sc, By = Cy;
+        const Ax = Cx + a * sc * Math.cos(radC), Ay = Cy - a * sc * Math.sin(radC);
+        svg = `
+          <polygon points="${Cx},${Cy} ${Bx},${By} ${Ax},${Ay}" fill="#eaeefc" stroke="#3b4cc0" stroke-width="2.8"/>
+          <line x1="${Ax}" y1="${Ay}" x2="${Bx}" y2="${By}" stroke="#c86b0d" stroke-width="3.6"/>
+          <circle cx="${Cx}" cy="${Cy}" r="4.5" fill="#141f33"/>
+          <text x="${Cx - 16}" y="${Cy + 16}" font-size="14" font-weight="800" fill="#141f33">C (${degC}°)</text>
+          <text x="${Bx + 8}" y="${By + 14}" font-size="14" font-weight="800" fill="#141f33">B</text>
+          <text x="${Ax - 6}" y="${Ay - 10}" font-size="14" font-weight="800" fill="#141f33">A</text>
+          <text x="${(Cx + Bx) / 2}" y="${Cy + 22}" text-anchor="middle" font-size="13" font-weight="800" fill="#0e7490">b = ${b}</text>
+          <text x="${(Cx + Ax) / 2 - 22}" y="${(Cy + Ay) / 2}" font-size="13" font-weight="800" fill="#0e7490">a = ${a}</text>
+          <text x="${(Ax + Bx) / 2 + 12}" y="${(Ay + By) / 2 - 6}" font-size="13.5" font-weight="800" fill="#c86b0d">c ≈ ${fmtNum(c)}</text>
+          <rect x="408" y="34" width="170" height="74" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="493" y="60" text-anchor="middle" font-size="13" font-weight="800" fill="#15803d">外接圓半徑 R ≈ ${fmtNum(R)}</text>
+          <text x="493" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="#3b4cc0">c / sin C = 2R ≈ ${fmtNum(2 * R)}</text>
+        `;
+        formula = `c = √(${a}² + ${b}² - 2·${a}·${b}·cos ${degC}°) ≈ ${fmtNum(c)} ｜ 面積 = ½ab sin C ≈ ${fmtNum(0.5 * a * b * Math.sin(radC))}`;
+        explain = step === 0 ? '餘弦定理是畢氏定理的通用版：調到 ∠C = 90° 時 cos 90° = 0，立刻變回 c² = a² + b²！' : step === 1 ? '鈍角（>90°）時 cos C < 0 讓對邊 c 更長；同時右側即時驗證正弦定理 c/sin C = 2R！' : '大考常忘記正弦定理等於「2R（直徑）」而非 R；已知 SAS／SSS 請直接上餘弦定理！';
+      } else if (id === 212) {
+        const w = p1, A = p2;
+        const ox = 70, oy = 155, sx = 72, sy = 36;
+        const mx = (x) => ox + x * sx, my = (y) => oy - y * sy;
+        const refPath = sampleCurvePath((x) => Math.sin(x), 0, 2 * Math.PI, 100, mx, my);
+        const curPath = sampleCurvePath((x) => A * Math.sin(w * x), 0, 2 * Math.PI, 140, mx, my);
+        const periodPi = 2 / w;
+        svg = renderAxes(ox, oy, 'x (rad)', 'y') + `
+          <path d="${refPath}" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+          <path d="${curPath}" stroke="#3b4cc0" stroke-width="3" fill="none"/>
+          <line x1="${ox}" y1="${my(A)}" x2="${mx(2 * Math.PI)}" y2="${my(A)}" stroke="#c86b0d" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <text x="410" y="34" font-size="13" font-weight="800" fill="#3b4cc0">振幅 |A| = ${A} ｜ 週期 T = ${fmtNum(periodPi)}π</text>
+          <text x="410" y="54" font-size="11.5" fill="#64748b">灰虛線為標準 y = sin x（週期 2π）</text>
+        `;
+        formula = `y = ${A} sin(${w}x) ｜ 振幅 = ${A}，週期 T = 2π / ${w} = ${fmtNum(periodPi)}π`;
+        explain = step === 0 ? '弧度制讓三角函數圖形與真實實數軸對應：π 弧度＝180°，一個標準 sin 週期長度為 2π！' : step === 1 ? '把 ω 調大（如 ω = 2），波浪擠得更密、週期反而「縮短」成 2π/ω！' : '大考兩大陷阱：y = sin(ωx) 週期是「除以 |ω|」不是乘；扇形弧長 s = rθ 必用弧度！';
+      } else if (id === 213) {
+        const a = p1, b = p2;
+        const R = Math.hypot(a, b);
+        const phi = (Math.atan2(b, a) * 180) / Math.PI;
+        const ox = 70, oy = 155, sx = 72, sy = 18;
+        const mx = (x) => ox + x * sx, my = (y) => oy - y * sy;
+        const sinP = sampleCurvePath((x) => a * Math.sin(x), 0, 2 * Math.PI, 90, mx, my);
+        const cosP = sampleCurvePath((x) => b * Math.cos(x), 0, 2 * Math.PI, 90, mx, my);
+        const sumP = sampleCurvePath((x) => a * Math.sin(x) + b * Math.cos(x), 0, 2 * Math.PI, 120, mx, my);
+        svg = renderAxes(ox, oy, 'θ', 'y') + `
+          <path d="${sinP}" stroke="#0e7490" stroke-width="1.8" stroke-dasharray="4 3" fill="none"/>
+          <path d="${cosP}" stroke="#c86b0d" stroke-width="1.8" stroke-dasharray="4 3" fill="none"/>
+          <path d="${sumP}" stroke="#3b4cc0" stroke-width="3.2" fill="none"/>
+          <text x="350" y="34" font-size="13" font-weight="800" fill="#3b4cc0">疊合合成波：振幅 R = √(${a}²+${b}²) ≈ ${fmtNum(R)}</text>
+          <text x="350" y="54" font-size="11.5" font-weight="700" fill="#15803d">最大值 +${fmtNum(R)} ｜ 最小值 -${fmtNum(R)} ｜ 相位 φ ≈ ${fmtNum(phi, 1)}°</text>
+        `;
+        formula = `${a} sinθ + ${b} cosθ = ${fmtNum(R)} sin(θ + ${fmtNum(phi, 1)}°)`;
+        explain = step === 0 ? '同頻率的 sin 波與 cos 波相加，依然是一條標準正弦波，最大振幅就是直角三角形斜邊 √(a²+b²)！' : step === 1 ? '青色虛線是 a sinθ、橘色是 b cosθ，藍色實線則是兩者逐點相加後的疊合結果！' : '若題目有限制 θ 的區間（例如 0° ≤ θ ≤ 60°），別直接寫 ±√(a²+b²)，要畫單位圓檢查區間！';
+      } else if (id === 214) {
+        const a = p1 === 1 ? 1.25 : p1;
+        const ox = 250, oy = 180, sc = 36;
+        const mx = (x) => ox + x * sc, my = (y) => oy - y * sc;
+        const expP = sampleCurvePath((x) => Math.pow(a, x), -4, 4.5, 100, mx, my);
+        const logP = sampleCurvePath((x) => (x > 0.03 ? Math.log(x) / Math.log(a) : NaN), 0.04, 6.5, 120, mx, my);
+        svg = renderAxes(ox, oy) + `
+          <line x1="${mx(-4)}" y1="${my(-4)}" x2="${mx(5)}" y2="${my(5)}" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="6 4"/>
+          <path d="${expP}" stroke="#3b4cc0" stroke-width="3" fill="none"/>
+          <path d="${logP}" stroke="#c86b0d" stroke-width="3" fill="none"/>
+          <circle cx="${mx(0)}" cy="${my(1)}" r="5" fill="#3b4cc0"/>
+          <circle cx="${mx(1)}" cy="${my(0)}" r="5" fill="#c86b0d"/>
+          <text x="415" y="42" font-size="13" font-weight="800" fill="#3b4cc0">y = (${a})ˣ 過 (0, 1)</text>
+          <text x="415" y="64" font-size="13" font-weight="800" fill="#c86b0d">y = log_${a}(x) 過 (1, 0)</text>
+          <text x="415" y="88" font-size="12" font-weight="700" fill="${a > 1 ? '#15803d' : '#c73e3a'}">${a > 1 ? 'a > 1：嚴格遞增' : '0 < a < 1：嚴格遞減（不等式必變號！）'}</text>
+        `;
+        formula = `底數 a = ${a}：y = aˣ 與 y = logₐ x 互為反函數，完全對稱於直線 y = x`;
+        explain = step === 0 ? '指數函數必過 (0,1) 且漸近 x 軸；對數函數必過 (1,0) 且漸近 y 軸，兩者沿 y = x 鏡射對稱！' : step === 1 ? '把底數 a 調到小於 1（如 0.5），兩條曲線立刻從遞增反轉成遞減！' : '解指對數不等式前必看底數：0 < a < 1 去掉底數時不等號必反轉，且對數真數必大於 0！';
+      } else if (id === 215) {
+        const deg = p1, la = p2, lb = 5;
+        const rad = (deg * Math.PI) / 180;
+        const dot = la * lb * Math.cos(rad);
+        const ox = 230, oy = 215, sc = 28;
+        const bx = ox + lb * sc, by = oy;
+        const ax = ox + la * sc * Math.cos(rad), ay = oy - la * sc * Math.sin(rad);
+        const col = Math.abs(dot) < 0.05 ? '#15803d' : dot > 0 ? '#3b4cc0' : '#c73e3a';
+        svg = `
+          <line x1="${ox}" y1="${oy}" x2="${bx}" y2="${by}" stroke="#0e7490" stroke-width="4"/>
+          <line x1="${ox}" y1="${oy}" x2="${ax}" y2="${ay}" stroke="#c86b0d" stroke-width="4"/>
+          <circle cx="${ox}" cy="${oy}" r="5" fill="#141f33"/>
+          <text x="${(ox + bx) / 2}" y="${oy + 24}" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0e7490">b（長 ${lb}）</text>
+          <text x="${ax + 10}" y="${ay - 8}" font-size="13.5" font-weight="800" fill="#c86b0d">a（長 ${la}）</text>
+          <rect x="378" y="34" width="198" height="84" rx="12" fill="#f8fafc" stroke="${col}" stroke-width="2"/>
+          <text x="477" y="60" text-anchor="middle" font-size="14" font-weight="800" fill="${col}">a · b = ${fmtNum(dot)}</text>
+          <text x="477" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">夾角 θ = ${deg}°</text>
+          <text x="477" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="${col}">${Math.abs(dot) < 0.05 ? '✅ 垂直！內積為 0' : dot > 0 ? '銳角 ⇒ 內積為正' : '鈍角 ⇒ 內積為負'}</text>
+        `;
+        formula = `a · b = |a||b|cos θ = ${la} × ${lb} × cos ${deg}° = ${fmtNum(dot)}（純量）`;
+        explain = step === 0 ? '向量內積是「純量（數值）」：銳角為正、直角為 0、鈍角為負！' : step === 1 ? '拖曳夾角 θ 經過 90° 時，觀察內積數值如何由正穿過 0 變成負數！' : '必避陷阱：算內積時兩向量必須「起點對齊起點」，頭尾相接（如 AB·BC）要補負號！';
+      } else if (id === 216) {
+        const deg = p1, la = p2, lb = 5;
+        const rad = (deg * Math.PI) / 180;
+        const projSigned = la * Math.cos(rad);
+        const ox = 210, oy = 215, sc = 30;
+        const bx = ox + lb * sc, by = oy;
+        const ax = ox + la * sc * Math.cos(rad), ay = oy - la * sc * Math.sin(rad);
+        const px = ox + projSigned * sc;
+        svg = `
+          <line x1="70" y1="${oy}" x2="460" y2="${oy}" stroke="#cbd5e1" stroke-width="2"/>
+          <line x1="${ox}" y1="${oy}" x2="${bx}" y2="${by}" stroke="#0e7490" stroke-width="3.5"/>
+          <line x1="${ox}" y1="${oy}" x2="${ax}" y2="${ay}" stroke="#3b4cc0" stroke-width="3.5"/>
+          <line x1="${ax}" y1="${ay}" x2="${px}" y2="${oy}" stroke="#c86b0d" stroke-width="2.2" stroke-dasharray="5 3"/>
+          <line x1="${ox}" y1="${oy}" x2="${px}" y2="${oy}" stroke="#15803d" stroke-width="6"/>
+          <circle cx="${px}" cy="${oy}" r="5" fill="#15803d"/>
+          <text x="${ax + 8}" y="${ay - 6}" font-size="13" font-weight="800" fill="#3b4cc0">a (|a|=${la})</text>
+          <text x="${bx + 6}" y="${oy + 18}" font-size="13" font-weight="800" fill="#0e7490">b (|b|=${lb})</text>
+          <text x="${(ox + px) / 2}" y="${oy + 30}" text-anchor="middle" font-size="13" font-weight="800" fill="#15803d">正射影長 = |a·b|/|b| = ${fmtNum(Math.abs(projSigned))}</text>
+          <text x="300" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#141f33">柯西不等式本質：|a·b| ≤ |a||b|（投影長絕不超過原長 |a|）</text>
+        `;
+        formula = `正射影向量 = (${fmtNum(projSigned / lb)}) b ｜ 正射影長 = ${fmtNum(Math.abs(projSigned))} ≤ |a| = ${la}`;
+        explain = step === 0 ? '正射影就是把向量 a 垂直打光在向量 b 上的「影子向量」，影子長度 |a·b|/|b| 永遠 ≤ |a|！' : step === 1 ? '當夾角調成 0°（兩向量平行）時，影子與原向量重合，這就是柯西不等式的等號成立條件！' : '切記區分：「正射影」是向量（分母 |b|² 乘 b）；「正射影長」才是純量（分母 |b|）！';
+      } else if (id === 217) {
+        const a = p1, d = p2, b = 1, c = 1;
+        const det = a * d - b * c;
+        const ox = 200, oy = 235, sc = 28;
+        const mx = (x) => ox + x * sc, my = (y) => oy - y * sc;
+        svg = renderAxes(ox, oy) + `
+          <polygon points="${mx(0)},${my(0)} ${mx(a)},${my(b)} ${mx(a + c)},${my(b + d)} ${mx(c)},${my(d)}" fill="${det >= 0 ? '#eaeefc' : '#fdeceb'}" stroke="${det >= 0 ? '#3b4cc0' : '#c73e3a'}" stroke-width="2.4"/>
+          <line x1="${mx(0)}" y1="${my(0)}" x2="${mx(a)}" y2="${my(b)}" stroke="#0e7490" stroke-width="3.2"/>
+          <line x1="${mx(0)}" y1="${my(0)}" x2="${mx(c)}" y2="${my(d)}" stroke="#c86b0d" stroke-width="3.2"/>
+          <text x="385" y="46" font-size="13.5" font-weight="800" fill="${det >= 0 ? '#3b4cc0' : '#c73e3a'}">det = (${a})(${d}) - (1)(1) = ${det}</text>
+          <text x="385" y="72" font-size="13.5" font-weight="800" fill="#15803d">平行四邊形面積 = |det| = ${Math.abs(det)}</text>
+          <text x="385" y="98" font-size="13" font-weight="700" fill="#0e7490">三角形面積 = ½|det| = ${fmtNum(Math.abs(det) / 2)}</text>
+        `;
+        formula = `Δ = ad - bc = ${det} ｜ 平行四邊形面積 = ${Math.abs(det)} ｜ 三角形面積 = ${fmtNum(Math.abs(det) / 2)}`;
+        explain = step === 0 ? '二階行列式的絕對值 |ad - bc| 就是兩向量 u=(a,b) 與 v=(c,d) 張成的平行四邊形面積！' : step === 1 ? '把 a 調到負數使兩向量方向翻轉，行列式值變負（紅區），但面積仍要取絕對值！' : '求三角形面積千萬別忘乘以 ½ 與加絕對值；克拉瑪公式 Δ=0 時還要看 Δx、Δy！';
+      } else if (id === 218) {
+        const x = p1, y = 4, z = p2;
+        const ox = 250, oy = 205;
+        // Isometric-style projection: x -> down-left, y -> right, z -> up
+        const proj = (px, py, pz) => [ox - px * 24 + py * 32, oy + px * 14 - pz * 28];
+        const [xP, yP] = proj(x, y, z);
+        const [xXY, yXY] = proj(x, y, 0);
+        const [xX, yX] = proj(x, 0, 0);
+        const [xAx, xAy] = proj(5.5, 0, 0);
+        const [yAx, yAy] = proj(0, 5.5, 0);
+        const [zAx, zAy] = proj(0, 0, 5.5);
+        const dX = Math.hypot(y, z), dOrig = Math.hypot(x, y, z);
+        svg = `
+          <line x1="${ox}" y1="${oy}" x2="${xAx}" y2="${xAy}" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="${ox}" y1="${oy}" x2="${yAx}" y2="${yAy}" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="${ox}" y1="${oy}" x2="${zAx}" y2="${zAy}" stroke="#94a3b8" stroke-width="2"/>
+          <text x="${xAx - 14}" y="${xAy + 12}" font-size="13" font-weight="800" fill="#475569">x</text>
+          <text x="${yAx + 8}" y="${yAy + 4}" font-size="13" font-weight="800" fill="#475569">y</text>
+          <text x="${zAx + 8}" y="${zAy + 6}" font-size="13" font-weight="800" fill="#475569">z</text>
+          <line x1="${xX}" y1="${yX}" x2="${xXY}" y2="${yXY}" stroke="#0e7490" stroke-width="2" stroke-dasharray="4 3"/>
+          <line x1="${xXY}" y1="${yXY}" x2="${xP}" y2="${yP}" stroke="#15803d" stroke-width="2.6" stroke-dasharray="4 3"/>
+          <line x1="${xX}" y1="${yX}" x2="${xP}" y2="${yP}" stroke="#c86b0d" stroke-width="3"/>
+          <circle cx="${xP}" cy="${yP}" r="6" fill="#3b4cc0"/>
+          <circle cx="${xX}" cy="${yX}" r="4.5" fill="#c86b0d"/>
+          <text x="${xP + 10}" y="${yP - 6}" font-size="13" font-weight="800" fill="#3b4cc0">P(${x}, ${y}, ${z})</text>
+          <text x="412" y="44" font-size="13" font-weight="800" fill="#15803d">到 xy 平面距離 = |z| = ${z}</text>
+          <text x="412" y="70" font-size="13" font-weight="800" fill="#c86b0d">到 x 軸距離 = √(y²+z²) ≈ ${fmtNum(dX)}</text>
+          <text x="412" y="96" font-size="12.5" font-weight="700" fill="#3b4cc0">到原點距離 ≈ ${fmtNum(dOrig)}</text>
+        `;
+        formula = `P(${x}, ${y}, ${z})：到 xy 平面 = ${z} ｜ 到 x 軸 = √(${y}²+${z}²) ≈ ${fmtNum(dX)}`;
+        explain = step === 0 ? '空間坐標中「到某坐標平面」看缺少的那一軸（如到 xy 平面看 |z|）！' : step === 1 ? '橘色斜線是 P 到 x 軸的垂直距離，由三垂線定理構成直角三角形，長度為 √(y²+z²)！' : '大考最易搞混：「點到 x 軸距離」是 √(y²+z²)，千萬別誤寫成 |x|！';
+      } else if (id === 219) {
+        const deg = p1, flip = Math.round(p2);
+        const rad = (deg * Math.PI) / 180;
+        const mag = 4 * 4 * Math.sin(rad);
+        const ox = 270, oy = 185;
+        const ax = ox + 110, ay = oy + 18;
+        const bx = ox + 95 * Math.cos(rad) - 45, by = oy + 32 * Math.sin(rad) + 12;
+        const nLen = Math.max(25, Math.sin(rad) * 115) * (flip ? -1 : 1);
+        svg = `
+          <polygon points="${ox},${oy} ${ax},${ay} ${ax + bx - ox},${ay + by - oy} ${bx},${by}" fill="#e0f3f8" stroke="#0e7490" stroke-width="1.8"/>
+          <line x1="${ox}" y1="${oy}" x2="${ax}" y2="${ay}" stroke="#0e7490" stroke-width="3.2"/>
+          <line x1="${ox}" y1="${oy}" x2="${bx}" y2="${by}" stroke="#3b4cc0" stroke-width="3.2"/>
+          <line x1="${ox}" y1="${oy}" x2="${ox}" y2="${oy - nLen}" stroke="${flip ? '#c73e3a' : '#15803d'}" stroke-width="4.5"/>
+          <circle cx="${ox}" cy="${oy - nLen}" r="5.5" fill="${flip ? '#c73e3a' : '#15803d'}"/>
+          <text x="${ox + 12}" y="${oy - nLen + (flip ? 14 : -6)}" font-size="13.5" font-weight="800" fill="${flip ? '#c73e3a' : '#15803d'}">${flip ? 'b × a（反向！）' : 'a × b（法向量 n）'}</text>
+          <text x="${ax + 8}" y="${ay}" font-size="13" font-weight="800" fill="#0e7490">a</text>
+          <text x="${bx - 16}" y="${by + 12}" font-size="13" font-weight="800" fill="#3b4cc0">b</text>
+          <text x="300" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#141f33">|a × b| = |a||b|sin ${deg}° ≈ ${fmtNum(mag)}（＝藍色底面平行四邊形面積）</text>
+        `;
+        formula = `${flip ? 'b × a = -(a × b)' : 'a × b ⊥ 平面'} ｜ 大小 |a × b| ≈ ${fmtNum(mag)}`;
+        explain = step === 0 ? '空間向量外積 a × b 會長出一支同時垂直 a 與 b 的「法向量」，決定整個空間平面的方向！' : step === 1 ? '把「交換順序」切到 1，綠色法向量瞬間翻轉向下變成紅色：a × b = -(b × a)！' : '記住口訣：外積大小是面積（|a||b|sinθ），並用於寫出空間平面方程式 ax+by+cz = d！';
+      } else if (id === 220) {
+        const t = p1, isPar = Math.round(p2) === 1;
+        const px = 220 + t * 55, py = 175 - t * 24;
+        svg = isPar ? `
+          <polygon points="80,235 160,70 520,70 440,235" fill="#e0f3f8" stroke="#94a3b8" stroke-width="1.8"/>
+          <line x1="130" y1="195" x2="460" y2="115" stroke="#0e7490" stroke-width="3.4"/>
+          <line x1="150" y1="225" x2="480" y2="145" stroke="#3b4cc0" stroke-width="3.4"/>
+          <circle cx="${px}" cy="${py}" r="6.5" fill="#c86b0d"/>
+          <text x="${px + 10}" y="${py - 10}" font-size="12.5" font-weight="800" fill="#c86b0d">動點 P(t=${t})</text>
+          <text x="300" y="36" text-anchor="middle" font-size="14" font-weight="800" fill="#0e7490">空間平行線：共在同一張平面上、方向向量成比例</text>
+        ` : `
+          <polygon points="80,235 150,145 520,145 450,235" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.6"/>
+          <line x1="130" y1="200" x2="470" y2="178" stroke="#0e7490" stroke-width="3.8"/>
+          <rect x="288" y="178" width="24" height="20" fill="#f1f5f9"/>
+          <line x1="300" y1="45" x2="300" y2="255" stroke="#c86b0d" stroke-width="3.8"/>
+          <circle cx="${px}" cy="${190 - (px - 220) * 0.065}" r="6.5" fill="#3b4cc0"/>
+          <text x="300" y="34" text-anchor="middle" font-size="14" font-weight="800" fill="#c86b0d">空間歪斜線：一上一下「不共面、不平行、不相交」！</text>
+          <text x="315" y="95" font-size="12.5" font-weight="700" fill="#c86b0d">高架直線 L₂</text>
+          <text x="415" y="218" font-size="12.5" font-weight="700" fill="#0e7490">平面直線 L₁（參數式動點 t=${t}）</text>
+        `;
+        formula = isPar ? `平行線（共面不相交）｜ 參數式 P(t) = P₀ + t·v（t = ${t}）` : `歪斜線（不共面不相交）｜ 求公垂線／距離一律設參數式 P(t)！`;
+        explain = step === 0 ? '空間兩直線多了「歪斜線」這種立體獨有關係：既不平行也沒交點！' : step === 1 ? '把直線寫成參數式 (x₀+at, y₀+bt, z₀+ct)，就能用單一變數 t 追蹤線上任意動點！' : '求點到空間直線距離時，設垂足為參數式再令「垂足向量 · 方向向量 = 0」最萬用！';
+      } else if (id === 221) {
+        const steps = Math.round(p1), stayA = p2 / 100, leaveB = 0.3;
+        let pA = 0.5, pB = 0.5;
+        for (let i = 0; i < steps; i++) {
+          const nA = stayA * pA + leaveB * pB;
+          const nB = (1 - stayA) * pA + (1 - leaveB) * pB;
+          pA = nA; pB = nB;
+        }
+        const steadyA = leaveB / ((1 - stayA) + leaveB);
+        const wA = pA * 380, wB = pB * 380;
+        svg = `
+          <text x="300" y="38" text-anchor="middle" font-size="14" font-weight="800" fill="#141f33">馬可夫轉移矩陣迭代第 ${steps} 期（每直行總和 = 1）</text>
+          <rect x="110" y="64" width="380" height="44" rx="10" fill="#e2e8f0"/>
+          <rect x="110" y="64" width="${wA}" height="44" rx="10" fill="#3b4cc0"/>
+          <text x="${110 + wA / 2}" y="92" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">品牌 A ${(pA * 100).toFixed(1)}%</text>
+          <text x="${110 + wA + wB / 2}" y="92" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">B ${(pB * 100).toFixed(1)}%</text>
+          <rect x="95" y="138" width="410" height="122" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+          <text x="300" y="168" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0e7490">轉移矩陣 A = [ ${fmtNum(stayA, 2)}  0.30 ; ${fmtNum(1 - stayA, 2)}  0.70 ]</text>
+          <text x="300" y="200" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">第一直行和 = ${fmtNum(stayA, 2)} + ${fmtNum(1 - stayA, 2)} = 1 ｜ 第二直行和 = 0.30 + 0.70 = 1</text>
+          <text x="300" y="234" text-anchor="middle" font-size="14" font-weight="800" fill="#15803d">長期穩定狀態 AX = X ⇒ A 趨近 ${(steadyA * 100).toFixed(1)}%</text>
+        `;
+        formula = `第 ${steps} 期狀態：[A = ${(pA * 100).toFixed(1)}%, B = ${(pB * 100).toFixed(1)}%] → 穩定態 A = ${(steadyA * 100).toFixed(1)}%`;
+        explain = step === 0 ? '馬可夫轉移矩陣每直行非負且和為 1，代表每個品牌客群流向下一期的百分比分配！' : step === 1 ? '增加迭代步數 n，觀察市佔率柱條迅速收斂到穩定態解 AX = X！' : '大考提醒：矩陣乘法沒有交換律（AB ≠ BA），且二階反方陣存在條件為 det(A) ≠ 0！';
+      } else if (id === 222) {
+        const mode = Math.round(p1), k = p2;
+        let m = [[1, 0], [0, 1]], label = '';
+        if (mode === 0) { const r = (45 * k * Math.PI) / 180; m = [[Math.cos(r), -Math.sin(r)], [Math.sin(r), Math.cos(r)]]; label = `逆時針旋轉 ${(45 * k).toFixed(0)}°`; }
+        else if (mode === 1) { m = [[1, 0], [0, -1]]; label = '對 x 軸鏡射（det = -1）'; }
+        else if (mode === 2) { m = [[k, 0], [0, 1]]; label = `水平伸縮 ×${k}`; }
+        else { m = [[1, k * 0.6], [0, 1]]; label = `水平推移 Shear (k=${fmtNum(k * 0.6)})`; }
+        const det = m[0][0] * m[1][1] - m[0][1] * m[1][0];
+        const ox = 250, oy = 155, sc = 52;
+        const tf = (x, y) => [ox + (m[0][0] * x + m[0][1] * y) * sc, oy - (m[1][0] * x + m[1][1] * y) * sc];
+        const pts = [[0, 0], [1, 0], [1, 1], [0, 1]].map(([x, y]) => tf(x, y).map((v) => v.toFixed(1)).join(',')).join(' ');
+        svg = renderAxes(ox, oy) + `
+          <rect x="${ox}" y="${oy - sc}" width="${sc}" height="${sc}" fill="#e2e8f0" stroke="#94a3b8" stroke-dasharray="4 3"/>
+          <polygon points="${pts}" fill="${det >= 0 ? 'rgba(59,76,192,0.22)' : 'rgba(199,62,58,0.22)'}" stroke="${det >= 0 ? '#3b4cc0' : '#c73e3a'}" stroke-width="2.8"/>
+          <text x="415" y="46" font-size="13.5" font-weight="800" fill="#3b4cc0">${label}</text>
+          <text x="415" y="72" font-size="13" font-weight="800" fill="#15803d">det(A) = ${fmtNum(det)}（面積 ×${fmtNum(Math.abs(det))}）</text>
+          <text x="415" y="96" font-size="11.5" fill="#64748b">灰框為原單位正方形（面積 1）</text>
+        `;
+        formula = `${label} ｜ 面積縮放倍率 = |det(A)| = ${fmtNum(Math.abs(det))}`;
+        explain = step === 0 ? '二階矩陣的幾何意義是把單位正方形線性變形，變形後面積就是 |det(A)|！' : step === 1 ? '旋轉與推移不改變面積（|det|=1），鏡射把正反面翻轉所以 det = -1！' : '連續變換「先 A 後 B」的合成矩陣是 BA（由右往左乘向量），千萬別寫反！';
+      } else if (id === 223) {
+        const pAB = p1 / 100, pA = p2 / 100, pB = 0.3;
+        const prod = +(pA * pB).toFixed(4);
+        const isIndep = Math.abs(pAB - prod) < 0.008;
+        const isMut = pAB === 0;
+        const overlap = isMut ? 0 : Math.min(72, 18 + (pAB / 0.4) * 58);
+        const cxA = 250 - (48 - overlap / 2), cxB = 250 + (48 - overlap / 2);
+        svg = `
+          <circle cx="${cxA}" cy="148" r="64" fill="rgba(14,116,144,0.2)" stroke="#0e7490" stroke-width="2.6"/>
+          <circle cx="${cxB}" cy="148" r="56" fill="rgba(59,76,192,0.2)" stroke="#3b4cc0" stroke-width="2.6"/>
+          <text x="${cxA - 26}" y="146" text-anchor="middle" font-size="14" font-weight="800" fill="#0a5a70">A (${(pA * 100).toFixed(0)}%)</text>
+          <text x="${cxB + 22}" y="146" text-anchor="middle" font-size="14" font-weight="800" fill="#2d3b9e">B (30%)</text>
+          <text x="300" y="36" text-anchor="middle" font-size="14" font-weight="800" fill="${isIndep ? '#15803d' : isMut ? '#c73e3a' : '#c86b0d'}">${isIndep ? '✅ 獨立事件！P(A∩B) 剛好等於 P(A)·P(B)' : isMut ? '🔴 互斥事件（交集=0）⇒ 必然「不獨立」！' : '⚠️ 相依事件：P(A∩B) ≠ P(A)·P(B)'}</text>
+          <text x="300" y="254" text-anchor="middle" font-size="13.5" font-weight="800" fill="#141f33">目前交集 P(A∩B) = ${fmtNum(pAB, 2)} ｜ 獨立門檻 P(A)·P(B) = ${fmtNum(prod, 2)}</text>
+        `;
+        formula = `P(A∩B) = ${fmtNum(pAB, 2)} ${isIndep ? '＝' : '≠'} P(A)·P(B) = ${fmtNum(prod, 2)} ⇒ ${isIndep ? '獨立' : isMut ? '互斥（不獨立）' : '不獨立'}`;
+        explain = step === 0 ? '互斥看「交集為 0（兩圓分開）」；獨立看「交集剛好等於乘積 P(A)·P(B)」！' : step === 1 ? '把交集調成 0（互斥）立刻看出：只要兩事件機率皆大於 0，互斥必不獨立！' : '調到交集＝12%（當 P(A)=40%, P(B)=30%）時，兩圓重疊比例恰好達成獨立條件！';
+      } else if (id === 224) {
+        const r = p1, n = Math.round(p2);
+        const conv = Math.abs(r) < 1;
+        let sum = 0, pts = [];
+        for (let i = 0; i < n; i++) { sum += Math.pow(r, i); pts.push(sum); }
+        const target = conv ? 1 / (1 - r) : null;
+        const maxY = Math.max(...pts.map(Math.abs), target ? Math.abs(target) : 0, 2);
+        const ox = 65, oy = 225, sx = 460 / n, sy = 160 / maxY;
+        let poly = '';
+        pts.forEach((v, i) => {
+          const x = ox + (i + 1) * sx, y = oy - v * sy;
+          poly += (i === 0 ? 'M' : ' L') + x.toFixed(1) + ',' + y.toFixed(1);
+        });
+        svg = renderAxes(ox, oy, '項數 n', '部分和 Sₙ') + `
+          ${conv ? `<line x1="${ox}" y1="${oy - target * sy}" x2="545" y2="${oy - target * sy}" stroke="#15803d" stroke-width="2" stroke-dasharray="5 3"/><text x="430" y="${oy - target * sy - 8}" font-size="12.5" font-weight="800" fill="#15803d">收斂值 1/(1-r) = ${fmtNum(target)}</text>` : ''}
+          <path d="${poly}" stroke="${conv ? '#3b4cc0' : '#c73e3a'}" stroke-width="2.8" fill="none"/>
+          ${pts.map((v, i) => `<circle cx="${ox + (i + 1) * sx}" cy="${oy - v * sy}" r="4.5" fill="${conv ? '#3b4cc0' : '#c73e3a'}"/>`).join('')}
+          <text x="300" y="32" text-anchor="middle" font-size="13.5" font-weight="800" fill="${conv ? '#15803d' : '#c73e3a'}">${conv ? `|r| = ${fmtNum(Math.abs(r))} < 1 ⇒ 無窮等比級數收斂！` : `|r| = ${fmtNum(Math.abs(r))} ≥ 1 ⇒ 級數發散（無法套收斂公式！）`}</text>
+        `;
+        formula = conv ? `S = a₁ / (1 - r) = 1 / (1 - ${r}) = ${fmtNum(target)} ｜ S_${n} = ${fmtNum(sum)}` : `r = ${r}（|r| ≥ 1）⇒ 無窮等比級數發散！`;
+        explain = step === 0 ? '部分和 Sₙ 是前 n 項總和；當 |r| < 1 時，藍色折線會收斂貼近綠色極限線 a₁/(1-r)！' : step === 1 ? '試著把 r 調成負值（如 -0.6）看振盪收斂，再調到 r ≥ 1 看部分和一路發散爆表！' : '必考區分：無窮等比「數列」在 r = 1 收斂，但無窮等比「級數」在 r = 1 發散！';
+      } else if (id === 225) {
+        const jump = p1, holeShift = p2;
+        const ox = 280, oy = 185, sc = 36;
+        const mx = (x) => ox + x * sc, my = (y) => oy - y * sc;
+        const leftL = 1, rightL = 1 + jump, valA = 1 + holeShift;
+        const limExists = Math.abs(jump) < 0.01;
+        const isCont = limExists && Math.abs(holeShift) < 0.01;
+        svg = renderAxes(ox, oy) + `
+          <line x1="${mx(-4)}" y1="${my(-1)}" x2="${mx(1)}" y2="${my(leftL)}" stroke="#0e7490" stroke-width="3.2"/>
+          <line x1="${mx(1)}" y1="${my(rightL)}" x2="${mx(4.5)}" y2="${my(rightL + 1.5)}" stroke="#3b4cc0" stroke-width="3.2"/>
+          <circle cx="${mx(1)}" cy="${my(leftL)}" r="6" fill="#fff" stroke="#0e7490" stroke-width="2.5"/>
+          <circle cx="${mx(1)}" cy="${my(rightL)}" r="6" fill="#fff" stroke="#3b4cc0" stroke-width="2.5"/>
+          <circle cx="${mx(1)}" cy="${my(valA)}" r="6" fill="${isCont ? '#15803d' : '#c86b0d'}"/>
+          <text x="54" y="38" font-size="13.5" font-weight="800" fill="${isCont ? '#15803d' : limExists ? '#c86b0d' : '#c73e3a'}">${isCont ? '✅ 左右極限相等且等於 f(1) ⇒ 連續！' : limExists ? '⚠️ 極限存在（=1），但空心洞沒補上 ⇒ 不連續！' : '❌ 左極限 ≠ 右極限 ⇒ 極限不存在且不連續！'}</text>
+        `;
+        formula = `左極限 = ${fmtNum(leftL)} ｜ 右極限 = ${fmtNum(rightL)} ｜ f(1) = ${fmtNum(valA)}`;
+        explain = step === 0 ? '極限只看「從左、右逼近 x = 1」的高度是否一致，跟橘點 f(1) 本身在哪裡無關！' : step === 1 ? '把跳躍 Δ 調為 0、空心移位 δ 調非 0：這就是「極限存在但不連續」的經典空心洞！' : '函數在 x = a 連續必須三關全過：f(a) 有定義、左右極限相等、且極限等於 f(a)！';
+      } else if (id === 226) {
+        const a = p1, h = p2;
+        const f = (x) => 0.35 * x * x;
+        const slopeSec = (f(a + h) - f(a)) / h;
+        const slopeTan = 0.7 * a;
+        const ox = 250, oy = 240, sc = 42;
+        const mx = (x) => ox + x * sc, my = (y) => oy - y * sc;
+        const curve = sampleCurvePath(f, -3.5, 4.5, 100, mx, my);
+        const secL = sampleCurvePath((x) => f(a) + slopeSec * (x - a), a - 1.4, a + h + 1.2, 10, mx, my);
+        const tanL = sampleCurvePath((x) => f(a) + slopeTan * (x - a), a - 1.8, a + 1.8, 10, mx, my);
+        svg = renderAxes(ox, oy) + `
+          <path d="${curve}" stroke="#3b4cc0" stroke-width="3" fill="none"/>
+          <path d="${tanL}" stroke="#15803d" stroke-width="2.4" stroke-dasharray="5 3" fill="none"/>
+          <path d="${secL}" stroke="#c86b0d" stroke-width="2.6" fill="none"/>
+          <circle cx="${mx(a)}" cy="${my(f(a))}" r="5.5" fill="#15803d"/>
+          <circle cx="${mx(a + h)}" cy="${my(f(a + h))}" r="5.5" fill="#c86b0d"/>
+          <text x="58" y="38" font-size="13" font-weight="800" fill="#c86b0d">橘色割線斜率 (h=${h}) = ${fmtNum(slopeSec)}</text>
+          <text x="58" y="60" font-size="13" font-weight="800" fill="#15803d">綠色切線斜率 f'(${a}) = ${fmtNum(slopeTan)}</text>
+        `;
+        formula = `h → 0 時，割線斜率 ${fmtNum(slopeSec)} 逼近導數切線斜率 f'(${a}) = ${fmtNum(slopeTan)}`;
+        explain = step === 0 ? '導數 f\'(a) 的幾何意義就是把兩點割線的間距 h 縮到 0 時，得到的「切線斜率」！' : step === 1 ? '按「自動演示動畫」或把 h 往 0.1 拖曳，親眼看橘色割線貼合綠色切線！' : '可微分必連續，但連續不一定可微（例如 y = |x| 在 x = 0 尖點沒有唯一切線）！';
+      } else if (id === 227) {
+        const a = p1 >= 0 ? 1 : -1, x0 = p2;
+        const f = (x) => a * (x * x * x / 3 - x);
+        const df = (x) => a * (x * x - 1);
+        const d2f = (x) => a * 2 * x;
+        const ox = 290, oy = 155, sx = 56, sy = 44;
+        const mx = (x) => ox + x * sx, my = (y) => oy - y * sy;
+        const curve = sampleCurvePath(f, -2.6, 2.6, 110, mx, my);
+        const tanL = sampleCurvePath((x) => f(x0) + df(x0) * (x - x0), x0 - 0.9, x0 + 0.9, 10, mx, my);
+        const slope = df(x0), conc = d2f(x0);
+        svg = renderAxes(ox, oy) + `
+          <path d="${curve}" stroke="#3b4cc0" stroke-width="3" fill="none"/>
+          <path d="${tanL}" stroke="#c86b0d" stroke-width="2.5" fill="none"/>
+          <circle cx="${mx(-1)}" cy="${my(f(-1))}" r="5" fill="#15803d"/>
+          <circle cx="${mx(1)}" cy="${my(f(1))}" r="5" fill="#15803d"/>
+          <circle cx="${mx(0)}" cy="${my(0)}" r="5.5" fill="#c73e3a"/>
+          <circle cx="${mx(x0)}" cy="${my(f(x0))}" r="6" fill="#c86b0d"/>
+          <text x="52" y="34" font-size="13" font-weight="800" fill="#c86b0d">x = ${x0}：f'(x) = ${fmtNum(slope)}（${slope > 0.05 ? '遞增' : slope < -0.05 ? '遞減' : '水平切線'}）</text>
+          <text x="52" y="56" font-size="13" font-weight="800" fill="#c73e3a">f''(x) = ${fmtNum(conc)}（${conc > 0.05 ? '凹向上 ∪' : conc < -0.05 ? '凹向下 ∩' : '反曲點！'}）</text>
+        `;
+        formula = `f(x) = ${a > 0 ? '' : '-'}(x³/3 - x) ｜ 極值於 x = ±1（綠點）｜ 反曲點於 (0, 0)（紅點）`;
+        explain = step === 0 ? '一階導數 f\' 正負管升降（遞增／遞減）；二階導數 f\'\' 正負管彎曲方向（凹向上／凹向下）！' : step === 1 ? '左右拖曳掃描點 x₀ 經過極值點 ±1 與紅點反曲點 (0, 0)，觀察切線如何轉向！' : '大考必考：f\'(c) = 0 只是候選人，必須左右變號才是極值；求閉區間最值還必測端點！';
+      } else if (id === 228) {
+        const n = Math.round(p1), b = p2;
+        const f = (x) => 0.45 * x * x + 0.4;
+        const exact = 0.15 * b * b * b + 0.4 * b;
+        const dx = b / n;
+        let lowSum = 0, upSum = 0, rects = '';
+        const ox = 85, oy = 245, sx = 120, sy = 42;
+        const mx = (x) => ox + x * sx, my = (y) => oy - y * sy;
+        for (let i = 0; i < n; i++) {
+          const xL = i * dx, xR = (i + 1) * dx;
+          const yL = f(xL), yR = f(xR);
+          lowSum += yL * dx; upSum += yR * dx;
+          rects += `<rect x="${mx(xL)}" y="${my(yR)}" width="${dx * sx}" height="${yR * sy}" fill="rgba(200,107,13,0.16)" stroke="#c86b0d" stroke-width="1"/>`;
+          rects += `<rect x="${mx(xL)}" y="${my(yL)}" width="${dx * sx}" height="${yL * sy}" fill="rgba(14,116,144,0.28)" stroke="#0e7490" stroke-width="1"/>`;
+        }
+        const curve = sampleCurvePath(f, 0, Math.max(b, 3), 80, mx, my);
+        svg = renderAxes(ox, oy) + rects + `<path d="${curve}" stroke="#3b4cc0" stroke-width="3" fill="none"/>
+          <text x="360" y="40" font-size="13" font-weight="800" fill="#0e7490">下和 L_${n} = ${fmtNum(lowSum)}</text>
+          <text x="360" y="62" font-size="13" font-weight="800" fill="#15803d">精確定積分 = ${fmtNum(exact)}</text>
+          <text x="360" y="84" font-size="13" font-weight="800" fill="#c86b0d">上和 U_${n} = ${fmtNum(upSum)}</text>`;
+        formula = `下和 ${fmtNum(lowSum)} ≤ ∫₀^${b} f(x)dx = ${fmtNum(exact)} ≤ 上和 ${fmtNum(upSum)}（n = ${n}）`;
+        explain = step === 0 ? '定積分本質就是把曲邊面積切成 n 條細矩形，用下和（青）與上和（橘）雙面夾擠！' : step === 1 ? '按「自動演示」增加分割數 n，上和與下和的誤差越來越小，精準收斂到 F(b) - F(0)！' : '記住微積分基本定理把面積問題（積分）與反導函數（微分逆運算）完美串連！';
+      } else if (id === 229) {
+        const b = p1, isAbs = Math.round(p2) === 1;
+        // f(x) = x - 2 on [0, b]
+        const signed = 0.5 * b * b - 2 * b;
+        const area = b <= 2 ? Math.abs(signed) : 2 + 0.5 * (b - 2) * (b - 2);
+        const ox = 110, oy = 155, sx = 95, sy = 44;
+        const mx = (x) => ox + x * sx, my = (y) => oy - y * sy;
+        const bNeg = Math.min(b, 2);
+        const negPoly = `${mx(0)},${oy} ${mx(0)},${my(-2)} ${mx(bNeg)},${my(bNeg - 2)} ${mx(bNeg)},${oy}`;
+        const posPoly = b > 2 ? `${mx(2)},${oy} ${mx(b)},${my(b - 2)} ${mx(b)},${oy}` : '';
+        svg = renderAxes(ox, oy) + `
+          <polygon points="${negPoly}" fill="${isAbs ? 'rgba(21,128,61,0.28)' : 'rgba(199,62,58,0.28)'}"/>
+          ${posPoly ? `<polygon points="${posPoly}" fill="rgba(59,76,192,0.28)"/>` : ''}
+          <line x1="${mx(0)}" y1="${my(-2)}" x2="${mx(4)}" y2="${my(2)}" stroke="#3b4cc0" stroke-width="3"/>
+          <circle cx="${mx(2)}" cy="${oy}" r="5" fill="#c86b0d"/>
+          <text x="345" y="42" font-size="13.5" font-weight="800" fill="${isAbs ? '#15803d' : '#c73e3a'}">${isAbs ? `真實圍成面積 = ${fmtNum(area)}` : `有號定積分 = ${fmtNum(signed)}`}</text>
+          <text x="345" y="66" font-size="12" font-weight="700" fill="#475569">y = x - 2 於 [0, ${b}]（交點 x = 2）</text>
+        `;
+        formula = isAbs ? `真實面積 ∫₀^${b} |x-2|dx = ${fmtNum(area)}（下方翻正相加）` : `有號定積分 ∫₀^${b} (x-2)dx = ${fmtNum(signed)}（正負相消！）`;
+        explain = step === 0 ? '定積分在 x 軸下方會算成負數；把右界 b 調到 4 時，有號積分抵銷成 0，但真實面積是 4！' : step === 1 ? '切換「面積模式」，觀察下方紅區加上絕對值轉綠後，才能得到正確的圍成面積！' : '大考求兩曲線面積固定寫 ∫(上 - 下)dx；求旋轉體體積必寫 V = π∫[f(x)]²dx（別漏 π 和平方）！';
+      } else if (id === 230) {
+        const deg = p1, n = Math.round(p2);
+        const rad = (deg * Math.PI) / 180;
+        const cx = 270, cy = 155, R = 95;
+        let ptsSvg = '';
+        for (let k = 1; k <= n; k++) {
+          const ang = k * rad;
+          const px = cx + R * Math.cos(ang), py = cy - R * Math.sin(ang);
+          const isLast = k === n;
+          ptsSvg += `<line x1="${cx}" y1="${cy}" x2="${px}" y2="${py}" stroke="${isLast ? '#c86b0d' : '#94a3b8'}" stroke-width="${isLast ? 3.2 : 1.6}" stroke-dasharray="${isLast ? '' : '4 3'}"/>
+            <circle cx="${px}" cy="${py}" r="${isLast ? 6.5 : 4}" fill="${isLast ? '#c86b0d' : '#3b4cc0'}"/>
+            <text x="${px + 10}" y="${py - 6}" font-size="11.5" font-weight="800" fill="${isLast ? '#c86b0d' : '#3b4cc0'}">z^${k}</text>`;
+        }
+        svg = renderAxes(cx, cy, 'Re', 'Im', 520, 300) + `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#f8fbff" stroke="#cbd5e1" stroke-width="1.8"/>` + ptsSvg + `
+          <text x="415" y="42" font-size="13.5" font-weight="800" fill="#c86b0d">主輻角 nθ = ${n * deg}°</text>
+          <text x="415" y="66" font-size="12" font-weight="700" fill="#3b4cc0">每次乘 z 旋轉 +${deg}°</text>
+        `;
+        formula = `隸美弗定理：z^${n} = (cos ${deg}° + i sin ${deg}°)^${n} = cos ${n * deg}° + i sin ${n * deg}°`;
+        explain = step === 0 ? '在複數平面上，乘以一個單位複數 z 的幾何意義就是「逆時針旋轉角度 θ」！' : step === 1 ? '增加次方 n，看點 z, z², z³… 等角度沿單位圓旋轉（模長 r ≠ 1 時則呈螺旋放大或縮小）！' : '大考提醒：兩虛數無法比大小；化為極式時 r 必須大於 0 且格式必為 cosθ + i sinθ！';
+      } else if (id === 231) {
+        const a = p1, b = Math.max(a + 0.5, p2);
+        const f = (x) => 0.45 * (x * x * x - 2.5 * x);
+        const fa = f(a), fb = f(b);
+        const opp = fa * fb < 0;
+        const ox = 290, oy = 155, sx = 64, sy = 44;
+        const mx = (x) => ox + x * sx, my = (y) => oy - y * sy;
+        const curve = sampleCurvePath(f, -2.8, 2.8, 110, mx, my);
+        svg = renderAxes(ox, oy) + `
+          <rect x="${mx(a)}" y="24" width="${Math.max(4, mx(b) - mx(a))}" height="252" fill="${opp ? 'rgba(21,128,61,0.12)' : 'rgba(200,107,13,0.12)'}"/>
+          <path d="${curve}" stroke="#3b4cc0" stroke-width="3" fill="none"/>
+          <circle cx="${mx(a)}" cy="${my(fa)}" r="6" fill="#0e7490"/>
+          <circle cx="${mx(b)}" cy="${my(fb)}" r="6" fill="#c86b0d"/>
+          <text x="52" y="34" font-size="13.5" font-weight="800" fill="${opp ? '#15803d' : '#c86b0d'}">${opp ? '✅ f(a)·f(b) < 0（一正一負）⇒ 區間內必有實根穿越 x 軸！' : '⚠️ f(a)·f(b) ≥ 0 ⇒ 可能有 0 個或「偶數個」實根，不可斷言無根！'}</text>
+        `;
+        formula = `f(${a}) = ${fmtNum(fa)}，f(${b}) = ${fmtNum(fb)} ⇒ f(a)·f(b) = ${fmtNum(fa * fb)}`;
+        explain = step === 0 ? '連續多項式曲線像一條不斷的繩子：若左端在 x 軸下方、右端在上方，中途至少必穿過 x 軸一次！' : step === 1 ? '試著把 [a, b] 設成 [-1.5, 1.5] 或 [-2, 1.5]，親眼觀察「同號仍可能包含 2 個實根」的陷阱！' : '別忘了「虛根成對定理」只適用實係數多項式（複數係數不保證共軛成對）！';
+      } else if (id === 232) {
+        const c = p1 === 0 ? 1 : p1, pyVal = p2;
+        const pxVal = (pyVal * pyVal) / (4 * c);
+        const ox = 290, oy = 155, sc = 26;
+        const mx = (x) => ox + x * sc, my = (y) => oy - y * sc;
+        const curve = sampleCurvePath((t) => t, -5, 5, 100, (t) => mx((t * t) / (4 * c)), (t) => my(t));
+        const pf = Math.abs(pxVal + c);
+        svg = renderAxes(ox, oy) + `
+          <line x1="${mx(-c)}" y1="24" x2="${mx(-c)}" y2="280" stroke="#0e7490" stroke-width="2.4" stroke-dasharray="5 3"/>
+          <path d="${curve}" stroke="#3b4cc0" stroke-width="3" fill="none"/>
+          <circle cx="${mx(c)}" cy="${oy}" r="5.5" fill="#c73e3a"/>
+          <circle cx="${mx(pxVal)}" cy="${my(pyVal)}" r="6" fill="#c86b0d"/>
+          <line x1="${mx(c)}" y1="${oy}" x2="${mx(pxVal)}" y2="${my(pyVal)}" stroke="#15803d" stroke-width="2.4"/>
+          <line x1="${mx(-c)}" y1="${my(pyVal)}" x2="${mx(pxVal)}" y2="${my(pyVal)}" stroke="#15803d" stroke-width="2.4"/>
+          <text x="${mx(c) + 8}" y="${oy + 18}" font-size="12.5" font-weight="800" fill="#c73e3a">F(${c}, 0)</text>
+          <text x="${mx(-c) + 6}" y="40" font-size="12" font-weight="800" fill="#0e7490">準線 x = ${-c}</text>
+          <text x="415" y="42" font-size="13" font-weight="800" fill="#15803d">PF = PM = ${fmtNum(pf)}</text>
+          <text x="415" y="64" font-size="12.5" font-weight="700" fill="#3b4cc0">正焦弦長 |4c| = ${fmtNum(Math.abs(4 * c))}</text>
+        `;
+        formula = `y² = ${fmtNum(4 * c)}x ｜ 焦點 (${c}, 0) ｜ 準線 x = ${-c} ｜ PF = PM = ${fmtNum(pf)}`;
+        explain = step === 0 ? '拋物線定義：曲線上任一橘點 P 到紅點焦點 F 的距離，永遠等於到青色準線的垂直距離！' : step === 1 ? '把 c 調成負數，開口立刻翻轉向左；移動動點 y 驗證兩條綠線始終等長！' : '大考常把「正焦弦長 |4c|」跟「焦距 |c|」搞混，看到 y² = 8x 要立刻讀出 4c = 8、c = 2！';
+      } else if (id === 233) {
+        const a = Math.max(p1, p2 + 0.5), b = Math.min(p2, a - 0.5);
+        const c = Math.sqrt(Math.max(0.01, a * a - b * b));
+        const ox = 290, oy = 155, sc = 26;
+        const theta = 1.05;
+        const px = a * Math.cos(theta), py = b * Math.sin(theta);
+        const d1 = Math.hypot(px + c, py), d2 = Math.hypot(px - c, py);
+        svg = renderAxes(ox, oy) + `
+          <ellipse cx="${ox}" cy="${oy}" rx="${a * sc}" ry="${b * sc}" fill="#eaeefc" stroke="#3b4cc0" stroke-width="2.8"/>
+          <circle cx="${ox - c * sc}" cy="${oy}" r="5" fill="#c73e3a"/>
+          <circle cx="${ox + c * sc}" cy="${oy}" r="5" fill="#c73e3a"/>
+          <circle cx="${ox + px * sc}" cy="${oy - py * sc}" r="6" fill="#c86b0d"/>
+          <line x1="${ox - c * sc}" y1="${oy}" x2="${ox + px * sc}" y2="${oy - py * sc}" stroke="#15803d" stroke-width="2.4"/>
+          <line x1="${ox + c * sc}" y1="${oy}" x2="${ox + px * sc}" y2="${oy - py * sc}" stroke="#15803d" stroke-width="2.4"/>
+          <text x="420" y="40" font-size="13" font-weight="800" fill="#15803d">PF₁ + PF₂ = ${fmtNum(d1 + d2)} = 2a</text>
+          <text x="420" y="64" font-size="12.5" font-weight="800" fill="#c73e3a">c = √(a² - b²) ≈ ${fmtNum(c)}</text>
+          <text x="420" y="88" font-size="12" font-weight="700" fill="#3b4cc0">正焦弦長 2b²/a ≈ ${fmtNum((2 * b * b) / a)}</text>
+        `;
+        formula = `x²/${fmtNum(a * a)} + y²/${fmtNum(b * b)} = 1 ｜ a² = b² + c²（a=${a}, b=${b}, c≈${fmtNum(c)}）`;
+        explain = step === 0 ? '橢圓定義：動點到兩焦點距離「和」恆為定值 2a，焦點落在圖形內部，故必有 a > c！' : step === 1 ? '調整長半軸 a 與短半軸 b，當 b 接近 a 時兩焦點向圓心靠攏，橢圓趨近正圓！' : '必記區分：橢圓是「a 最大（a² = b² + c²）」，長軸方向看分母誰比較大！';
+      } else if (id === 234) {
+        const a = p1, b = p2, c = Math.hypot(a, b);
+        const ox = 290, oy = 155, sc = 26;
+        const mx = (x) => ox + x * sc, my = (y) => oy - y * sc;
+        const rTop = sampleCurvePath((x) => (b / a) * Math.sqrt(Math.max(0, x * x - a * a)), a, 8, 60, mx, my);
+        const rBot = sampleCurvePath((x) => -(b / a) * Math.sqrt(Math.max(0, x * x - a * a)), a, 8, 60, mx, my);
+        const lTop = sampleCurvePath((x) => (b / a) * Math.sqrt(Math.max(0, x * x - a * a)), -8, -a, 60, mx, my);
+        const lBot = sampleCurvePath((x) => -(b / a) * Math.sqrt(Math.max(0, x * x - a * a)), -8, -a, 60, mx, my);
+        svg = renderAxes(ox, oy) + `
+          <line x1="${mx(-8)}" y1="${my(-(b / a) * 8)}" x2="${mx(8)}" y2="${my((b / a) * 8)}" stroke="#0e7490" stroke-width="1.8" stroke-dasharray="6 4"/>
+          <line x1="${mx(-8)}" y1="${my((b / a) * 8)}" x2="${mx(8)}" y2="${my(-(b / a) * 8)}" stroke="#0e7490" stroke-width="1.8" stroke-dasharray="6 4"/>
+          <path d="${rTop} ${rBot} ${lTop} ${lBot}" stroke="#3b4cc0" stroke-width="3" fill="none"/>
+          <circle cx="${mx(c)}" cy="${oy}" r="5.5" fill="#c73e3a"/>
+          <circle cx="${mx(-c)}" cy="${oy}" r="5.5" fill="#c73e3a"/>
+          <text x="415" y="38" font-size="13" font-weight="800" fill="#c73e3a">c = √(a² + b²) ≈ ${fmtNum(c)}</text>
+          <text x="415" y="62" font-size="12.5" font-weight="800" fill="#0e7490">漸近線 y = ±${fmtNum(b / a)}x</text>
+        `;
+        formula = `x²/${fmtNum(a * a)} - y²/${fmtNum(b * b)} = 1 ｜ c² = a² + b²（c ≈ ${fmtNum(c)}）`;
+        explain = step === 0 ? '雙曲線焦點在兩支曲線「外側」，所以半焦距 c 最大（c² = a² + b²），曲線無限逼近青色漸近線！' : step === 1 ? '調整 a 與 b，漸近線斜率 ±b/a 立刻跟著張開或收窄；當 a = b 時為等軸雙曲線（漸近線垂直）！' : '大考陷阱：雙曲線開口方向看「誰前面是正號」，絕不是看分母誰比較大！';
+      } else {
+        // 235: Binomial & Normal approximation
+        const n = Math.round(p1), p = p2;
+        const mean = n * p, sd = Math.sqrt(n * p * (1 - p));
+        const probs = [];
+        for (let k = 0; k <= n; k++) probs.push(comb(n, k) * Math.pow(p, k) * Math.pow(1 - p, n - k));
+        const maxP = Math.max(...probs, 0.01);
+        const ox = 56, oy = 248, plotW = 490, bw = plotW / (n + 1);
+        let bars = '';
+        probs.forEach((pr, k) => {
+          const bh = (pr / maxP) * 165;
+          const x = ox + k * bw + 2;
+          const in1Sd = Math.abs(k - mean) <= sd;
+          bars += `<rect x="${x.toFixed(1)}" y="${(oy - bh).toFixed(1)}" width="${Math.max(6, bw - 4).toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="${in1Sd ? '#3b4cc0' : '#94a3b8'}" opacity="0.88"/>
+            ${n <= 12 || k % 2 === 0 ? `<text x="${(x + bw / 2 - 2).toFixed(1)}" y="266" text-anchor="middle" font-size="10.5" fill="#475569">${k}</text>` : ''}`;
+        });
+        svg = `<line x1="${ox}" y1="${oy}" x2="${ox + plotW}" y2="${oy}" stroke="#64748b" stroke-width="1.8"/>` + bars + `
+          <text x="300" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#3b4cc0">二項分布 B(n=${n}, p=${p}) ｜ 藍柱落於 μ ± 1σ（約 68% 經驗法則）</text>
+          <text x="300" y="56" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">期望值 E(X) = np = ${fmtNum(mean)} ｜ 標準差 σ = √(npq) ≈ ${fmtNum(sd)}</text>
+        `;
+        formula = `X ~ B(${n}, ${p})：E(X) = ${fmtNum(mean)} ｜ Var(X) = ${fmtNum(n * p * (1 - p))} ｜ σ ≈ ${fmtNum(sd)}`;
+        explain = step === 0 ? '重複獨立試驗 n 次、每次成功機率 p，成功次數 X 服從二項分布，最高柱集中在期望值 np 附近！' : step === 1 ? '把次數 n 調大，長條圖立刻呈現對稱鐘形常態分布，μ±1σ 約涵蓋 68%、μ±2σ 約 95%！' : '線性變換 Y = aX + b 時：期望值 E(Y) = aE(X)+b，但變異數 Var(Y) = a² Var(X)（別忘平方）！';
+      }
+
+      return {
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="600" height="300">${svg}</svg>`,
+        formula,
+        explain,
+      };
+    }
+
+    function stopAutoAnim() {
+      if (st.animTimer) {
+        clearInterval(st.animTimer);
+        st.animTimer = null;
+      }
+      if (dom.playAnimBtn) dom.playAnimBtn.textContent = '▶ 自動演示動畫';
+    }
+
+    function renderUnitGrid() {
+      const q = (st.query || '').trim().toLowerCase();
+      const filtered = UNITS.filter((u) => {
+        if (st.gradeFilter !== 'all' && String(u.grade) !== st.gradeFilter) return false;
+        if (!q) return true;
+        const hay = `${u.title} ${u.summary} ${u.misconception} ${(u.keywords || []).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+      dom.unitGrid.innerHTML = '';
+      if (filtered.length === 0) {
+        dom.unitGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--ink-muted);padding:28px;">找不到符合條件的高中數學單元，請換個關鍵詞試試！</p>';
+        return;
+      }
+      filtered.forEach((u) => {
+        const card = document.createElement('article');
+        card.className = 'unit-card';
+        const gLabel = u.grade === 10 ? '高一（10年級）' : u.grade === 11 ? '高二（11年級）' : '高三（12年級）';
+        card.innerHTML = `
+          <div class="unit-card-head">
+            <span class="grade-tag g${u.grade}">${gLabel}</span>
+            <span style="font-size:0.74rem;color:var(--ink-muted);font-weight:700;">#${u.id - 199}</span>
+          </div>
+          <h3>${esc(u.title)}</h3>
+          <p>${esc(u.summary)}</p>
+          <div class="unit-miscon-mini">⚠️ ${esc(u.misconception)}</div>
+        `;
+        card.addEventListener('click', () => openUnit(u.id));
+        dom.unitGrid.appendChild(card);
+      });
+    }
+
+    function renderLabScene() {
+      if (!st.activeUnit) return;
+      const res = buildScene(st.activeUnit, st.p1, st.p2, st.step);
+      dom.svgStage.innerHTML = res.svg;
+      dom.formulaBar.textContent = res.formula;
+      dom.stepExplain.textContent = res.explain;
+      dom.stepTabs.querySelectorAll('.step-tab').forEach((btn) => {
+        btn.classList.toggle('is-active', Number(btn.dataset.step) === st.step);
+      });
+    }
+
+    function buildControls(unit) {
+      const spec = LAB_SPECS[unit.id] || LAB_SPECS[200];
+      st.p1 = spec.c1[4];
+      st.p2 = spec.c2[4];
+      dom.controlsHost.innerHTML = '';
+
+      const makeRow = (cfg, key) => {
+        const [label, min, max, stepVal] = cfg;
+        const row = document.createElement('div');
+        row.className = 'ctrl-row';
+        const valSpan = document.createElement('span');
+        valSpan.className = 'ctrl-val';
+        const fmtVal = (v) => unit.id === 222 && key === 'p1' ? TRANSFORM_NAMES[v] : String(v);
+        valSpan.textContent = fmtVal(st[key]);
+
+        const head = document.createElement('div');
+        head.className = 'ctrl-head';
+        head.innerHTML = `<span>${esc(label)}</span>`;
+        head.appendChild(valSpan);
+
+        const wrap = document.createElement('div');
+        wrap.className = 'ctrl-slider-wrap';
+        const minus = document.createElement('button');
+        minus.type = 'button'; minus.className = 'mini-step-btn'; minus.textContent = '−';
+        const range = document.createElement('input');
+        range.type = 'range'; range.min = min; range.max = max; range.step = stepVal; range.value = st[key];
+        const plus = document.createElement('button');
+        plus.type = 'button'; plus.className = 'mini-step-btn'; plus.textContent = '+';
+
+        const update = (nv) => {
+          const clamped = Math.max(min, Math.min(max, +(nv).toFixed(2)));
+          st[key] = clamped;
+          range.value = clamped;
+          valSpan.textContent = fmtVal(clamped);
+          renderLabScene();
+        };
+        range.addEventListener('input', () => update(Number(range.value)));
+        minus.addEventListener('click', () => { stopAutoAnim(); update(st[key] - stepVal); });
+        plus.addEventListener('click', () => { stopAutoAnim(); update(st[key] + stepVal); });
+
+        wrap.append(minus, range, plus);
+        row.append(head, wrap);
+        dom.controlsHost.appendChild(row);
+      };
+
+      makeRow(spec.c1, 'p1');
+      if (spec.c2[1] !== spec.c2[2]) makeRow(spec.c2, 'p2');
+
+      dom.quizQuestion.textContent = spec.q;
+      dom.quizOptions.innerHTML = '';
+      dom.quizFeedback.classList.add('is-hidden');
+      spec.opts.forEach((optText, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'quiz-opt';
+        b.textContent = `${['A', 'B', 'C'][i]}. ${optText}`;
+        b.addEventListener('click', () => {
+          dom.quizOptions.querySelectorAll('.quiz-opt').forEach((x, idx) => {
+            x.classList.remove('is-ok', 'is-no');
+            if (idx === spec.ans) x.classList.add('is-ok');
+            else if (idx === i) x.classList.add('is-no');
+          });
+          dom.quizFeedback.classList.remove('is-hidden');
+          dom.quizFeedback.textContent = (i === spec.ans ? '✅ 答對了！' : '💡 再看仔細喔：') + spec.exp;
+        });
+        dom.quizOptions.appendChild(b);
+      });
+    }
+
+    function openUnit(unitId) {
+      stopAutoAnim();
+      const idx = UNITS.findIndex((u) => u.id === Number(unitId));
+      if (idx < 0) return;
+      const unit = UNITS[idx];
+      st.activeUnit = unit;
+      st.step = 0;
+
+      dom.homeView.classList.add('is-hidden');
+      dom.labView.classList.remove('is-hidden');
+      dom.labGradeTag.className = `grade-tag g${unit.grade}`;
+      dom.labGradeTag.textContent = unit.grade === 10 ? '高一（10年級）' : unit.grade === 11 ? '高二（11年級）' : '高三（12年級）';
+      dom.labTitle.textContent = unit.title;
+      dom.labExampleText.textContent = `📌 範例：${unit.example}`;
+      dom.labMisconText.textContent = unit.misconception;
+      dom.unitCounter.textContent = `高中第 ${idx + 1} / ${UNITS.length} 單元`;
+      dom.prevUnitBtn.disabled = idx === 0;
+      dom.nextUnitBtn.disabled = idx === UNITS.length - 1;
+
+      buildControls(unit);
+      renderLabScene();
+
+      if (isEmbedded) {
+        dom.tutorSendBar.classList.add('is-visible');
+        const gTxt = unit.grade === 10 ? '高一' : unit.grade === 11 ? '高二' : '高三';
+        dom.tutorSendTitle.textContent = `✨ 目前圖解：${gTxt}「${unit.title}」`;
+        dom.tutorSendMiscon.textContent = `⚠️ 迷思提醒：${unit.misconception}`;
+        try {
+          window.parent.postMessage({ type: 'SH_MATH_WORDS_UNIT_CHANGED', unitId: unit.id, grade: unit.grade }, '*');
+        } catch (_) {}
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showHome() {
+      stopAutoAnim();
+      st.activeUnit = null;
+      dom.labView.classList.add('is-hidden');
+      dom.homeView.classList.remove('is-hidden');
+      if (isEmbedded) {
+        dom.tutorSendBar.classList.remove('is-visible');
+        try {
+          window.parent.postMessage({ type: 'SH_MATH_WORDS_UNIT_CHANGED', unitId: -1, grade: null }, '*');
+        } catch (_) {}
+      }
+    }
+
+    function buildSeniorHighCanvasPrompt(unit) {
+      const gTxt = unit.grade === 10 ? '高一（十年級）' : unit.grade === 11 ? '高二（十一年級）' : '高三（十二年級）';
+      return [
+        `你是「台灣高中 ${gTxt} 數學視覺化互動教練」（繁體中文、台灣高中 108 課綱與學測／分科測驗用語）。`,
+        `請針對高中核心觀念「${unit.title}」打造一個免費 Gemini Canvas 4 關卡互動圖解動畫網頁，一步步引導我徹底弄懂（嚴禁一次給答案）：`,
+        `- 📘 核心定義：${unit.summary}`,
+        `- 📌 代表範例：${unit.example}`,
+        `- ⚠️ 必檢常見迷思：「${unit.misconception}」→ 請在第 1 關先用彩色靜態 SVG 圖形確認我沒有掉進這個誤解！`,
+        '',
+        '【Gemini Canvas 圖形必顯示 4 大鐵律】',
+        '1. 務必在本次回覆中「實際輸出」完整可執行的 ```html 單一 HTML 網頁程式碼（以 `<!DOCTYPE html>` 開頭、`</html>` 結尾，≤220 行，不連任何外部 CDN）。',
+        '2. 首幀靜態 `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" style="display:block;width:100%;max-width:640px;height:auto;background:#fff;border-radius:12px;">` 立即有彩色圖解（藍＝已知、橘＝焦點、綠＝答對；字體 ≥18px），嚴禁用 `document.createElement` 建立 SVG。',
+        '3. 內建 4 關鎖定互動分頁（找線索→動畫推導→破迷思辨析→學測／分科小挑戰）與「▶ 播放」「↻ 重播」「💡 提示」按鈕，答對本關才解鎖下一關！',
+        '4. 先用 2 句話點出本單元核心與大考考點，緊接著立刻輸出完整 ```html ... ``` 程式碼讓我點「預覽（Preview）」開始學習！'
+      ].join('\n');
+    }
+
+    function openPromptDialog() {
+      if (!st.activeUnit) return;
+      dom.promptText.value = buildSeniorHighCanvasPrompt(st.activeUnit);
+      dom.promptDlg.showModal();
+    }
+
+    function emitSendToTutor() {
+      if (!isEmbedded || !st.activeUnit) return;
+      stopAutoAnim();
+      const u = st.activeUnit;
+      window.parent.postMessage({
+        type: 'MATH_WORDS_SEND_TO_TUTOR',
+        payload: {
+          id: u.id,
+          grade: u.grade,
+          title: u.title,
+          term: u.title,
+          summary: u.summary,
+          misconception: u.misconception,
+          example: u.example,
+        },
+      }, '*');
+    }
+
+    dom.gradePills.querySelectorAll('.pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        st.gradeFilter = btn.dataset.g || 'all';
+        dom.gradePills.querySelectorAll('.pill-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+        renderUnitGrid();
+      });
+    });
+    dom.searchBox.addEventListener('input', () => {
+      st.query = dom.searchBox.value;
+      renderUnitGrid();
+    });
+    dom.backListBtn.addEventListener('click', showHome);
+    dom.stepTabs.querySelectorAll('.step-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        st.step = Number(btn.dataset.step) || 0;
+        renderLabScene();
+      });
+    });
+    dom.playAnimBtn.addEventListener('click', () => {
+      if (st.animTimer) { stopAutoAnim(); return; }
+      if (!st.activeUnit) return;
+      const spec = LAB_SPECS[st.activeUnit.id] || LAB_SPECS[200];
+      const [_, min, max, stepVal] = spec.c1;
+      dom.playAnimBtn.textContent = '⏹️ 停止演示';
+      let dir = 1;
+      st.animTimer = setInterval(() => {
+        let nv = +(st.p1 + dir * stepVal).toFixed(2);
+        if (nv > max) { nv = max - stepVal; dir = -1; }
+        if (nv < min) { nv = min + stepVal; dir = 1; }
+        st.p1 = nv;
+        const firstRange = dom.controlsHost.querySelector('input[type="range"]');
+        const firstVal = dom.controlsHost.querySelector('.ctrl-val');
+        if (firstRange) firstRange.value = nv;
+        if (firstVal) firstVal.textContent = st.activeUnit.id === 222 ? TRANSFORM_NAMES[nv] : String(nv);
+        renderLabScene();
+      }, 650);
+    });
+    dom.resetParamBtn.addEventListener('click', () => {
+      stopAutoAnim();
+      if (st.activeUnit) { buildControls(st.activeUnit); renderLabScene(); }
+    });
+    dom.prevUnitBtn.addEventListener('click', () => {
+      if (!st.activeUnit) return;
+      const idx = UNITS.findIndex((u) => u.id === st.activeUnit.id);
+      if (idx > 0) openUnit(UNITS[idx - 1].id);
+    });
+    dom.nextUnitBtn.addEventListener('click', () => {
+      if (!st.activeUnit) return;
+      const idx = UNITS.findIndex((u) => u.id === st.activeUnit.id);
+      if (idx >= 0 && idx < UNITS.length - 1) openUnit(UNITS[idx + 1].id);
+    });
+    dom.openPromptDlgBtn.addEventListener('click', openPromptDialog);
+    dom.tutorBarGeminiBtn.addEventListener('click', openPromptDialog);
+    dom.tutorSendBtn.addEventListener('click', emitSendToTutor);
+    dom.closeDlgBtn.addEventListener('click', () => dom.promptDlg.close());
+    dom.copyPromptOnlyBtn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(dom.promptText.value); } catch (_) { dom.promptText.select(); document.execCommand('copy'); }
+      dom.copyPromptOnlyBtn.textContent = '✅ 已複製！';
+      setTimeout(() => { dom.copyPromptOnlyBtn.textContent = '📋 僅複製指令'; }, 1600);
+    });
+    dom.copyLaunchGeminiBtn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(dom.promptText.value); } catch (_) { dom.promptText.select(); document.execCommand('copy'); }
+      window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer');
+    });
+
+    window.addEventListener('message', (ev) => {
+      const msg = ev && ev.data;
+      if (!msg || typeof msg !== 'object') return;
+      if (msg.type === 'SH_MATH_WORDS_SYNC') {
+        if (msg.theme) document.documentElement.dataset.tutorTheme = msg.theme;
+        if (msg.stop) { stopAutoAnim(); return; }
+        if (Number.isInteger(msg.unitId) && msg.unitId >= 200) {
+          openUnit(msg.unitId);
+        } else if (Number.isInteger(msg.grade) && msg.grade >= 10 && msg.grade <= 12) {
+          showHome();
+          st.gradeFilter = String(msg.grade);
+          dom.gradePills.querySelectorAll('.pill-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.g === st.gradeFilter));
+          if (typeof msg.query === 'string') { st.query = msg.query; dom.searchBox.value = msg.query; }
+          renderUnitGrid();
+        } else if (msg.showHome) {
+          showHome();
+        }
+      }
+    });
+
+    try {
+      const t = localStorage.getItem('sh_tutor_color_theme_v1');
+      if (t) document.documentElement.dataset.tutorTheme = t === 'mint' || t === 'contrast' ? t : 'paper';
+    } catch (_) {}
+
+    renderUnitGrid();
+    if (isEmbedded) {
+      window.parent.postMessage({ type: 'SH_MATH_WORDS_READY' }, '*');
+    }
+  })();
+  </script>
+</body>
+</html>

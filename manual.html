@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>操作手冊 — 高中全科圖解小幫手</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233b4cc0'/%3E%3Cpath d='M16 18h14a6 6 0 0 1 6 6v24a4 4 0 0 0-4-4H16zM48 18H34a6 6 0 0 0-6 6v24a4 4 0 0 1 4-4h16z' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta name="description" content="高中全科圖解小幫手完整操作手冊：高中各科與高三含以下全科拍題修圖、免費 Gemini Canvas 關卡鎖定動畫、知識急救站雙軌學習、Aoede 高中家教語音與 Lo-fi 讀書配樂。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .manual-page {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 26px 20px 64px;
+    }
+
+    .manual-hero {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 24px 26px;
+      margin-bottom: 22px;
+    }
+
+    .manual-hero h2 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      color: var(--ink-primary);
+    }
+
+    .manual-hero p {
+      margin: 0 0 16px;
+      color: var(--ink-secondary);
+      font-size: 0.94rem;
+    }
+
+    .manual-toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .manual-toc a {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      color: var(--ink-primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all var(--transition-fast);
+    }
+
+    .manual-toc a:hover {
+      border-color: var(--accent-teal);
+      background: var(--accent-teal-soft);
+      color: var(--accent-teal);
+    }
+
+    .manual-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 22px 26px;
+      margin-bottom: 18px;
+    }
+
+    .manual-section h3 {
+      margin: 0 0 10px;
+      font-size: 1.12rem;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .manual-section p {
+      margin: 0 0 12px;
+      color: var(--ink-secondary);
+      font-size: 0.9rem;
+    }
+
+    .manual-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      margin-top: 8px;
+    }
+
+    .manual-table th,
+    .manual-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+
+    .manual-table th {
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      font-weight: 700;
+    }
+
+    .manual-table td {
+      color: var(--ink-secondary);
+    }
+
+    .manual-steps-list {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    .manual-steps-list strong {
+      color: var(--ink-primary);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .app-header .header-right,
+      .manual-toc,
+      .no-print {
+        display: none !important;
+      }
+      .app-header {
+        position: static;
+        border-bottom: 2px solid #cccccc;
+      }
+      .manual-hero,
+      .manual-section {
+        box-shadow: none;
+        break-inside: avoid;
+        border-color: #d6d6d6;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 4h7a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 4h-7a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h8z"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>高中全科圖解小幫手 — 完整操作手冊</h1>
+          <p class="brand-subtitle">適用對象：台灣高中 1–3 年級（並完整支援國小至高三含以下全科）學生、家長與老師</p>
+        </div>
+      </div>
+
+      <div class="header-right no-print">
+        <button type="button" id="speakPageBtn" class="speak-pill-btn" title="聽語音朗讀操作手冊重點">🔊 語音導覽</button>
+        <a href="index.html" class="btn btn-secondary btn-sm">← 回到學習小幫手</a>
+        <button type="button" onclick="window.print()" class="btn btn-primary btn-sm">🖨️ 列印／存成 PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="manual-page">
+    <section class="manual-hero">
+      <h2>讓 AI 成為「畫動畫、一步步引導、不直接給答案」的專屬全科家教</h2>
+      <p>
+        本工具支援台灣<strong>國小至高中三年級（高三含以下）所有科目</strong>（國語／國文、數學、英語／英文、自然科學［物理／化學／生物／地科］、社會與生活／資訊）。學生拍下或上傳考卷題目後，可在本機瀏覽器裁切標記並下載，再點擊內定主按鈕 <strong>「複製並前往 Gemini ↗（內定）」</strong>（亦可選 ChatGPT），產生防暴雷且強制輸出靜態 <code>&lt;svg&gt;</code> 可預覽互動動畫的專屬提問指令！
+      </p>
+      <nav class="manual-toc" aria-label="手冊目錄">
+        <a href="#quickstart">1. 快速上手 4 步驟</a>
+        <a href="#subjects">2. 全科支援（含高三以下）</a>
+        <a href="#editor">3. 拍題修圖與錯題本</a>
+        <a href="#animation">4. 免費 Canvas 必出圖秘訣與語音配樂</a>
+        <a href="#knowledge">5. 📚 知識急救站雙軌用法</a>
+        <a href="#faq">6. 常見問題與 Canvas 排解</a>
+      </nav>
+    </section>
+
+    <section id="quickstart" class="manual-section">
+      <h3>🚀 1. 快速上手 4 步驟</h3>
+      <ol class="manual-steps-list">
+        <li><strong>選科並上傳／拍下題目</strong>：在左側「題目科目欄位」保持預設 <strong>✨ AI 自動判斷</strong>（或手動選擇數學、國語／國文、英語／英文、自然／理化生、社會、生活／資訊），接著點「上傳各科題目圖片」、「直接拍照」，或直接拖曳／按 <code>Ctrl+V</code> 貼上截圖。</li>
+        <li><strong>整理畫面並下載</strong>：用「裁切題目」框出要問的那一題、用「白筆遮答案」塗掉已經寫上去的算式與姓名、歪斜可用「📐 ±15° 微調」拉正、再按「✨ 考卷清晰模式」調亮，最後點「<strong>下載整理好的題目圖</strong>」或「複製圖片」。</li>
+        <li><strong>設定年級、動畫與表達不懂的地方</strong>：目標 AI 內定為 <strong>Gemini</strong>；學生年級可選 <strong>高一（十年級）／高二（十一年級）／高三（十二年級・學測／分科衝刺）</strong> 或 <strong>「高三(含)以下各科」（適用國小至高中全科）</strong>；Prompt 預設採 <strong>「⚡ 精簡高命中」</strong> 防空白模式；勾選「📚 知識急救站」並可在第 7 區寫下或按「🎤 用說的」填寫「🤔 哪裡看不懂」與「💡 最想知道什麼」。</li>
+        <li><strong>一鍵點擊內定主按鈕前往 Gemini</strong>：按下最上方藍色主按鈕 <strong>「複製並前往 Gemini ↗（內定）」</strong>（下方亦提供「僅複製 Prompt」與「複製並前往 ChatGPT ↗」），在 Gemini 對話框下方開啟 <strong>「工具 → Canvas」</strong>，貼上圖片與 Prompt 送出即可開始看動畫學解題！</li>
+      </ol>
+      <div class="manual-callout is-amber">
+        <strong>💡 免費版 Gemini Canvas 必顯示圖形秘訣：</strong>本程式已內建「強制輸出完整 <code>&lt;!DOCTYPE html&gt;</code> ＋ 首幀靜態 <code>&lt;svg&gt;</code> ＋ 嚴禁空口假裝」規則！若送出後右側停在 <strong>「程式碼（Code）」</strong> 請點擊右上角切換為 <strong>「預覽（Preview）」</strong>；若仍未出現圖形或出現純文字，點本程式一鍵救火鈕 <strong>「🖼️ Canvas 沒顯示圖形！立刻修復」</strong> 貼給 Gemini 即可立刻補畫！
+      </div>
+      <div class="manual-callout">
+        <strong>🎨 看顏色就會操作（色彩管理與低眩光青瓷護眼模式）：</strong>🌊 <strong>深海青</strong>＝步驟 1 上傳題目 ｜ 🟠 <strong>琥珀橘</strong>＝步驟 2 裁切與下載圖片 ｜ 🔷 <strong>學院靛藍</strong>＝步驟 3 複製並前往 Gemini ｜ 🔴 <strong>柔紅</strong>＝紅筆圈題與還原。右上角可隨時切換 <strong>📘 學院（預設）／🌿 護眼（柔和低眩光青瓷，無刺眼純白）／👁️ 高對比</strong> 三種配色模式。
+      </div>
+    </section>
+
+    <section id="subjects" class="manual-section">
+      <h3>📚 2. 支援科目與 AI 自動視覺對應（國小至高三含以下全學段）</h3>
+      <p>保持「✨ AI 自動判斷」時，AI 會看圖自動判斷學段難度（國小、國中會考、高中學測／分科測驗）、科目與題型，並自動切換最適合的視覺動畫：</p>
+      <table class="manual-table">
+        <thead>
+          <tr>
+            <th style="width: 22%;">科目</th>
+            <th style="width: 32%;">常見題型（含高三以下）</th>
+            <th>AI 自動匹配的圖形與動畫模型</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>數學</strong></td>
+            <td>國小計算應用／分數幾何，至國高中代數、函數、三角、向量、機率統計</td>
+            <td>動態線段圖（Bar Model）、分數切披薩、幾何平移旋轉、動態函數座標圖、三角單位圓、向量合成與機率樹狀圖</td>
+          </tr>
+          <tr>
+            <td><strong>自然／理化生</strong></td>
+            <td>國小自然、國中理化生物、高中物理／化學／生物／地科與實驗變因</td>
+            <td>電路開關與電流粒子、受力向量與運動軌跡、光學折射、化學反應粒子平衡、生物構造／遺傳步驟與地科運行軌跡</td>
+          </tr>
+          <tr>
+            <td><strong>國語／國文</strong></td>
+            <td>字音字形、成語修辭、白話與古文賞析、閱讀理解與作文構思</td>
+            <td>漢字部首拆解動畫、文言／白話關鍵句逐句高亮對照、修辭結構圖、故事分鏡與閱讀理解心智圖</td>
+          </tr>
+          <tr>
+            <td><strong>英語／英文</strong></td>
+            <td>單字自然發音、句型文法、克漏字、對話情境與長文閱讀測驗</td>
+            <td>生活情境插畫與對話泡泡、音節色塊拆解、英文主詞／動詞／子句積木重組動畫與文法時態時間軸</td>
+          </tr>
+          <tr>
+            <td><strong>社會</strong></td>
+            <td>台灣與世界地理、地圖判讀、歷史演變、公民與經濟生活</td>
+            <td>互動地圖與氣候洋流標註、歷史因果時間軸動畫、公民／經濟供需曲線與因果流程圖</td>
+          </tr>
+          <tr>
+            <td><strong>生活／資訊／綜合</strong></td>
+            <td>低年級生活觀察、健康安全、藝文與國高中資訊科技演算法</td>
+            <td>生活情境步驟漫畫、互動分類配對小遊戲、演算法步驟視覺化與安全健康圖卡</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="editor" class="manual-section">
+      <h3>✂️ 3. 拍題修圖、連續裁切與本機錯題本</h3>
+      <div class="manual-card-grid">
+        <div class="manual-card">
+          <strong>✂️ 裁切題目 ＋ 一張考卷連續裁多題</strong>
+          <p>拖曳四角橘色圓點只留下要問的那一題；裁完第 1 題後，可點「✂️ 回到整張考卷・繼續裁下一題」保留清晰度直接框第 2 題，免重複拍照。</p>
+        </div>
+        <div class="manual-card">
+          <strong>🖍️ 紅筆圈題 ／ ⬜ 白筆遮答案</strong>
+          <p>紅筆圈出卡關處，Prompt 會自動提醒 AI 優先聚焦紅筆區域；白筆塗掉已寫的草稿、紅字或姓名，Prompt 也會提醒 AI 忽略白色塗蓋區。</p>
+        </div>
+        <div class="manual-card">
+          <strong>↺↻ 左右旋轉 ／ 📐 ±15° 歪斜微調 ／ 復原</strong>
+          <p>拍成橫向可按 90° 旋轉，微歪 5°～10° 可用「歪斜微調（±15°）」滑桿拉正；誤畫或誤裁隨時可按「復原」或「還原原圖」。</p>
+        </div>
+        <div class="manual-card">
+          <strong>✨ 考卷清晰模式</strong>
+          <p>一鍵提升亮度與黑白對比去除書桌陰影，同時保留你畫的「紅筆圈題」為鮮明紅色。</p>
+        </div>
+        <div class="manual-card">
+          <strong>📓 本機「我的錯題本」＋ ⭐ 星星 ＋ 🖨️ 複習單</strong>
+          <p>點「📓 存進錯題本」保存在本機瀏覽器 IndexedDB，支援科目篩選、標記「⭐ 弄懂了」升級稱號，以及一鍵列印 A4「段考前錯題複習單」。</p>
+        </div>
+        <div class="manual-card">
+          <strong>📥 下載 PNG ／ 複製圖片</strong>
+          <p>檔名自動帶入學段、科目與時間（例如 <code>高中物理題目_20261230_1530.png</code> 或 <code>高三以下數學題目_20261230_1530.png</code>）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="animation" class="manual-section">
+      <h3>🎬 4. 免費互動動畫、必出圖防空白設計與高中家教語音／Lo-fi 配樂</h3>
+      <div class="manual-card-grid">
+        <div class="manual-card">
+          <strong>🎮 Canvas 關卡鎖定動畫（預設推薦）</strong>
+          <p>強制輸出單一可預覽 <code>&lt;!DOCTYPE html&gt;</code> 網頁（靜態內嵌 <code>&lt;svg&gt;</code> ＋ CSS @keyframes ＋ 原生 JS），分成 4 關：看圖找線索 → 圖解找方法 → 動手推理 → 動畫驗算慶祝。答對才解鎖下一關，內建「▶ 播放／↻ 重播／💡 圖形提示」。</p>
+        </div>
+        <div class="manual-card">
+          <strong>💬 每回合對話更新動畫</strong>
+          <p>適合喜歡邊聊邊學的學生：AI 每次只前進 1 個微步驟並輸出更新後的圖形動畫，結尾只提 1 個小問題並停住等學生回覆。</p>
+        </div>
+        <div class="manual-card">
+          <strong>⚡ 精簡高命中（免費 Gemini 預設）vs 🛡️ 完整旗艦</strong>
+          <p>預設使用「⚡ 精簡高命中（約 1,000 字）」集中防空白與不暴雷核心規則，確保免費版 Gemini 完整輸出 HTML 程式碼不斷尾；若使用進階／付費模型也可一鍵切換「🛡️ 完整旗艦」。</p>
+        </div>
+        <div class="manual-card">
+          <strong>🛟 一鍵 Canvas 修復與中途救火句 ＋ 🎤 語音輸入</strong>
+          <p>若 Gemini 開了 Canvas 卻沒顯示圖形，點第 1 顆救火鈕 <strong>「🖼️ Canvas 沒顯示圖形！立刻修復」</strong> 貼給 AI 即可立刻補出靜態 SVG 預覽；第 7 區亦支援「🎤 用說的」語音輸入不懂處。</p>
+        </div>
+      </div>
+      <div class="manual-callout">
+        <strong>📘 內建「數學概念圖解中心」高中 36 單元 ＋ 國中 36 單元（共 72 單元離線互動動畫）：</strong>支援三分頁即時切換：<strong>📐 高中 1–3 年級 36 單元互動 SVG 動畫</strong>（含滑桿調參與 10 秒迷思快測，涵蓋三角、向量、矩陣、微積分與圓錐曲線）、<strong>📐 國中 7–9 年級 36 單元先修補底</strong>、<strong>⚡ 24 對易混詞比一比（高中必考 12 對＋國中 12 對）</strong>；內建 <strong>「🪜 7–12 年級跨學段先修階梯」</strong>、第 7 區 <strong>「🔍 句子自動抓學測／分科陷阱詞」</strong>，以及 <strong>錯題本弱點 Top 3 統計＋A4 複習單迷思口訣</strong>！
+      </div>
+      <div class="manual-callout">
+        <strong>🎧 高中家教語音導覽（Gemini 3.8 Flash TTS / Aoede）＋ 🎹 極簡輕柔鋼琴／Lo-fi 讀書配樂：</strong>頂部步驟列提供 <strong>「🎧 歡迎導覽」</strong>、<strong>「🔊 步驟語音導覽」</strong>、<strong>「🔔 語音鼓勵：開／關」</strong> 與 <strong>「🎹 讀書配樂：關／開」</strong> 一鍵靜音開關；配樂採 100% 瀏覽器程式合成無版權極簡電鋼琴／Lo-fi 音色（低音量鋪底並於旁白時自動降音閃避），全部 6 題高中範例題皆支援語音讀題！
+      </div>
+      <div class="manual-callout">
+        <strong>🎯 極簡專注模式：</strong>可一鍵切換「🎯 極簡專注模式」收合進階設定，只留核心拍照與一鍵前往 Gemini 按鈕專注刷題！
+      </div>
+      <div class="manual-callout">
+        <strong>🔗 老師／家長班級預設連結：</strong>設定好年級（支援 <code>g10</code>、<code>g11</code>、<code>g12</code>、<code>highschool</code>）、科目、護眼配色與動畫模式後，按下「🔗 複製老師／家長班級預設連結」即可產生專屬網址（如 <code>?subject=science&amp;grade=g11&amp;theme=mint&amp;style=compact</code>），貼到班級群組讓學生點開自動帶入全部設定！
+      </div>
+    </section>
+
+    <section id="knowledge" class="manual-section">
+      <h3>📚 5. 「知識急救站」雙軌學習用法（不打亂主線、不暴雷）</h3>
+      <p>學生寫題目常常不是不會算，而是忘記某個前置觀念或看不懂名詞。在右側第 6 區勾選需要的項目後，AI 會自動建立「主線／支線雙軌機制」：</p>
+      <ul class="manual-steps-list">
+        <li><strong>可勾選 5 大動畫知識項目</strong>：📘 先修觀念動畫、📐 公式／原理推導、🔍 關鍵詞／名詞圖卡、🎯 換數字暖身示範、⚠️ 常見陷阱提醒。</li>
+        <li><strong>彈窗不重置進度</strong>：在 Canvas 關卡模式中，點開上方「📚 知識急救站」會以彈窗播放獨立 SVG 動畫，關閉視窗即回到原本關卡與作答狀態。</li>
+        <li><strong>聊天支線代碼 <code>[K1]</code> / <code>[K2]</code></strong>：在對話中直接輸入知識編號或詢問不懂的名詞，AI 會暫停主線計步器不動，先用動畫講懂該觀念再帶回原步驟。</li>
+        <li><strong>換數字防暴雷鐵律</strong>：所有知識動畫強制改用全新、更簡單的暖身例子示範，絕不代入原題數字或直接洩漏原題答案。</li>
+      </ul>
+    </section>
+
+    <section id="faq" class="manual-section">
+      <h3>❓ 6. 常見問題與隱私安全</h3>
+      <div class="manual-faq">
+        <div class="manual-faq-item">
+          <strong>Q1：點「直接拍照」無法啟動鏡頭？</strong>
+          <p>請確認網址為 HTTPS（部署到 GitHub Pages 預設即為 HTTPS）並允許瀏覽器相機權限；若無鏡頭則會自動改為選取相簿圖片。</p>
+        </div>
+        <div class="manual-faq-item">
+          <strong>Q2：免費版 Gemini 已經開啟 Canvas，卻沒有顯示圖形（只看到文字、程式碼或空白框）？</strong>
+          <p>請依序做 2 個動作：① 看 Gemini 右側 Canvas 視窗上方，若停在「<strong>程式碼（Code）</strong>」分頁，請點擊切換成「<strong>預覽（Preview）</strong>」；② 若 Gemini 做成了純文字文件或 SVG 空白框，直接回到本程式點擊「<strong>🖼️ Canvas 沒顯示圖形！立刻修復</strong>」救火按鈕並貼給 Gemini（同時保持預設「⚡ 精簡高命中」模式，避免免費模型程式碼斷尾）。</p>
+        </div>
+        <div class="manual-faq-item">
+          <strong>Q3：學生照片與錯題本會被上傳或保存嗎？</strong>
+          <p>本 App 為 100% 純前端靜態網頁，圖片編輯、程式合成 Lo-fi 讀書配樂、內建語音與「我的錯題本」皆完全在你的瀏覽器本機執行與保存，不含任何 API Key 也不會上傳到任何開發者伺服器；只有當你親自把圖片貼給 Gemini 或 ChatGPT 時，才會傳送給該 AI 服務。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer no-print">
+    <a href="index.html" class="footer-link">← 返回高中全科圖解小幫手</a>
+  </footer>
+  <script>
+    (function () {
+      try {
+        const t = localStorage.getItem('sh_tutor_color_theme_v1');
+        if (t) document.documentElement.dataset.theme = t;
+      } catch (_) {}
+
+      const speakBtn = document.getElementById('speakPageBtn');
+      let speaking = false;
+      let activeAudio = null;
+
+      function setSpeakLabel(label) {
+        if (speakBtn) speakBtn.textContent = label;
+      }
+
+      function stopAllAudio() {
+        if (activeAudio) {
+          try {
+            activeAudio.pause();
+            activeAudio.currentTime = 0;
+          } catch (_) {}
+          activeAudio = null;
+        }
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (_) {}
+        }
+        speaking = false;
+        if (speakBtn) {
+          speakBtn.classList.remove('is-speaking');
+          setSpeakLabel('🔊 語音導覽');
+        }
+      }
+
+      function fallbackSpeech() {
+        if (!('speechSynthesis' in window)) {
+          stopAllAudio();
+          return;
+        }
+        const clone = document.querySelector('main').cloneNode(true);
+        const utter = new SpeechSynthesisUtterance((clone.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 600));
+        utter.lang = 'zh-TW';
+        utter.rate = 0.92;
+        speaking = true;
+        speakBtn.classList.add('is-speaking');
+        setSpeakLabel('⏹️ 停止朗讀');
+        utter.onend = utter.onerror = stopAllAudio;
+        window.speechSynthesis.speak(utter);
+      }
+
+      if (speakBtn) {
+        setSpeakLabel('🔊 語音導覽');
+        speakBtn.addEventListener('click', () => {
+          if (speaking) {
+            stopAllAudio();
+            return;
+          }
+          fallbackSpeech();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

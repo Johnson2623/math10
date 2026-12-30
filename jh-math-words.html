@@ -1,0 +1,1748 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>國中數學概念圖解｜7–9 年級 36 單元離線互動動畫詞典</title>
+  <style>
+    :root {
+      --bg-page: #f3f6fb;
+      --bg-surface: #ffffff;
+      --bg-subtle: #e7edf6;
+      --bg-scene: #f8fbff;
+      --ink-primary: #141f33;
+      --ink-secondary: #41516b;
+      --ink-muted: #687891;
+      --accent: #3b4cc0;
+      --accent-hover: #2d3b9e;
+      --accent-soft: #eaeefc;
+      --teal: #0e7490;
+      --teal-soft: #e0f3f8;
+      --amber: #c86b0d;
+      --amber-soft: #fef1e1;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --red: #c73e3a;
+      --red-soft: #fdeceb;
+      --border: #d7e0ee;
+      --border-strong: #b7c5db;
+      --shadow: 0 6px 20px rgba(20, 31, 51, 0.08);
+    }
+    html[data-tutor-theme="mint"] {
+      --bg-page: #c4d5ce;
+      --bg-surface: #d5e2dc;
+      --bg-subtle: #b8cdc4;
+      --bg-scene: #cddcd6;
+      --ink-primary: #112224;
+      --ink-secondary: #284245;
+      --ink-muted: #3e5b5f;
+      --accent: #2d3c9b;
+      --accent-hover: #202c78;
+      --accent-soft: #bfc7e3;
+      --teal: #0b5d73;
+      --teal-soft: #b6d4dc;
+      --amber: #9c5308;
+      --amber-soft: #d9ceb5;
+      --border: #96b2a8;
+      --border-strong: #729488;
+    }
+    html[data-tutor-theme="contrast"] {
+      --bg-page: #ffffff;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f4f9;
+      --bg-scene: #f8fafc;
+      --ink-primary: #0a101a;
+      --ink-secondary: #1e2c40;
+      --ink-muted: #3c4f68;
+      --accent: #2a39a8;
+      --accent-hover: #1d2982;
+      --accent-soft: #dee4fc;
+      --teal: #095c74;
+      --teal-soft: #d5f0f8;
+      --border: #94a3b8;
+      --border-strong: #475569;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    body.is-tutor-embedded { padding-bottom: 84px; }
+    .topbar {
+      background: linear-gradient(135deg, var(--teal) 0%, var(--accent) 100%);
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    body.is-tutor-embedded .topbar { display: none; }
+    .topbar h1 { margin: 0; font-size: 1.18rem; }
+    .topbar p { margin: 2px 0 0; font-size: 0.82rem; opacity: 0.92; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 14px 16px 28px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .grade-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill-btn {
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+    .pill-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .pill-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .search-input {
+      flex: 1 1 220px;
+      min-width: 180px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font: inherit;
+      font-size: 0.88rem;
+    }
+    .search-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59, 76, 192, 0.15); }
+    .unit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 12px;
+    }
+    .unit-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 140ms ease, border-color 140ms ease;
+    }
+    .unit-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .unit-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .grade-tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .grade-tag.g7 { background: var(--teal-soft); color: var(--teal); }
+    .grade-tag.g8 { background: var(--accent-soft); color: var(--accent); }
+    .grade-tag.g9 { background: var(--amber-soft); color: var(--amber); }
+    .unit-card h3 { margin: 0; font-size: 0.98rem; color: var(--ink-primary); }
+    .unit-card p { margin: 0; font-size: 0.82rem; color: var(--ink-secondary); }
+    .unit-miscon-mini {
+      font-size: 0.76rem;
+      color: var(--amber);
+      background: var(--amber-soft);
+      border-radius: 8px;
+      padding: 4px 8px;
+      margin-top: auto;
+    }
+    /* Interactive Lab */
+    .is-hidden { display: none !important; }
+    .lab-shell {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 16px 18px;
+    }
+    .lab-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .lab-head-left { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .lab-head h2 { margin: 0; font-size: 1.22rem; color: var(--ink-primary); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1.5px solid transparent;
+      border-radius: 10px;
+      padding: 7px 13px;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-sec { background: var(--bg-subtle); color: var(--ink-primary); border-color: var(--border-strong); }
+    .btn-sec:hover { border-color: var(--accent); color: var(--accent); }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.42fr) minmax(270px, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 820px) { .lab-grid { grid-template-columns: 1fr; } }
+    .stage-card {
+      background: var(--bg-scene);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .stage-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 14px;
+      background: var(--bg-subtle);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+    .svg-box { padding: 10px 12px 4px; background: var(--bg-scene); }
+    .svg-box svg { width: 100%; height: auto; display: block; border-radius: 10px; background: #ffffff; border: 1px solid var(--border); }
+    .formula-bar {
+      text-align: center;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--accent);
+      padding: 10px 12px;
+      font-variant-numeric: tabular-nums;
+      border-top: 1px solid var(--border);
+      background: var(--bg-surface);
+    }
+    .step-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 8px 12px 0;
+      background: var(--bg-surface);
+    }
+    .step-tab {
+      border: none;
+      border-radius: 8px;
+      padding: 7px 6px;
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .step-tab.is-active { background: var(--accent); color: #fff; }
+    .step-explain {
+      padding: 10px 14px;
+      background: var(--bg-surface);
+      font-size: 0.88rem;
+      color: var(--ink-primary);
+      min-height: 62px;
+    }
+    .stage-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 14px 12px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+    }
+    .side-stack { display: flex; flex-direction: column; gap: 12px; }
+    .side-box {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .side-box h3 { margin: 0 0 8px; font-size: 0.92rem; color: var(--ink-primary); }
+    .ctrl-row { margin-bottom: 10px; }
+    .ctrl-row:last-child { margin-bottom: 0; }
+    .ctrl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .ctrl-val {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .ctrl-slider-wrap { display: flex; align-items: center; gap: 8px; }
+    .ctrl-slider-wrap input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
+    .mini-step-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .miscon-box {
+      background: var(--amber-soft);
+      border-color: rgba(200, 107, 13, 0.35);
+    }
+    .miscon-box h3 { color: var(--amber); }
+    .miscon-box p { margin: 0; font-size: 0.85rem; color: var(--ink-primary); }
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 6px 0;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .quiz-opt:hover { border-color: var(--accent); }
+    .quiz-opt.is-ok { background: var(--green-soft); border-color: var(--green); color: #14532d; }
+    .quiz-opt.is-no { background: var(--red-soft); border-color: var(--red); color: #7f1d1d; }
+    .quiz-feedback {
+      margin-top: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+    .lab-nav-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    /* Sticky bottom bar when embedded */
+    .tutor-send-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 900;
+      background: linear-gradient(90deg, var(--teal) 0%, var(--accent) 100%);
+      color: #fff;
+      padding: 10px 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 -4px 18px rgba(20, 31, 51, 0.2);
+    }
+    body.is-tutor-embedded .tutor-send-bar.is-visible { display: flex; flex-wrap: wrap; }
+    .tutor-send-info { min-width: 0; flex: 1 1 240px; }
+    .tutor-send-info strong { display: block; font-size: 0.9rem; }
+    .tutor-send-info span { display: block; font-size: 0.78rem; opacity: 0.94; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tutor-send-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-gold { background: #fbbf24; color: #1e293b; border: none; }
+    .btn-gold:hover { background: #f59e0b; }
+    .btn-ghost-white { background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.45); }
+    .btn-ghost-white:hover { background: rgba(255, 255, 255, 0.28); }
+    /* Modal dialog for standalone Gemini Canvas Prompt */
+    dialog.prompt-dlg {
+      max-width: min(680px, 94vw);
+      width: 100%;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 18px;
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    dialog.prompt-dlg textarea {
+      width: 100%;
+      min-height: 210px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      padding: 10px;
+      font: inherit;
+      font-size: 0.84rem;
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      margin: 8px 0 12px;
+    }
+    .dlg-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>📐 國中數學概念圖解｜7–9 年級 36 單元離線互動動畫詞典</h1>
+      <p>對齊台灣國中 108 課綱與會考高頻觀念・動手調參數看懂原理、避開陷阱、一鍵帶回 Gemini Canvas</p>
+    </div>
+    <a href="index.html" class="btn btn-ghost-white" style="text-decoration:none;">← 回到高中全科圖解小幫手</a>
+  </header>
+
+  <main class="wrap">
+    <!-- Home List View -->
+    <section id="homeView">
+      <div class="toolbar">
+        <div class="grade-pills" id="gradePills" role="group" aria-label="依國中學年篩選">
+          <button type="button" class="pill-btn is-active" data-g="all">全部 36 單元</button>
+          <button type="button" class="pill-btn" data-g="7">國一（七年級・12）</button>
+          <button type="button" class="pill-btn" data-g="8">國二（八年級・12）</button>
+          <button type="button" class="pill-btn" data-g="9">國三（九年級會考・12）</button>
+        </div>
+        <input id="searchBox" class="search-input" type="search" placeholder="🔍 搜尋單元、公式或關鍵詞（如：畢氏定理、圓周角、判別式、三心...）" />
+      </div>
+      <div id="unitGrid" class="unit-grid"></div>
+    </section>
+
+    <!-- Interactive Unit Lab View -->
+    <section id="labView" class="lab-shell is-hidden">
+      <div class="lab-head">
+        <div class="lab-head-left">
+          <button type="button" id="backListBtn" class="btn btn-sec">← 返回 36 單元清單</button>
+          <span id="labGradeTag" class="grade-tag g8">國二</span>
+          <h2 id="labTitle">單元名稱</h2>
+        </div>
+        <button type="button" id="openPromptDlgBtn" class="btn btn-primary">🚀 用 Gemini Canvas 深度學這單元</button>
+      </div>
+
+      <div class="lab-grid">
+        <div class="stage-card">
+          <div class="stage-legend">
+            <span id="labExampleText">範例情境</span>
+            <span>🔵 已知線索 ｜ 🟠 調整焦點 ｜ 🟢 驗證結論</span>
+          </div>
+          <div id="svgStage" class="svg-box"></div>
+          <div id="formulaBar" class="formula-bar"></div>
+          <div class="step-tabs" id="stepTabs" role="tablist">
+            <button type="button" class="step-tab is-active" data-step="0">① 核心定義</button>
+            <button type="button" class="step-tab" data-step="1">② 動態推導</button>
+            <button type="button" class="step-tab" data-step="2">③ 破除迷思</button>
+          </div>
+          <div id="stepExplain" class="step-explain"></div>
+          <div class="stage-tools">
+            <button type="button" id="playAnimBtn" class="btn btn-teal">▶ 自動演示動畫</button>
+            <button type="button" id="resetParamBtn" class="btn btn-sec">↻ 重設參數</button>
+          </div>
+        </div>
+
+        <div class="side-stack">
+          <div class="side-box">
+            <h3>🎛️ 動手調參數看圖形變化</h3>
+            <div id="controlsHost"></div>
+          </div>
+
+          <div class="side-box miscon-box">
+            <h3>⚠️ 108 課綱／會考必檢迷思</h3>
+            <p id="labMisconText"></p>
+          </div>
+
+          <div class="side-box">
+            <h3>🎯 10 秒迷思快測</h3>
+            <p id="quizQuestion" style="margin:0 0 6px;font-size:0.86rem;font-weight:700;"></p>
+            <div id="quizOptions"></div>
+            <div id="quizFeedback" class="quiz-feedback is-hidden"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-nav-foot">
+        <button type="button" id="prevUnitBtn" class="btn btn-sec">⬅️ 上一單元</button>
+        <span id="unitCounter" style="font-size:0.82rem;color:var(--ink-muted);font-weight:700;"></span>
+        <button type="button" id="nextUnitBtn" class="btn btn-sec">下一單元 ➡️</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Bottom Send-Back Bar (Visible in Embedded Drawer) -->
+  <div id="tutorSendBar" class="tutor-send-bar">
+    <div class="tutor-send-info">
+      <strong id="tutorSendTitle">✨ 目前圖解</strong>
+      <span id="tutorSendMiscon">點右方按鈕，把這個國中觀念與迷思提醒一鍵帶回主畫面配考卷問 Gemini！</span>
+    </div>
+    <div class="tutor-send-actions">
+      <button type="button" id="tutorSendBtn" class="btn btn-gold">✨ 帶回主畫面・配考卷問 Gemini</button>
+      <button type="button" id="tutorBarGeminiBtn" class="btn btn-ghost-white">🚀 直接開 Gemini Canvas</button>
+    </div>
+  </div>
+
+  <!-- Gemini Canvas Prompt Dialog -->
+  <dialog id="promptDlg" class="prompt-dlg">
+    <h3 style="margin:0 0 6px;">🚀 國中數學 Gemini Canvas 互動圖解提問</h3>
+    <p style="margin:0;font-size:0.82rem;color:var(--ink-secondary);">複製後前往 Gemini，開啟輸入框下方「工具 → Canvas」貼上送出，即可啟動 4 關防暴雷彩色互動教學！</p>
+    <textarea id="promptText"></textarea>
+    <div class="dlg-actions">
+      <button type="button" id="closeDlgBtn" class="btn btn-sec">關閉</button>
+      <button type="button" id="copyPromptOnlyBtn" class="btn btn-sec">📋 僅複製指令</button>
+      <button type="button" id="copyLaunchGeminiBtn" class="btn btn-primary">🚀 複製並前往 Gemini ↗</button>
+    </div>
+  </dialog>
+
+  <script src="jh-math-words-index.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    const UNITS = Array.isArray(window.JH_MATH_WORDS_INDEX) ? window.JH_MATH_WORDS_INDEX : [];
+    const isEmbedded = window.parent && window.parent !== window;
+    if (isEmbedded) document.body.classList.add('is-tutor-embedded');
+
+    const dom = {
+      homeView: document.getElementById('homeView'),
+      labView: document.getElementById('labView'),
+      gradePills: document.getElementById('gradePills'),
+      searchBox: document.getElementById('searchBox'),
+      unitGrid: document.getElementById('unitGrid'),
+      backListBtn: document.getElementById('backListBtn'),
+      labGradeTag: document.getElementById('labGradeTag'),
+      labTitle: document.getElementById('labTitle'),
+      labExampleText: document.getElementById('labExampleText'),
+      svgStage: document.getElementById('svgStage'),
+      formulaBar: document.getElementById('formulaBar'),
+      stepTabs: document.getElementById('stepTabs'),
+      stepExplain: document.getElementById('stepExplain'),
+      playAnimBtn: document.getElementById('playAnimBtn'),
+      resetParamBtn: document.getElementById('resetParamBtn'),
+      controlsHost: document.getElementById('controlsHost'),
+      labMisconText: document.getElementById('labMisconText'),
+      quizQuestion: document.getElementById('quizQuestion'),
+      quizOptions: document.getElementById('quizOptions'),
+      quizFeedback: document.getElementById('quizFeedback'),
+      prevUnitBtn: document.getElementById('prevUnitBtn'),
+      nextUnitBtn: document.getElementById('nextUnitBtn'),
+      unitCounter: document.getElementById('unitCounter'),
+      tutorSendBar: document.getElementById('tutorSendBar'),
+      tutorSendTitle: document.getElementById('tutorSendTitle'),
+      tutorSendMiscon: document.getElementById('tutorSendMiscon'),
+      tutorSendBtn: document.getElementById('tutorSendBtn'),
+      tutorBarGeminiBtn: document.getElementById('tutorBarGeminiBtn'),
+      openPromptDlgBtn: document.getElementById('openPromptDlgBtn'),
+      promptDlg: document.getElementById('promptDlg'),
+      promptText: document.getElementById('promptText'),
+      closeDlgBtn: document.getElementById('closeDlgBtn'),
+      copyPromptOnlyBtn: document.getElementById('copyPromptOnlyBtn'),
+      copyLaunchGeminiBtn: document.getElementById('copyLaunchGeminiBtn'),
+    };
+
+    const st = {
+      gradeFilter: 'all',
+      query: '',
+      activeUnit: null,
+      step: 0,
+      p1: 0,
+      p2: 0,
+      animTimer: null,
+    };
+
+    // Per-unit parameter specs & 10-second misconception check quizzes for all 36 JH units
+    const LAB_SPECS = {
+      100: { c1: ['點 A 位置', -6, 6, 1, -4], c2: ['點 B 位置', -6, 6, 1, -1], q: '下列哪一個比較關係是正確的？', opts: ['-5 > -2', '-5 < -2（負數越往左越小）', '-5 = 5'], ans: 1, exp: '數線往右變大、往左變小，-5 在 -2 左邊，所以 -5 < -2！' },
+      101: { c1: ['起點 a', -5, 5, 1, -2], c2: ['終點 b', -5, 5, 1, 3], q: '若 |x - 3| = 5，代表 x 到 3 的距離是 5，則 x 可能是？', opts: ['只有 8', '8 或 -2（往右 5 或往左 5）', '只有 -2'], ans: 1, exp: '距離沒有方向性！從 3 往右 5 到 8、往左 5 到 -2，共有兩個解！' },
+      102: { c1: ['底數 n', 2, 5, 1, 3], c2: ['次方 k', 2, 4, 1, 2], q: '請問 (-3)² 與 -3² 的值分別是多少？', opts: ['都是 9', '都是 -9', '(-3)² = 9，而 -3² = -9'], ans: 2, exp: '括號連負號一起平方得 +9；沒括號先算 3²=9 再加負號得 -9！' },
+      103: { c1: ['甲數 A', 12, 72, 6, 36], c2: ['乙數 B', 12, 72, 6, 48], q: '用標準分解式求兩數的「最大公因數」時，共同質因數要取？', opts: ['次方較小的', '次方較大的', '次方相加'], ans: 0, exp: '公因數要同時整除兩數，所以只能取共同質因數「次方較小」的；最小公倍數才取全部「次方較大」！' },
+      104: { c1: ['左邊 x 係數 a', 1, 5, 1, 3], c2: ['目標解 x', 1, 8, 1, 5], q: '解 3x + 5 = 20 時，兩邊同減 5 的依據是？', opts: ['等量減法公理（天平兩邊同減仍平衡）', '乘法分配律', '約分'], ans: 0, exp: '移項的本質就是等量公理：左右兩邊同時減 5，天平依然保持平衡！' },
+      105: { c1: ['係數 a（試調負數！）', -4, 4, 1, -2], c2: ['右邊常數 c', -8, 8, 2, 6], q: '解 -2x ≤ 6 時，兩邊同除以 -2 後結果是？', opts: ['x ≤ -3', 'x ≥ -3（同除負數必變號！）', 'x ≥ 3'], ans: 1, exp: '不等式兩邊同乘或同除「負數」，不等號方向一定要立刻反轉！' },
+      106: { c1: ['直線 1 斜率', 1, 3, 1, 1], c2: ['交點 x 值', 1, 5, 1, 3], q: '用加減消去法把 2x + y = 7 乘以 2 時，正確結果是？', opts: ['4x + y = 7', '4x + 2y = 7', '4x + 2y = 14（等號兩邊每項都要乘）'], ans: 2, exp: '整條方程式的每一項（含常數項）都要同乘 2，不能漏掉常數！' },
+      107: { c1: ['x 坐標', -5, 5, 1, -3], c2: ['y 坐標', -5, 5, 1, 4], q: '點 P(-3, 4) 到「x 軸」的距離是多少？', opts: ['3', '4（看 |y| 坐標！）', '-3'], ans: 1, exp: '到 x 軸的垂直距離看 |y|（= 4），到 y 軸的水平距離看 |x|（= 3）！' },
+      108: { c1: ['斜率 m', -3, 3, 1, 2], c2: ['y 截距 b', -4, 4, 1, -1], q: '方程式 x = 4 在直角坐標平面上的圖形是？', opts: ['通過 (4,0) 的鉛直線', '通過 (0,4) 的水平線', '過原點的斜直線'], ans: 0, exp: '不管 y 是多少，x 永遠等於 4，所以是垂直 x 軸的鉛直線！' },
+      109: { c1: ['比值倍率 r', 1, 5, 1, 3], c2: ['前項倍數', 2, 5, 1, 2], q: '若 x : y = 2 : 3 且 y : z = 4 : 5，則連比 x : y : z 為？', opts: ['2 : 3 : 5', '8 : 12 : 15（把 y 通成 12）', '6 : 12 : 10'], ans: 1, exp: '找出共同項 y 的最小公倍數 [3, 4] = 12，前比同乘 4、後比同乘 3！' },
+      110: { c1: ['比例常數 k', 1, 6, 1, 3], c2: ['測試點 x', 1, 5, 1, 2], q: '下列哪一個關係式代表 y 與 x「成正比」？', opts: ['y = 2x + 3', 'y = 3x（商固定且過原點）', 'xy = 12'], ans: 1, exp: '正比必須符合 y = kx（商固定、過原點）；xy = 12 則是反比！' },
+      111: { c1: ['左柱高度', 1, 3, 1, 3], c2: ['右柱高度', 1, 3, 1, 2], q: '下列哪一種四邊形「一般不是」線對稱圖形？', opts: ['長方形', '菱形', '一般平行四邊形（非矩形／菱形）'], ans: 2, exp: '一般平行四邊形怎麼對摺都無法完全重合，它是點對稱而非線對稱！' },
+      112: { c1: ['邊長 a', 2, 7, 1, 5], c2: ['邊長 b', 1, 5, 1, 2], q: '展開 (a + b)² 正確的結果是？', opts: ['a² + b²', 'a² + ab + b²', 'a² + 2ab + b²（別忘中間兩塊 ab！）'], ans: 2, exp: '從正方形拼塊一眼看出：有 a²、b² 和「兩塊長方形 ab」，共 4 塊！' },
+      113: { c1: ['x² 係數', 1, 4, 1, 2], c2: ['常數項', -5, 5, 1, -3], q: '計算 (x³ - 4x + 2) ÷ (x - 1) 時，長除法最重要的動作是？', opts: ['直接略過 x²', '按降冪排列並把缺項補上 +0x²', '先把常數項丟掉'], ans: 1, exp: '多項式除法一定要「降冪排列、缺項補 0」，才不會把次方對錯欄！' },
+      114: { c1: ['正方形面積 S', 2, 25, 1, 10], c2: ['逼近精度', 1, 2, 1, 1], q: '請問「√16」的值等於多少？', opts: ['±4', '4（根號符號專指正數！）', '8'], ans: 1, exp: '只有問「16 的平方根」才是 ±4；看到符號 √16 一律只取正數 4！' },
+      115: { c1: ['股長 a', 3, 8, 1, 3], c2: ['股長 b', 4, 12, 1, 4], q: '直角三角形已知斜邊 10、一股 6，求另一股應怎麼算？', opts: ['√(10² + 6²)', '√(10² - 6²) = 8（斜邊最大要用減！）', '10 - 6 = 4'], ans: 1, exp: '斜邊是最長邊 c，求股長一定要用 √(斜邊² - 已知股²)！' },
+      116: { c1: ['常數 p', -5, 5, 1, 2], c2: ['常數 q', -5, 5, 1, 3], q: '將 x² + 5x + 6 因式分解的正確結果是？', opts: ['(x + 1)(x + 6)', '(x + 2)(x + 3)（乘積 6、和 5）', 'x(x + 5) + 6'], ans: 1, exp: '十字交乘要同時滿足：兩數相乘＝常數項 6，相加＝一次項係數 5！' },
+      117: { c1: ['一次項 b', -6, 6, 1, -4], c2: ['常數項 c', -4, 8, 1, 3], q: '當一元二次方程式的判別式 b² - 4ac < 0 時，解的情況是？', opts: ['兩相異實根', '重根', '無實數解（拋物線與 x 軸無交點）'], ans: 2, exp: '判別式小於 0 代表根號內為負數，在實數範圍內沒有解！' },
+      118: { c1: ['首項 a₁', 1, 6, 1, 2], c2: ['公差 d', 1, 5, 1, 3], q: '等差數列首項 3、公差 4，請問第 10 項 a₁₀ 是多少？', opts: ['3 + 10×4 = 43', '3 + 9×4 = 39（只有 9 個間隔！）', '3 × 4¹⁰'], ans: 1, exp: '從第 1 項走到第 10 項只跨過 (10 - 1) = 9 個公差間隔！' },
+      119: { c1: ['首項 a₁', 1, 4, 1, 2], c2: ['公比 r', -3, 3, 1, 2], q: '等比數列 3, x, 27 中，等比中項 x 可能是？', opts: ['只有 9', '9 或 -9（公比可正可負！）', '15'], ans: 1, exp: 'x² = 3 × 27 = 81，所以 x = ±9（公比是 +3 或 -3 都成立）！' },
+      120: { c1: ['斜率 a', -3, 3, 1, 2], c2: ['常數 b', -4, 4, 1, 1], q: '下列哪一種對應關係「不是」y 為 x 的函數？', opts: ['多對一（如常數函數 y = 5）', '一對一（如 y = 2x + 1）', '一對多（同一個 x 對應兩個不同 y）'], ans: 2, exp: '函數允許不同 x 得到同一個 y，但絕不允許同一個 x 吐出兩個 y！' },
+      121: { c1: ['夾角 ∠A (°)', 25, 65, 5, 35], c2: ['擺動切換', 0, 1, 1, 0], q: '下列哪一組條件「不能」保證兩個三角形全等？', opts: ['SAS', 'RHS', 'SSA（同邊長可擺出鈍角與銳角兩個不同三角形！）'], ans: 2, exp: '動畫中橘色邊擺動到兩個交點都能滿足 SSA，卻畫出不同形狀，所以 SSA 不保證全等！' },
+      122: { c1: ['截角 θ (°)', 30, 150, 5, 65], c2: ['高亮模式', 0, 2, 1, 0], q: '兩平行線被一直線所截，若其中一個角是 65°，則它的「同側內角」是？', opts: ['65°', '115°（同側內角互補＝180°）', '25°'], ans: 1, exp: '同位角相等、內錯角相等，唯獨「同側內角互補（相加 180°）」！' },
+      123: { c1: ['四邊形種類', 0, 5, 1, 2], c2: ['顯示對角線', 1, 1, 1, 1], q: '下列哪種四邊形的對角線「互相垂直且平分，但不一定等長」？', opts: ['長方形', '菱形', '等腰梯形'], ans: 1, exp: '菱形對角線互相垂直平分（但不必等長）；長方形則是等長平分（但不必垂直）！' },
+      124: { c1: ['上段 AD', 2, 8, 1, 6], c2: ['下段 DB', 2, 8, 1, 4], q: 'DE // BC，已知 AD = 6、DB = 4、BC = 15，則 DE 長度是？', opts: ['15 × (6/4) = 22.5', '15 × (6/10) = 9（上比全＝中比底！）', '15 × (4/10) = 6'], ans: 1, exp: '求中間平行線段 DE 要用「上比全 AD : AB = 6 : 10」，不是上比下！' },
+      125: { c1: ['相似倍率 k', 1, 4, 0.5, 2], c2: ['顯示格線', 1, 1, 1, 1], q: '兩相似三角形的對應邊長比為 2 : 3，則它們的面積比為？', opts: ['2 : 3', '4 : 9（邊長比的平方！）', '8 : 27'], ans: 1, exp: '相似形周長比＝邊長比 k，但面積比＝邊長比的平方 k²！' },
+      126: { c1: ['半徑 r', 5, 13, 1, 10], c2: ['弦心距 d', 3, 9, 1, 6], q: '圓半徑 10、弦心距 6，請問這條弦的「全長」是多少？', opts: ['8（忘了乘以 2！）', '16（半弦 8 × 2）', '12'], ans: 1, exp: '畢氏定理算出的是「半弦長」√(10²-6²)=8，弦心距平分弦所以全長是 16！' },
+      127: { c1: ['弧 AB 度數 (°)', 40, 180, 10, 100], c2: ['圓周頂點角度', 210, 330, 10, 270], q: '同一個弧 AB 為 100°，則它所對的「圓周角」是幾度？', opts: ['100°', '50°（圓周角＝所對弧的一半！）', '200°'], ans: 1, exp: '圓心角等於所對弧度數，頂點拉到圓周上後，圓周角永遠是弧度數的一半！' },
+      128: { c1: ['頂點 A 水平偏移', -90, 90, 10, 0], c2: ['頂點 A 高度', 55, 145, 10, 95], q: '哪一個三角形的「外心」會落在三角形的外部？', opts: ['銳角三角形', '直角三角形（在斜邊中點）', '鈍角三角形'], ans: 2, exp: '把滑桿往左或右拉成鈍角三角形，立刻看見外心 O 跑出三角形外面！' },
+      129: { c1: ['頂點 h（左右移）', -4, 4, 1, 2], c2: ['頂點 k（上下移）', -4, 4, 1, 1], q: '二次函數 y = 2(x - 3)² + 1 的頂點坐標是？', opts: ['(-3, 1)', '(3, 1)（讓括號內為 0 的 x 值！）', '(3, -1)'], ans: 1, exp: '頂點式 y = a(x - h)² + k 的頂點是 (h, k)，記住「括號內左加右減」！' },
+      130: { c1: ['開口係數 a', -2, 2, 1, 1], c2: ['範圍右端點', 1, 5, 1, 4], q: '開口向上的 y = (x - 2)² + 3 在限制範圍 3 ≤ x ≤ 5 中的最小值出現在？', opts: ['頂點 x = 2（不在範圍內！）', '邊界 x = 3（離頂點最近的端點）', '邊界 x = 5'], ans: 1, exp: '頂點 x = 2 不在 [3, 5] 內！有範圍限制時，一定要檢查端點數值！' },
+      131: { c1: ['展開進度 (%)', 0, 100, 10, 70], c2: ['底面半徑 r', 2, 6, 1, 3], q: '圓柱底面半徑 r、高 h，展開後側面長方形的寬度等於？', opts: ['πr²', '2πr（剛好包住底圓一圈的周長！）', '2r'], ans: 1, exp: '側面捲起來要剛好貼合底圓邊緣，所以側面寬度＝底圓周長 2πr！' },
+      132: { c1: ['極端值大小', 6, 50, 2, 24], c2: ['資料調整', 0, 2, 1, 0], q: '資料 [3, 3, 4, 5, 50] 中，哪一個統計量最不容易被極端值 50 影響？', opts: ['算術平均數（被拉高到 13）', '中位數（穩穩停在 4）', '全距'], ans: 1, exp: '把滑桿拉高極端值：平均數線劇烈往右衝，但中位數只看排序正中間位置完全不動！' },
+      133: { c1: ['中位數 Q2', 50, 80, 5, 65], c2: ['箱寬 IQR', 10, 35, 5, 20], q: '盒狀圖中「Q1 到 Q2」與「Q2 到 Q3」若前者畫得比較寬，代表？', opts: ['前段人數比較多', '兩段都各佔全體 25% 人數，只是前段分數較分散！', '後段分數比較低'], ans: 1, exp: '盒狀圖四個區間「永遠各佔 25% 人數」，寬度只代表資料分散程度！' },
+      134: { c1: ['紅球數', 1, 5, 1, 3], c2: ['模式(0放回/1不放回)', 0, 1, 1, 1], q: '袋中有 3 紅 2 白球，連抽 2 球「取後不放回」，連抽 2 紅球的機率是？', opts: ['(3/5) × (3/5)', '(3/5) × (2/4) = 3/10（第二抽總球少 1！）', '3/5 + 2/4'], ans: 1, exp: '不放回時第二抽袋裡只剩 4 顆球、2 顆紅球，所以機率變成 2/4！' },
+      135: { c1: ['檢視步驟 (1–4)', 1, 4, 1, 1], c2: ['題型(0代數/1幾何)', 0, 1, 1, 0], q: '國中會考數學非選題要拿滿分 3 分，最關鍵的是？', opts: ['只寫最後答案即可', '寫清設未知數／推論依據、完整過程並驗算合理性', '畫很漂亮的插畫'], ans: 1, exp: '會考非選採分層給分：完整列出策略、推論依據（如 AA 相似）與驗算才能拿滿分！' },
+    };
+
+    const QUAD_NAMES = ['平行四邊形', '長方形（矩形）', '菱形', '正方形', '箏形', '等腰梯形'];
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { const t = a % b; a = b; b = t; } return a || 1; }
+    function factorize(n) {
+      const m = [];
+      let d = 2, x = Math.max(2, Math.round(n));
+      while (d * d <= x) {
+        let c = 0;
+        while (x % d === 0) { x /= d; c++; }
+        if (c) m.push([d, c]);
+        d++;
+      }
+      if (x > 1) m.push([x, 1]);
+      return m;
+    }
+    function fmtFactors(arr) {
+      return arr.map(([p, e]) => e > 1 ? `${p}^${e}` : `${p}`).join(' × ');
+    }
+
+    // =========================================================================
+    // Custom Interactive SVG Renderer for ALL 36 Junior High Units (100–135)
+    // =========================================================================
+    function renderUnitScene(id, p1, p2, step) {
+      let svg = '';
+      let formula = '';
+      let explains = [];
+
+      const svgHead = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 280" width="600" height="280">';
+      const svgFoot = '</svg>';
+
+      if (id === 100) {
+        const toX = (v) => 300 + v * 38;
+        const ax = toX(p1), bx = toX(p2);
+        const cmp = p1 < p2 ? '<' : p1 > p2 ? '>' : '=';
+        let ticks = '';
+        for (let i = -6; i <= 6; i++) {
+          const x = toX(i);
+          ticks += `<line x1="${x}" y1="138" x2="${x}" y2="152" stroke="#64748b" stroke-width="${i === 0 ? 3 : 1.5}"/>`;
+          ticks += `<text x="${x}" y="174" text-anchor="middle" font-size="14" font-weight="${i === 0 ? 800 : 600}" fill="${i === 0 ? '#141f33' : '#475569'}">${i}</text>`;
+        }
+        svg = `${svgHead}
+          <line x1="40" y1="145" x2="560" y2="145" stroke="#141f33" stroke-width="3"/>
+          <polygon points="560,145 548,139 548,151" fill="#141f33"/>
+          ${ticks}
+          <line x1="${ax}" y1="108" x2="${bx}" y2="108" stroke="#15803d" stroke-width="4" stroke-dasharray="6 4"/>
+          <circle cx="${ax}" cy="145" r="10" fill="#3b4cc0"/><text x="${ax}" y="94" text-anchor="middle" font-size="16" font-weight="800" fill="#3b4cc0">A(${p1})</text>
+          <circle cx="${bx}" cy="145" r="10" fill="#c86b0d"/><text x="${bx}" y="128" text-anchor="middle" font-size="16" font-weight="800" fill="#c86b0d">B(${p2})</text>
+          <text x="300" y="46" text-anchor="middle" font-size="18" font-weight="800" fill="#15803d">越往右越大 ➔  A(${p1}) ${cmp} B(${p2})</text>
+          <text x="300" y="232" text-anchor="middle" font-size="15" fill="#41516b">兩點距離 = |${p1} - (${p2})| = ${Math.abs(p1 - p2)} 單位</text>
+        ${svgFoot}`;
+        formula = `A = ${p1} ， B = ${p2}  ⇒  ${p1} ${cmp} ${p2}（相距 ${Math.abs(p1 - p2)} 格）`;
+        explains = ['數線包含原點 0、正向箭頭（右）與單位長，所有正數在原點右側、負數在左側。', `目前 A(${p1}) 與 B(${p2}) 相差 ${Math.abs(p1 - p2)} 單位，因為右邊一定比左邊大，所以 ${p1} ${cmp} ${p2}。`, '切記：負數數字越大其實離原點越遠（越往左），所以 -5 < -2！'];
+      } else if (id === 101) {
+        const toX = (v) => 300 + v * 44;
+        const ax = toX(p1), bx = toX(p2), dist = Math.abs(p1 - p2), mid = (p1 + p2) / 2;
+        let ticks = '';
+        for (let i = -5; i <= 5; i++) {
+          const x = toX(i);
+          ticks += `<line x1="${x}" y1="150" x2="${x}" y2="164" stroke="#64748b" stroke-width="${i === 0 ? 3 : 1.5}"/><text x="${x}" y="186" text-anchor="middle" font-size="14" fill="#475569">${i}</text>`;
+        }
+        svg = `${svgHead}
+          <line x1="45" y1="157" x2="555" y2="157" stroke="#141f33" stroke-width="3"/>
+          ${ticks}
+          <path d="M ${Math.min(ax, bx)} 124 Q ${(ax + bx) / 2} 76 ${Math.max(ax, bx)} 124" fill="none" stroke="#c86b0d" stroke-width="3.5"/>
+          <rect x="${(ax + bx) / 2 - 58}" y="52" width="116" height="30" rx="15" fill="#fef1e1" stroke="#c86b0d" stroke-width="2"/>
+          <text x="${(ax + bx) / 2}" y="72" text-anchor="middle" font-size="15" font-weight="800" fill="#c86b0d">距離 = ${dist}</text>
+          <circle cx="${ax}" cy="157" r="9" fill="#3b4cc0"/><text x="${ax}" y="142" text-anchor="middle" font-size="15" font-weight="800" fill="#3b4cc0">a=${p1}</text>
+          <circle cx="${bx}" cy="157" r="9" fill="#0e7490"/><text x="${bx}" y="142" text-anchor="middle" font-size="15" font-weight="800" fill="#0e7490">b=${p2}</text>
+          <circle cx="${toX(mid)}" cy="157" r="5" fill="#15803d"/><text x="${toX(mid)}" y="220" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">中點 = (${p1}+${p2})/2 = ${mid}</text>
+        ${svgFoot}`;
+        formula = `|${p1} - (${p2})| = ${dist} （絕對值代表距離，永遠 ≥ 0）`;
+        explains = ['絕對值 |a| 就是數線上點 a 到原點 0 的距離；|a - b| 就是 a、b 兩點間的距離。', `現在 a=${p1} 到 b=${p2} 距離是 ${dist}，且兩點中點坐標為 ${mid}。`, '絕對值裡可以放負數，但算出的距離結果永遠 ≥ 0；若 |x|=5，x 有 +5 和 -5 兩個解！'];
+      } else if (id === 102) {
+        const parenVal = Math.pow(-p1, p2);
+        const noParenVal = -Math.pow(p1, p2);
+        const sci = (p1 * Math.pow(10, -p2)).toFixed(p2);
+        svg = `${svgHead}
+          <rect x="28" y="28" width="256" height="140" rx="14" fill="#e0f3f8" stroke="#0e7490" stroke-width="2.5"/>
+          <text x="156" y="62" text-anchor="middle" font-size="17" font-weight="800" fill="#0a5a70">有括號：(-${p1})^${p2}</text>
+          <text x="156" y="102" text-anchor="middle" font-size="15" fill="#1e293b">${Array(p2).fill(`(-${p1})`).join(' × ')}</text>
+          <text x="156" y="146" text-anchor="middle" font-size="24" font-weight="800" fill="${parenVal > 0 ? '#15803d' : '#c73e3a'}">= ${parenVal > 0 ? '+' + parenVal : parenVal}</text>
+          <rect x="316" y="28" width="256" height="140" rx="14" fill="#fdeceb" stroke="#c73e3a" stroke-width="2.5"/>
+          <text x="444" y="62" text-anchor="middle" font-size="17" font-weight="800" fill="#991b1b">沒括號：-${p1}^${p2}</text>
+          <text x="444" y="102" text-anchor="middle" font-size="15" fill="#1e293b">- (${Array(p2).fill(`${p1}`).join(' × ')})</text>
+          <text x="444" y="146" text-anchor="middle" font-size="24" font-weight="800" fill="#c73e3a">= ${noParenVal}</text>
+          <rect x="60" y="192" width="480" height="62" rx="12" fill="#eaeefc" stroke="#3b4cc0" stroke-width="2"/>
+          <text x="300" y="218" text-anchor="middle" font-size="15" font-weight="700" fill="#2d3b9e">科學記號對照：${sci} = ${p1}.0 × 10^(-${p2})</text>
+          <text x="300" y="242" text-anchor="middle" font-size="13.5" fill="#41516b">前項必須嚴格符合 1 ≤ a ＜ 10（小數點往右移 ${p2} 位，指數為 -${p2}）</text>
+        ${svgFoot}`;
+        formula = `(-${p1})^${p2} = ${parenVal}  vs  -${p1}^${p2} = ${noParenVal}`;
+        explains = ['指數律：同底相乘指數相加、相除指數相減；科學記號將極大或極小數寫成 a×10^n。', `觀察比較：當次方 k=${p2} 為${p2 % 2 === 0 ? '偶數時，有括號變正、沒括號仍是負' : '奇數時兩者恰巧同為負'}！`, '科學記號陷阱：像 45×10³ 不合規定，必須改成 4.5×10⁴（確保 1 ≤ a < 10）！'];
+      } else if (id === 103) {
+        const fa = factorize(p1), fb = factorize(p2);
+        const g = gcd(p1, p2), l = (p1 * p2) / g;
+        svg = `${svgHead}
+          <rect x="34" y="26" width="250" height="104" rx="12" fill="#eaeefc" stroke="#3b4cc0" stroke-width="2"/>
+          <text x="159" y="58" text-anchor="middle" font-size="20" font-weight="800" fill="#3b4cc0">A = ${p1}</text>
+          <text x="159" y="96" text-anchor="middle" font-size="18" font-weight="700" fill="#141f33">= ${fmtFactors(fa)}</text>
+          <rect x="316" y="26" width="250" height="104" rx="12" fill="#e0f3f8" stroke="#0e7490" stroke-width="2"/>
+          <text x="441" y="58" text-anchor="middle" font-size="20" font-weight="800" fill="#0e7490">B = ${p2}</text>
+          <text x="441" y="96" text-anchor="middle" font-size="18" font-weight="700" fill="#141f33">= ${fmtFactors(fb)}</text>
+          <rect x="34" y="152" width="250" height="102" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+          <text x="159" y="182" text-anchor="middle" font-size="15" font-weight="800" fill="#15803d">最大公因數 (${p1}, ${p2})</text>
+          <text x="159" y="210" text-anchor="middle" font-size="14" fill="#166534">共同質因數取「較小次方」</text>
+          <text x="159" y="238" text-anchor="middle" font-size="18" font-weight="800" fill="#14532d">= ${g}（${g > 1 ? fmtFactors(factorize(g)) : '1 互質'}）</text>
+          <rect x="316" y="152" width="250" height="102" rx="12" fill="#fef1e1" stroke="#c86b0d" stroke-width="2"/>
+          <text x="441" y="182" text-anchor="middle" font-size="15" font-weight="800" fill="#c86b0d">最小公倍數 [${p1}, ${p2}]</text>
+          <text x="441" y="210" text-anchor="middle" font-size="14" fill="#92400e">全部質因數取「較大次方」</text>
+          <text x="441" y="238" text-anchor="middle" font-size="18" font-weight="800" fill="#9a3412">= ${l}</text>
+        ${svgFoot}`;
+        formula = `(${p1}, ${p2}) = ${g} ｜ [${p1}, ${p2}] = ${l}`;
+        explains = ['任何大於 1 的整數都能唯一分解成質數連乘積，稱為標準分解式。', `比較 ${p1} 與 ${p2} 的標準分解式：最大公因數取共同質因數小次方得 ${g}；最小公倍數取全部質因數大次方得 ${l}。`, '切記：1 不是質數！若最大公因數為 1，代表兩數「互質」。'];
+      } else if (id === 104) {
+        const b = 5, c = p1 * p2 + b;
+        const leftText = step === 0 ? `${p1}x + ${b}` : step === 1 ? `${p1}x` : 'x';
+        const rightText = step === 0 ? `${c}` : step === 1 ? `${c - b}` : `${p2}`;
+        const opHint = step === 0 ? `原始平衡：${p1}x + ${b} = ${c}` : step === 1 ? `兩邊同減 ${b}：${p1}x = ${c - b}` : `兩邊同除以 ${p1}：x = ${p2}`;
+        svg = `${svgHead}
+          <text x="300" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#0e7490">${opHint}</text>
+          <polygon points="300,248 272,210 328,210" fill="#64748b"/>
+          <line x1="115" y1="196" x2="485" y2="196" stroke="#141f33" stroke-width="6" stroke-linecap="round"/>
+          <rect x="118" y="120" width="144" height="66" rx="12" fill="#eaeefc" stroke="#3b4cc0" stroke-width="2.5"/>
+          <text x="190" y="160" text-anchor="middle" font-size="22" font-weight="800" fill="#3b4cc0">${leftText}</text>
+          <rect x="338" y="120" width="144" height="66" rx="12" fill="#fef1e1" stroke="#c86b0d" stroke-width="2.5"/>
+          <text x="410" y="160" text-anchor="middle" font-size="22" font-weight="800" fill="#c86b0d">${rightText}</text>
+          <circle cx="300" cy="196" r="8" fill="#15803d"/>
+          <text x="300" y="164" text-anchor="middle" font-size="26" font-weight="800" fill="#15803d">=</text>
+        ${svgFoot}`;
+        formula = `${p1}x + ${b} = ${c}  ⇒  ${p1}x = ${c - b}  ⇒  x = ${p2}`;
+        explains = ['等量公理就像天平：左右兩盤同時加減乘除同一個非零數，等號依然成立。', `先兩邊同減 ${b} 消掉常數，再兩邊同除以 ${p1}，立刻解出 x = ${p2}！`, '去分母時記得「每一項（包含沒有分母的常數項）」都要乘以最小公倍數！'];
+      } else if (id === 105) {
+        const a = p1 === 0 ? -2 : p1;
+        const bound = +(p2 / a).toFixed(1);
+        const flipped = a < 0;
+        const sign = flipped ? '≥' : '≤';
+        const cx = Math.max(80, Math.min(520, 300 + bound * 32));
+        const rayEnd = flipped ? 550 : 50;
+        svg = `${svgHead}
+          <rect x="40" y="22" width="520" height="62" rx="12" fill="${flipped ? '#fdeceb' : '#e0f3f8'}" stroke="${flipped ? '#c73e3a' : '#0e7490'}" stroke-width="2"/>
+          <text x="300" y="48" text-anchor="middle" font-size="18" font-weight="800" fill="${flipped ? '#b91c1c' : '#0a5a70'}">${a}x ≤ ${p2}   ➔   兩邊同除以 (${a})   ➔   x ${sign} ${bound}</text>
+          <text x="300" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="${flipped ? '#c73e3a' : '#15803d'}">${flipped ? '⚠️ 注意！同除以負數，不等號立刻從 ≤ 反轉成 ≥！' : '✓ 同除以正數，不等號方向保持不變！'}</text>
+          <line x1="45" y1="185" x2="555" y2="185" stroke="#141f33" stroke-width="3"/>
+          <line x1="${cx}" y1="145" x2="${cx}" y2="185" stroke="#3b4cc0" stroke-width="3"/>
+          <line x1="${cx}" y1="145" x2="${rayEnd}" y2="145" stroke="#3b4cc0" stroke-width="6"/>
+          <circle cx="${cx}" cy="185" r="8" fill="#3b4cc0" stroke="#fff" stroke-width="2"/>
+          <text x="${cx}" y="216" text-anchor="middle" font-size="16" font-weight="800" fill="#3b4cc0">${bound}（實心＝含等號）</text>
+          <text x="300" y="252" text-anchor="middle" font-size="13.5" fill="#41516b">空心 ○：＞、＜（超過／未滿）｜ 實心 ●：≥、≤（至少／不超過）</text>
+        ${svgFoot}`;
+        formula = `${a}x ≤ ${p2}  ⇒  x ${sign} ${bound}`;
+        explains = ['不等式解是一段「範圍」，在數線上用空心（不含等號）或實心（含等號）圓點加箭頭表示。', `把滑桿拉到負數 a = ${a}，觀察不等號方向如何因為乘除負數而反轉成 ${sign}！`, '翻譯陷阱：「超過」是 >、「未滿」是 <、「至少／不小於」是 ≥、「不超過」是 ≤！'];
+      } else if (id === 106) {
+        const x0 = p2, y0 = 6 - p2;
+        const m = p1;
+        const c1 = x0 + y0;
+        const c2 = m * x0 + 2 * y0;
+        svg = `${svgHead}
+          <rect x="44" y="24" width="240" height="106" rx="12" fill="#eaeefc" stroke="#3b4cc0" stroke-width="2"/>
+          <text x="164" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#3b4cc0">聯立方程式</text>
+          <text x="164" y="84" text-anchor="middle" font-size="18" font-weight="800" fill="#141f33">① x + y = ${c1}</text>
+          <text x="164" y="114" text-anchor="middle" font-size="18" font-weight="800" fill="#141f33">② ${m}x + 2y = ${c2}</text>
+          <text x="300" y="84" text-anchor="middle" font-size="24" font-weight="800" fill="#c86b0d">➜</text>
+          <rect x="316" y="24" width="240" height="106" rx="12" fill="#fef1e1" stroke="#c86b0d" stroke-width="2"/>
+          <text x="436" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#c86b0d">加減消去 y（①×2 − ②）</text>
+          <text x="436" y="84" text-anchor="middle" font-size="16" font-weight="700" fill="#141f33">(2x + 2y) − (${m}x + 2y)</text>
+          <text x="436" y="114" text-anchor="middle" font-size="17" font-weight="800" fill="#b45309">= ${2 * c1} − ${c2} = ${2 * c1 - c2}</text>
+          <rect x="90" y="156" width="420" height="92" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+          <text x="300" y="192" text-anchor="middle" font-size="19" font-weight="800" fill="#15803d">${2 - m === 0 ? '兩式斜率相同（無唯一解）' : `解出唯一交點：x = ${x0} ， y = ${y0}`}</text>
+          <text x="300" y="226" text-anchor="middle" font-size="14" fill="#166534">驗算：① ${x0} + ${y0} = ${c1} ✓ ｜ ② ${m}(${x0}) + 2(${y0}) = ${c2} ✓</text>
+        ${svgFoot}`;
+        formula = 2 - m === 0 ? '①×2 與 ② 係數相同，請調整斜率觀察唯一解' : `聯立解：(x, y) = (${x0}, ${y0})`;
+        explains = ['聯立方程式有兩個未知數，核心策略是「消元」：把兩個未知數變成一個！', '先讓 y 的係數都對齊成 2，兩式相減直接消去 y，求出 x 後再代回 ① 求 y。', '把式子乘倍率時常數項也要同乘，相減時注意括號展開的負負得正！'];
+      } else if (id === 107) {
+        const cx = 300 + p1 * 34, cy = 145 - p2 * 22;
+        const quad = p1 > 0 && p2 > 0 ? '第一象限 (+, +)' : p1 < 0 && p2 > 0 ? '第二象限 (-, +)' : p1 < 0 && p2 < 0 ? '第三象限 (-, -)' : p1 > 0 && p2 < 0 ? '第四象限 (+, -)' : '落在坐標軸上（不屬任何象限！）';
+        svg = `${svgHead}
+          <rect x="300" y="20" width="210" height="125" fill="${p1 > 0 && p2 > 0 ? '#eaeefc' : '#f8fafc'}"/>
+          <rect x="90" y="20" width="210" height="125" fill="${p1 < 0 && p2 > 0 ? '#e0f3f8' : '#f8fafc'}"/>
+          <rect x="90" y="145" width="210" height="115" fill="${p1 < 0 && p2 < 0 ? '#fef1e1' : '#f8fafc'}"/>
+          <rect x="300" y="145" width="210" height="115" fill="${p1 > 0 && p2 < 0 ? '#dcfce7' : '#f8fafc'}"/>
+          <line x1="80" y1="145" x2="520" y2="145" stroke="#141f33" stroke-width="2.5"/>
+          <line x1="300" y1="18" x2="300" y2="262" stroke="#141f33" stroke-width="2.5"/>
+          <text x="510" y="138" font-size="14" font-weight="800" fill="#141f33">x</text>
+          <text x="310" y="30" font-size="14" font-weight="800" fill="#141f33">y</text>
+          <text x="455" y="44" font-size="13" font-weight="700" fill="#64748b">Ⅰ (+,+)</text>
+          <text x="110" y="44" font-size="13" font-weight="700" fill="#64748b">Ⅱ (-,+)</text>
+          <text x="110" y="246" font-size="13" font-weight="700" fill="#64748b">Ⅲ (-,-)</text>
+          <text x="455" y="246" font-size="13" font-weight="700" fill="#64748b">Ⅳ (+,-)</text>
+          <line x1="${cx}" y1="${cy}" x2="${cx}" y2="145" stroke="#c86b0d" stroke-width="2" stroke-dasharray="4 3"/>
+          <line x1="${cx}" y1="${cy}" x2="300" y2="${cy}" stroke="#0e7490" stroke-width="2" stroke-dasharray="4 3"/>
+          <circle cx="${cx}" cy="${cy}" r="8" fill="#3b4cc0"/>
+          <text x="${cx + (p1 >= 0 ? 12 : -12)}" y="${cy - 10}" text-anchor="${p1 >= 0 ? 'start' : 'end'}" font-size="15" font-weight="800" fill="#3b4cc0">P(${p1}, ${p2})</text>
+        ${svgFoot}`;
+        formula = `P(${p1}, ${p2}) → ${quad} ｜ 到 x 軸距離 = ${Math.abs(p2)}、到 y 軸距離 = ${Math.abs(p1)}`;
+        explains = ['坐標數對 (x, y) 永遠先看水平 x 再看垂直 y，四個象限由右上逆時針編號 Ⅰ→Ⅱ→Ⅲ→Ⅳ。', `點 P(${p1}, ${p2}) 位於「${quad}」，到 x 軸垂直距離＝|y|=${Math.abs(p2)}。`, '常見陷阱：只要 x=0 或 y=0，該點就落在坐標軸上，不屬於任何一個象限！'];
+      } else if (id === 108) {
+        const toX = (x) => 300 + x * 32, toY = (y) => 145 - y * 20;
+        const yL1 = p1 * -6 + p2, yR1 = p1 * 6 + p2;
+        // Second fixed line: y = -x + 3
+        const det = p1 + 1;
+        const ix = det !== 0 ? (3 - p2) / det : null;
+        const iy = det !== 0 ? -ix + 3 : null;
+        svg = `${svgHead}
+          <line x1="70" y1="145" x2="530" y2="145" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="300" y1="18" x2="300" y2="262" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="${toX(-6)}" y1="${toY(9)}" x2="${toX(6)}" y2="${toY(-3)}" stroke="#0e7490" stroke-width="3"/>
+          <line x1="${toX(-6)}" y1="${toY(yL1)}" x2="${toX(6)}" y2="${toY(yR1)}" stroke="#3b4cc0" stroke-width="3.2"/>
+          ${ix !== null ? `<circle cx="${toX(ix)}" cy="${toY(iy)}" r="8" fill="#c86b0d"/><text x="${toX(ix) + 12}" y="${toY(iy) - 8}" font-size="14" font-weight="800" fill="#c86b0d">交點 (${ix.toFixed(1)}, ${iy.toFixed(1)})</text>` : `<text x="300" y="42" text-anchor="middle" font-size="16" font-weight="800" fill="#c73e3a">${p2 === 3 ? '兩直線重合（無限多解！）' : '兩直線平行（無交點・無解！）'}</text>`}
+          <text x="90" y="34" font-size="14" font-weight="800" fill="#3b4cc0">L1: y = ${p1}x ${p2 >= 0 ? '+ ' + p2 : '- ' + Math.abs(p2)}</text>
+          <text x="90" y="56" font-size="14" font-weight="800" fill="#0e7490">L2: y = -x + 3</text>
+        ${svgFoot}`;
+        formula = ix !== null ? `L1 與 L2 交點 = (${ix.toFixed(1)}, ${iy.toFixed(1)}) ＝ 聯立方程式的解` : (p2 === 3 ? '兩線重合：無限多組解' : '兩線平行：無解');
+        explains = ['每條二元一次方程式對應一條直線，兩直線交點坐標就是聯立方程式的解！', '調整斜率 m 與截距 b：當 m = -1 時兩線平行（無解）或重合（無限多解）。', '記住特例：x = k 是鉛直線、y = k 是水平線，別把兩者畫反！'];
+      } else if (id === 109) {
+        const a = p2, b = 3, c = 4, d = 5;
+        const lcmY = (b * c) / gcd(b, c);
+        const m1 = lcmY / b, m2 = lcmY / c;
+        const rx = a * m1, ry = lcmY, rz = d * m2;
+        svg = `${svgHead}
+          <rect x="44" y="28" width="230" height="86" rx="12" fill="#e0f3f8" stroke="#0e7490" stroke-width="2"/>
+          <text x="159" y="58" text-anchor="middle" font-size="16" font-weight="800" fill="#0a5a70">x : y = ${a} : ${b}</text>
+          <text x="159" y="90" text-anchor="middle" font-size="15" fill="#1e293b">同乘 ${m1} → ${rx} : ${ry}</text>
+          <rect x="326" y="28" width="230" height="86" rx="12" fill="#eaeefc" stroke="#3b4cc0" stroke-width="2"/>
+          <text x="441" y="58" text-anchor="middle" font-size="16" font-weight="800" fill="#2d3b9e">y : z = ${c} : ${d}</text>
+          <text x="441" y="90" text-anchor="middle" font-size="15" fill="#1e293b">同乘 ${m2} → ${ry} : ${rz}</text>
+          <rect x="70" y="144" width="460" height="106" rx="14" fill="#fef1e1" stroke="#c86b0d" stroke-width="2.2"/>
+          <text x="300" y="176" text-anchor="middle" font-size="19" font-weight="800" fill="#b45309">合併連比 x : y : z = ${rx} : ${ry} : ${rz}</text>
+          <text x="300" y="208" text-anchor="middle" font-size="15" font-weight="700" fill="#15803d">設比例參數 r = ${p1} → 實際值 (${rx * p1}, ${ry * p1}, ${rz * p1})</text>
+          <text x="300" y="234" text-anchor="middle" font-size="13.5" fill="#41516b">內項積 = 外項積：a:b = c:d ⇔ ad = bc</text>
+        ${svgFoot}`;
+        formula = `連比 ${rx} : ${ry} : ${rz}（當倍率 r=${p1} 時，實際值 = ${rx * p1}, ${ry * p1}, ${rz * p1}）`;
+        explains = ['求連比先抓兩個比共同出現的主角 y，通分成最小公倍數就能把三個量接在一起！', `設 x=${rx}r、y=${ry}r、z=${rz}r，調整倍率 r=${p1}，看比值不變但實際量等倍放大。`, '最大陷阱：看到 x:y = 2:3 不可直接代 x=2, y=3 算 x+y 的實際值，要設 2r 與 3r！'];
+      } else if (id === 110) {
+        const k = p1, x = p2;
+        const yDir = k * x, yInv = +(12 * k / x).toFixed(1);
+        let curve = '';
+        for (let t = 0.7; t <= 5.5; t += 0.25) {
+          const px = 340 + t * 38, py = 225 - Math.min(180, (12 * k / t) * 5.2);
+          curve += (curve ? ' L ' : 'M ') + `${px.toFixed(1)} ${py.toFixed(1)}`;
+        }
+        svg = `${svgHead}
+          <rect x="24" y="22" width="264" height="236" rx="14" fill="#f0f9ff" stroke="#0e7490" stroke-width="2"/>
+          <text x="156" y="48" text-anchor="middle" font-size="16" font-weight="800" fill="#0e7490">正比：y = ${k}x（過原點直線）</text>
+          <line x1="56" y1="225" x2="265" y2="225" stroke="#64748b" stroke-width="2"/><line x1="66" y1="68" x2="66" y2="235" stroke="#64748b" stroke-width="2"/>
+          <line x1="66" y1="225" x2="245" y2="${Math.max(72, 225 - k * 24)}" stroke="#0e7490" stroke-width="3.2"/>
+          <circle cx="${66 + x * 32}" cy="${Math.max(72, 225 - yDir * 6)}" r="6" fill="#c86b0d"/>
+          <text x="156" y="248" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0a5a70">x=${x} → y=${yDir}（y/x 恆=${k}）</text>
+
+          <rect x="312" y="22" width="264" height="236" rx="14" fill="#eef2ff" stroke="#3b4cc0" stroke-width="2"/>
+          <text x="444" y="48" text-anchor="middle" font-size="16" font-weight="800" fill="#3b4cc0">反比：xy = ${12 * k}（雙曲線）</text>
+          <line x1="335" y1="225" x2="555" y2="225" stroke="#64748b" stroke-width="2"/><line x1="340" y1="68" x2="340" y2="235" stroke="#64748b" stroke-width="2"/>
+          <path d="${curve}" fill="none" stroke="#3b4cc0" stroke-width="3.2"/>
+          <circle cx="${340 + x * 38}" cy="${Math.max(72, 225 - Math.min(180, yInv * 5.2))}" r="6" fill="#c86b0d"/>
+          <text x="444" y="248" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2d3b9e">x=${x} → y=${yInv}（xy 恆=${12 * k}）</text>
+        ${svgFoot}`;
+        formula = `正比 y/x = ${k}（直線過原點） ｜ 反比 xy = ${12 * k}（乘積固定曲線）`;
+        explains = ['正比是商固定（y = kx），反比是積固定（xy = k），從圖形形狀就能秒分！', `當 x = ${x} 時，正比得到 y = ${yDir}，反比得到 y = ${yInv}。`, '經典考題陷阱：y = x + 5 雖同增減卻不過原點，不是正比！'];
+      } else if (id === 111) {
+        const hL = p1, hR = p2;
+        const drawStack = (ox, oy, h, fill) => {
+          let s = '';
+          for (let i = 0; i < h; i++) {
+            s += `<rect x="${ox}" y="${oy - (i + 1) * 32}" width="32" height="32" fill="${fill}" stroke="#141f33" stroke-width="2"/>`;
+          }
+          return s;
+        };
+        svg = `${svgHead}
+          <text x="145" y="38" text-anchor="middle" font-size="16" font-weight="800" fill="#3b4cc0">前視圖（看最高格）</text>
+          ${drawStack(108, 210, hL, '#93c5fd')}
+          ${drawStack(140, 210, hR, '#60a5fa')}
+          <text x="345" y="38" text-anchor="middle" font-size="16" font-weight="800" fill="#0e7490">上視圖（俯看底盤）</text>
+          <rect x="313" y="120" width="36" height="36" fill="#a5f3fc" stroke="#0e7490" stroke-width="2"/><text x="331" y="143" text-anchor="middle" font-size="14" font-weight="800">${hL}</text>
+          <rect x="349" y="120" width="36" height="36" fill="#67e8f9" stroke="#0e7490" stroke-width="2"/><text x="367" y="143" text-anchor="middle" font-size="14" font-weight="800">${hR}</text>
+          <text x="505" y="38" text-anchor="middle" font-size="16" font-weight="800" fill="#c86b0d">右視圖（看側面高度）</text>
+          ${drawStack(489, 210, Math.max(hL, hR), '#fde68a')}
+          <text x="300" y="252" text-anchor="middle" font-size="14.5" font-weight="700" fill="#15803d">總積木數 = ${hL} + ${hR} = ${hL + hR} 塊（右視圖只看該排最高值 ${Math.max(hL, hR)} 層！）</text>
+        ${svgFoot}`;
+        formula = `前視圖 (${hL}, ${hR}) ｜ 右視圖最高 = ${Math.max(hL, hR)} 層 ｜ 總共 ${hL + hR} 塊`;
+        explains = ['三視圖就像用正前、正上、正右三台平行攝影機拍出的平面輪廓。', `左柱高 ${hL}、右柱高 ${hR} 時，右視圖看到的是較高那柱的輪廓（${Math.max(hL, hR)} 層）。`, '對稱軸必垂直平分對應點連線；記得一般平行四邊形不是線對稱圖形！'];
+      } else if (id === 112) {
+        const a = p1, b = p2, tot = a + b;
+        const sc = 190 / tot, wa = a * sc, wb = b * sc, ox = 76, oy = 46;
+        svg = `${svgHead}
+          <rect x="${ox}" y="${oy}" width="${wa}" height="${wa}" fill="#bfdbfe" stroke="#2563eb" stroke-width="2.2"/>
+          <text x="${ox + wa / 2}" y="${oy + wa / 2 + 6}" text-anchor="middle" font-size="17" font-weight="800" fill="#1e3a8a">a² = ${a * a}</text>
+          <rect x="${ox + wa}" y="${oy}" width="${wb}" height="${wa}" fill="#fde68a" stroke="#d97706" stroke-width="2.2"/>
+          <text x="${ox + wa + wb / 2}" y="${oy + wa / 2 + 5}" text-anchor="middle" font-size="14" font-weight="800" fill="#92400e">ab=${a * b}</text>
+          <rect x="${ox}" y="${oy + wa}" width="${wa}" height="${wb}" fill="#fde68a" stroke="#d97706" stroke-width="2.2"/>
+          <text x="${ox + wa / 2}" y="${oy + wa + wb / 2 + 5}" text-anchor="middle" font-size="14" font-weight="800" fill="#92400e">ab=${a * b}</text>
+          <rect x="${ox + wa}" y="${oy + wa}" width="${wb}" height="${wb}" fill="#bbf7d0" stroke="#15803d" stroke-width="2.2"/>
+          <text x="${ox + wa + wb / 2}" y="${oy + wa + wb / 2 + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="#166534">b²=${b * b}</text>
+          <text x="${ox + wa / 2}" y="${oy - 10}" text-anchor="middle" font-size="14" font-weight="800" fill="#2563eb">a=${a}</text>
+          <text x="${ox + wa + wb / 2}" y="${oy - 10}" text-anchor="middle" font-size="14" font-weight="800" fill="#15803d">b=${b}</text>
+          <rect x="310" y="48" width="262" height="186" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="441" y="84" text-anchor="middle" font-size="18" font-weight="800" fill="#141f33">(${a} + ${b})² = ${tot * tot}</text>
+          <text x="441" y="122" text-anchor="middle" font-size="15" font-weight="700" fill="#2563eb">a² = ${a * a}</text>
+          <text x="441" y="152" text-anchor="middle" font-size="16" font-weight="800" fill="#c86b0d">+ 2ab = 2×${a}×${b} = ${2 * a * b}（別漏！）</text>
+          <text x="441" y="182" text-anchor="middle" font-size="15" font-weight="700" fill="#15803d">+ b² = ${b * b}</text>
+          <text x="441" y="216" text-anchor="middle" font-size="15" font-weight="800" fill="#141f33">四塊總和 = ${a * a + 2 * a * b + b * b} ✓</text>
+        ${svgFoot}`;
+        formula = `(${a} + ${b})² = ${a}² + 2(${a})(${b}) + ${b}² = ${a * a} + ${2 * a * b} + ${b * b} = ${tot * tot}`;
+        explains = ['把邊長 (a+b) 的大正方形切開，正好由 4 塊拼成：a²、b² 與兩塊 ab！', `調動 a=${a}、b=${b}，四塊總和永遠等於 (${tot})² = ${tot * tot}。`, '切記：(a+b)² 絕對不等於 a²+b²，少了黃色的 2ab 就少了整整 ' + (2 * a * b) + '！'];
+      } else if (id === 113) {
+        svg = `${svgHead}
+          <text x="300" y="38" text-anchor="middle" font-size="18" font-weight="800" fill="#3b4cc0">多項式降冪對齊與「缺項補 0」檢核表</text>
+          <rect x="44" y="64" width="120" height="46" fill="#eaeefc" stroke="#3b4cc0"/><text x="104" y="93" text-anchor="middle" font-size="16" font-weight="800" fill="#3b4cc0">x³ 項</text>
+          <rect x="164" y="64" width="120" height="46" fill="#fef1e1" stroke="#c86b0d"/><text x="224" y="93" text-anchor="middle" font-size="16" font-weight="800" fill="#c86b0d">x² 項</text>
+          <rect x="284" y="64" width="120" height="46" fill="#e0f3f8" stroke="#0e7490"/><text x="344" y="93" text-anchor="middle" font-size="16" font-weight="800" fill="#0e7490">x¹ 項（缺項！）</text>
+          <rect x="404" y="64" width="150" height="46" fill="#dcfce7" stroke="#15803d"/><text x="479" y="93" text-anchor="middle" font-size="16" font-weight="800" fill="#15803d">常數項 x⁰</text>
+          <rect x="44" y="110" width="120" height="62" fill="#fff" stroke="#cbd5e1"/><text x="104" y="148" text-anchor="middle" font-size="20" font-weight="800">1x³</text>
+          <rect x="164" y="110" width="120" height="62" fill="#fff" stroke="#cbd5e1"/><text x="224" y="148" text-anchor="middle" font-size="20" font-weight="800">${p1}x²</text>
+          <rect x="284" y="110" width="120" height="62" fill="#fdeceb" stroke="#c73e3a" stroke-width="2.5"/><text x="344" y="148" text-anchor="middle" font-size="20" font-weight="800" fill="#c73e3a">+ 0x</text>
+          <rect x="404" y="110" width="150" height="62" fill="#fff" stroke="#cbd5e1"/><text x="479" y="148" text-anchor="middle" font-size="20" font-weight="800">${p2 >= 0 ? '+ ' + p2 : p2}</text>
+          <text x="300" y="216" text-anchor="middle" font-size="15.5" font-weight="700" fill="#141f33">分離係數寫法：[ 1 ,  ${p1} ,  0 ,  ${p2} ]（次方從高到低不跳格！）</text>
+          <text x="300" y="246" text-anchor="middle" font-size="14" fill="#c73e3a">⚠️ 若 x 出現在分母（1/x）、絕對值 |x| 或根號 √x 中，就不是多項式！</text>
+        ${svgFoot}`;
+        formula = `x³ + ${p1}x² + 0x ${p2 >= 0 ? '+ ' + p2 : '- ' + Math.abs(p2)}（三次多項式，最高次 3）`;
+        explains = ['多項式是由數與文字符號 x 的非負整數次方組合而成，加減法只合併「同類項」。', '進行直式加減或長除法前，務必按降冪排好，遇到沒出現的次方一定要補 0x！', '常考判斷題：1/x、|x|、√x 都不是 x 的多項式！'];
+      } else if (id === 114) {
+        const S = p1, r = Math.sqrt(S), lo = Math.floor(r * 10) / 10, hi = +(lo + 0.1).toFixed(1);
+        const sidePx = Math.min(145, 28 * r);
+        svg = `${svgHead}
+          <rect x="64" y="${150 - sidePx / 2}" width="${sidePx}" height="${sidePx}" fill="#e0f3f8" stroke="#0e7490" stroke-width="3"/>
+          <text x="${64 + sidePx / 2}" y="156" text-anchor="middle" font-size="18" font-weight="800" fill="#0a5a70">面積 = ${S}</text>
+          <text x="${64 + sidePx / 2}" y="${150 - sidePx / 2 - 10}" text-anchor="middle" font-size="15" font-weight="800" fill="#3b4cc0">邊長 = √${S} ≈ ${r.toFixed(3)}</text>
+          <rect x="268" y="34" width="300" height="96" rx="12" fill="#eaeefc" stroke="#3b4cc0" stroke-width="2"/>
+          <text x="418" y="66" text-anchor="middle" font-size="16" font-weight="800" fill="#2d3b9e">十分逼近夾擠</text>
+          <text x="418" y="94" text-anchor="middle" font-size="15" font-weight="700" fill="#141f33">${lo}² = ${(lo * lo).toFixed(2)}  ≤  ${S}  ≤  ${hi}² = ${(hi * hi).toFixed(2)}</text>
+          <text x="418" y="118" text-anchor="middle" font-size="14" fill="#15803d">⇒ ${lo} ≤ √${S} ≤ ${hi}</text>
+          <rect x="268" y="148" width="300" height="98" rx="12" fill="#fef1e1" stroke="#c86b0d" stroke-width="2"/>
+          <text x="418" y="178" text-anchor="middle" font-size="15.5" font-weight="800" fill="#b45309">區分兩個問法！</text>
+          <text x="418" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#141f33">「${S} 的平方根」＝ ±√${S}（正負兩個）</text>
+          <text x="418" y="232" text-anchor="middle" font-size="15" font-weight="700" fill="#0e7490">「√${S}」＝ +${r.toFixed(2)}（只取正值！）</text>
+        ${svgFoot}`;
+        formula = `面積 ${S} 的正方形邊長 = √${S} ≈ ${r.toFixed(3)}（${S} 的平方根為 ±√${S}）`;
+        explains = ['正方形面積為 S 時，正邊長就是 √S；任何正數都有一正一負兩個平方根 ±√S。', `利用夾擠：${lo}²=${(lo * lo).toFixed(2)} 與 ${hi}²=${(hi * hi).toFixed(2)} 把 ${S} 夾在中間，立刻估出 √${S}！`, '必考陷阱：√9 = 3（絕不是 ±3），且 √(a+b) 絕不等於 √a + √b！'];
+      } else if (id === 115) {
+        const a = p1, b = p2, c = Math.sqrt(a * a + b * b);
+        const sc = 13;
+        const Cx = 225, Cy = 200;
+        const Ax = Cx, Ay = Cy - a * sc;
+        const Bx = Cx + b * sc, By = Cy;
+        svg = `${svgHead}
+          <rect x="${Cx - a * sc}" y="${Ay}" width="${a * sc}" height="${a * sc}" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+          <text x="${Cx - a * sc / 2}" y="${Ay + a * sc / 2 + 5}" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a8a">a²=${a * a}</text>
+          <rect x="${Cx}" y="${Cy}" width="${b * sc}" height="${Math.min(72, b * sc * 0.55)}" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
+          <text x="${Cx + b * sc / 2}" y="${Cy + Math.min(36, b * sc * 0.28) + 5}" text-anchor="middle" font-size="14" font-weight="800" fill="#166534">b²=${b * b}</text>
+          <polygon points="${Ax},${Ay} ${Cx},${Cy} ${Bx},${By}" fill="#fef1e1" stroke="#141f33" stroke-width="3"/>
+          <rect x="${Cx}" y="${Cy - 14}" width="14" height="14" fill="none" stroke="#141f33" stroke-width="2"/>
+          <line x1="${Ax}" y1="${Ay}" x2="${Bx}" y2="${By}" stroke="#c86b0d" stroke-width="4"/>
+          <text x="${(Ax + Bx) / 2 + 18}" y="${(Ay + By) / 2 - 12}" font-size="17" font-weight="800" fill="#c86b0d">斜邊 c = ${Number.isInteger(c) ? c : '√' + (a * a + b * b) + ' ≈ ' + c.toFixed(2)}</text>
+          <rect x="380" y="28" width="196" height="92" rx="12" fill="#eaeefc" stroke="#3b4cc0" stroke-width="2"/>
+          <text x="478" y="58" text-anchor="middle" font-size="15" font-weight="800" fill="#3b4cc0">畢氏定理驗證</text>
+          <text x="478" y="84" text-anchor="middle" font-size="15" font-weight="700" fill="#141f33">${a}² + ${b}² = ${a * a + b * b}</text>
+          <text x="478" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">c² = ${a * a + b * b} ✓</text>
+        ${svgFoot}`;
+        formula = `a² + b² = c²  ⇒  ${a}² + ${b}² = ${a * a + b * b}  ⇒  斜邊 c = ${Number.isInteger(c) ? c : '√' + (a * a + b * b)}`;
+        explains = ['在直角三角形中，對著 90° 的最長邊叫「斜邊 c」，另外兩條夾直角的叫「股 a、b」。', `調整兩股 a=${a}、b=${b}，兩股正方形面積相加永遠等於斜邊正方形面積 ${a * a + b * b}！`, '切記先找 90° 確認誰是斜邊！如果題目給斜邊和一股，求另一股必須用減法 √(c² - a²)。'];
+      } else if (id === 116) {
+        const p = p1, q = p2, sum = p + q, prod = p * q;
+        const fTerm = (v) => v === 0 ? '' : v > 0 ? `+ ${v}` : `- ${Math.abs(v)}`;
+        svg = `${svgHead}
+          <text x="300" y="38" text-anchor="middle" font-size="20" font-weight="800" fill="#141f33">x² ${sum === 0 ? '' : (sum > 0 ? '+ ' + sum + 'x' : '- ' + Math.abs(sum) + 'x')} ${fTerm(prod)}</text>
+          <rect x="92" y="66" width="84" height="44" rx="10" fill="#eaeefc" stroke="#3b4cc0" stroke-width="2"/><text x="134" y="95" text-anchor="middle" font-size="20" font-weight="800" fill="#3b4cc0">x</text>
+          <rect x="92" y="152" width="84" height="44" rx="10" fill="#eaeefc" stroke="#3b4cc0" stroke-width="2"/><text x="134" y="181" text-anchor="middle" font-size="20" font-weight="800" fill="#3b4cc0">x</text>
+          <rect x="276" y="66" width="88" height="44" rx="10" fill="#fef1e1" stroke="#c86b0d" stroke-width="2"/><text x="320" y="95" text-anchor="middle" font-size="20" font-weight="800" fill="#c86b0d">${p >= 0 ? '+' + p : p}</text>
+          <rect x="276" y="152" width="88" height="44" rx="10" fill="#fef1e1" stroke="#c86b0d" stroke-width="2"/><text x="320" y="181" text-anchor="middle" font-size="20" font-weight="800" fill="#c86b0d">${q >= 0 ? '+' + q : q}</text>
+          <line x1="176" y1="88" x2="276" y2="174" stroke="#0e7490" stroke-width="3"/>
+          <line x1="176" y1="174" x2="276" y2="88" stroke="#0e7490" stroke-width="3"/>
+          <rect x="394" y="68" width="174" height="128" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+          <text x="481" y="98" text-anchor="middle" font-size="14.5" font-weight="800" fill="#15803d">交叉相乘驗證</text>
+          <text x="481" y="124" text-anchor="middle" font-size="14" fill="#141f33">尾項乘積 = (${p})(${q}) = ${prod}</text>
+          <text x="481" y="150" text-anchor="middle" font-size="14" fill="#141f33">交叉相加 = (${p})x + (${q})x</text>
+          <text x="481" y="178" text-anchor="middle" font-size="16" font-weight="800" fill="#15803d">= ${sum}x ✓</text>
+          <text x="300" y="246" text-anchor="middle" font-size="19" font-weight="800" fill="#3b4cc0">橫著寫回括號：(x ${fTerm(p)})(x ${fTerm(q)})</text>
+        ${svgFoot}`;
+        formula = `x² ${sum >= 0 ? '+' : '-'} ${Math.abs(sum)}x ${prod >= 0 ? '+' : '-'} ${Math.abs(prod)} = (x ${fTerm(p)})(x ${fTerm(q)})`;
+        explains = ['十字交乘法口訣：「拆頭、拆尾、交叉乘相加湊中間，最後橫著寫成括號」！', `目前拆成 ${p} 與 ${q}，相乘得 ${prod}、相加得 ${sum}，完美配對！`, '注意：因式分解必須留成括號連乘形式，千萬不要手癢又把它展開回去！'];
+      } else if (id === 117) {
+        const b = p1, c = p2, D = b * b - 4 * c;
+        const h = -b / 2, k = c - (b * b) / 4;
+        const toX = (x) => 300 + x * 34, toY = (y) => 165 - y * 14;
+        let path = '';
+        for (let x = -5.5; x <= 5.5; x += 0.2) {
+          const y = x * x + b * x + c;
+          if (y < -8 || y > 12) continue;
+          path += (path ? ' L ' : 'M ') + `${toX(x).toFixed(1)} ${toY(y).toFixed(1)}`;
+        }
+        const status = D > 0 ? `D = ${D} > 0：兩相異實根（交 x 軸 2 點）` : D === 0 ? 'D = 0：重根（剛好相切 1 點）' : `D = ${D} < 0：無實數解（浮空無交點）`;
+        const col = D > 0 ? '#15803d' : D === 0 ? '#c86b0d' : '#c73e3a';
+        let rootsSvg = '';
+        if (D >= 0) {
+          const r1 = (-b - Math.sqrt(D)) / 2, r2 = (-b + Math.sqrt(D)) / 2;
+          rootsSvg += `<circle cx="${toX(r1)}" cy="${toY(0)}" r="7" fill="${col}"/>`;
+          if (D > 0) rootsSvg += `<circle cx="${toX(r2)}" cy="${toY(0)}" r="7" fill="${col}"/>`;
+        }
+        svg = `${svgHead}
+          <line x1="60" y1="${toY(0)}" x2="540" y2="${toY(0)}" stroke="#141f33" stroke-width="2.5"/>
+          <line x1="300" y1="24" x2="300" y2="255" stroke="#94a3b8" stroke-width="1.8"/>
+          <path d="${path}" fill="none" stroke="#3b4cc0" stroke-width="3.2"/>
+          ${rootsSvg}
+          <rect x="44" y="14" width="512" height="36" rx="10" fill="${D > 0 ? '#dcfce7' : D === 0 ? '#fef1e1' : '#fdeceb'}" stroke="${col}"/>
+          <text x="300" y="38" text-anchor="middle" font-size="15.5" font-weight="800" fill="${col}">x² ${b >= 0 ? '+ ' + b : '- ' + Math.abs(b)}x ${c >= 0 ? '+ ' + c : '- ' + Math.abs(c)} = 0 ｜ ${status}</text>
+        ${svgFoot}`;
+        formula = `判別式 D = b² - 4ac = (${b})² - 4(1)(${c}) = ${D} → ${D > 0 ? '兩相異實根' : D === 0 ? '重根' : '無實數解'}`;
+        explains = ['配方法推導出的公式解中，根號裡面的 D = b² - 4ac 稱為判別式，決定解的個數！', `調整 b=${b}、c=${c}，觀察拋物線上下移動與 x 軸交點數（2 點、1 點、0 點）。`, '解方程式切記：不可兩邊同除以未知數 x，否則會把 x = 0 這個解弄丟！'];
+      } else if (id === 118) {
+        const a1 = p1, d = p2, n = 5, an = a1 + (n - 1) * d, Sn = (n * (a1 + an)) / 2;
+        let bars = '';
+        const sc = 135 / (a1 + an);
+        for (let i = 0; i < n; i++) {
+          const val = a1 + i * d, val2 = an - i * d;
+          const x = 110 + i * 76;
+          const h1 = val * sc, h2 = val2 * sc;
+          bars += `<rect x="${x}" y="${210 - h1}" width="54" height="${h1}" fill="#93c5fd" stroke="#2563eb" stroke-width="2"/>`;
+          bars += `<text x="${x + 27}" y="${210 - h1 / 2 + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">${val}</text>`;
+          if (step >= 1) {
+            bars += `<rect x="${x}" y="${210 - h1 - h2}" width="54" height="${h2}" fill="#fde68a" stroke="#d97706" stroke-width="2" opacity="0.88"/>`;
+            bars += `<text x="${x + 27}" y="${210 - h1 - h2 / 2 + 5}" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e">${val2}</text>`;
+          }
+        }
+        svg = `${svgHead}
+          <text x="300" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="#3b4cc0">${step >= 1 ? `倒扣一份拼成大長方形！每行都等於 a₁+a₅ = ${a1 + an}` : `等差數列前 5 項：首項 ${a1}、公差 ${d}、末項 ${an}`}</text>
+          ${bars}
+          <text x="300" y="246" text-anchor="middle" font-size="16" font-weight="800" fill="#15803d">S₅ = 5 × (${a1} + ${an}) ÷ 2 = ${Sn}（梯形面積原理！）</text>
+        ${svgFoot}`;
+        formula = `a₅ = ${a1} + 4×${d} = ${an} ｜ 級數和 S₅ = 5×(${a1}+${an})/2 = ${Sn}`;
+        explains = ['等差數列每走一步固定加公差 d，因此第 n 項 aₙ = a₁ + (n - 1)d。', '點「② 動態推導」看把數列倒過來疊上去，每行高都等於 (首項+末項)，再除以 2 就是總和！', '最常見粗心：第 n 項與第 1 項中間只有 (n - 1) 個公差，不是 n 個！'];
+      } else if (id === 119) {
+        const a1 = p1, r = p2 === 0 ? 2 : p2;
+        const vals = [0, 1, 2, 3, 4].map((i) => a1 * Math.pow(r, i));
+        const maxAbs = Math.max(...vals.map(Math.abs), 1);
+        let bars = '';
+        vals.forEach((v, i) => {
+          const x = 86 + i * 94, h = (Math.abs(v) / maxAbs) * 90;
+          const y = v >= 0 ? 155 - h : 155;
+          bars += `<rect x="${x}" y="${y}" width="56" height="${Math.max(8, h)}" rx="5" fill="${v >= 0 ? '#3b4cc0' : '#c73e3a'}"/>`;
+          bars += `<text x="${x + 28}" y="${v >= 0 ? y - 7 : y + h + 16}" text-anchor="middle" font-size="13.5" font-weight="800" fill="${v >= 0 ? '#2d3b9e' : '#b91c1c'}">${v}</text>`;
+          bars += `<text x="${x + 28}" y="256" text-anchor="middle" font-size="12.5" fill="#475569">a${i + 1}</text>`;
+        });
+        svg = `${svgHead}
+          <text x="300" y="30" text-anchor="middle" font-size="16" font-weight="800" fill="#0e7490">等比數列：首項 a₁=${a1}、公比 r=${r}（${r < 0 ? '負公比會正負交錯！' : '每項固定乘以 ' + r}）</text>
+          <line x1="56" y1="155" x2="544" y2="155" stroke="#64748b" stroke-width="2"/>
+          ${bars}
+        ${svgFoot}`;
+        formula = `aₙ = ${a1} × (${r})^(n-1) → ${vals.join(', ')}`;
+        explains = ['等比數列相鄰兩項相除的比值固定為公比 r（r ≠ 0）。', '試著把公比 r 調成負數（如 -2），觀察柱狀圖立刻呈現一正一負交錯跳動！', '求兩同號數 a, c 的等比中項時，b² = ac 會有 ±√(ac) 正負兩個答案！'];
+      } else if (id === 120) {
+        const a = p1, b = p2;
+        const toX = (x) => 390 + x * 24, toY = (y) => 150 - y * 16;
+        svg = `${svgHead}
+          <rect x="28" y="64" width="186" height="142" rx="14" fill="#eaeefc" stroke="#3b4cc0" stroke-width="2.2"/>
+          <text x="121" y="96" text-anchor="middle" font-size="16" font-weight="800" fill="#3b4cc0">函數機器 f(x)</text>
+          <text x="121" y="130" text-anchor="middle" font-size="18" font-weight="800" fill="#141f33">f(x) = ${a === 0 ? b : `${a}x ${b >= 0 ? '+ ' + b : '- ' + Math.abs(b)}`}</text>
+          <text x="121" y="162" text-anchor="middle" font-size="14" font-weight="700" fill="#0e7490">${a === 0 ? '常數函數（多對一 ✓）' : '一次函數（一對一 ✓）'}</text>
+          <text x="121" y="190" text-anchor="middle" font-size="13.5" fill="#15803d">輸入 x=2 → 唯一輸出 ${a * 2 + b}</text>
+          <line x1="255" y1="150" x2="550" y2="150" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="390" y1="30" x2="390" y2="255" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="${toX(-5)}" y1="${toY(a * -5 + b)}" x2="${toX(5)}" y2="${toY(a * 5 + b)}" stroke="#3b4cc0" stroke-width="3.2"/>
+          <line x1="${toX(2)}" y1="35" x2="${toX(2)}" y2="245" stroke="#c86b0d" stroke-width="2" stroke-dasharray="5 4"/>
+          <circle cx="${toX(2)}" cy="${toY(a * 2 + b)}" r="7" fill="#c86b0d"/>
+          <text x="470" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#c86b0d">鉛垂線只交 1 點＝函數 ✓</text>
+        ${svgFoot}`;
+        formula = `f(x) = ${a === 0 ? b + '（常數函數・水平線）' : `${a}x ${b >= 0 ? '+ ' + b : '- ' + Math.abs(b)}（一次函數）`}`;
+        explains = ['函數要求「每個輸入 x 只能唯一對應 1 個輸出 y」，可一對一、可多對一，絕不可一對多！', '把斜率調成 a = 0 變成水平線（常數函數），橘色鉛垂線依然只交 1 點，仍是合法函數。', '判斷圖形是不是函數的最快法：畫一條鉛垂線掃過去，只要交到 2 個以上點就不是函數！'];
+      } else if (id === 121) {
+        const ang = (p1 * Math.PI) / 180;
+        const Ax = 110, Ay = 215, L = 195, r = 130;
+        const Cx = Ax + L * Math.cos(ang), Cy = Ay - L * Math.sin(ang);
+        const dx = Math.sqrt(Math.max(100, r * r - (Ay - Cy) * (Ay - Cy)));
+        const Bx1 = Cx + dx, Bx2 = Cx - dx;
+        const activeB = p2 === 0 ? Bx1 : Bx2;
+        svg = `${svgHead}
+          <text x="300" y="34" text-anchor="middle" font-size="16.5" font-weight="800" fill="#c73e3a">為何 SSA 不能判定全等？同半徑 r 擺動交底邊「兩點」！</text>
+          <line x1="80" y1="${Ay}" x2="540" y2="${Ay}" stroke="#94a3b8" stroke-width="2"/>
+          <circle cx="${Cx}" cy="${Cy}" r="${r}" fill="none" stroke="#c86b0d" stroke-width="1.8" stroke-dasharray="5 4"/>
+          <polygon points="${Ax},${Ay} ${Cx},${Cy} ${activeB},${Ay}" fill="#eaeefc" stroke="#3b4cc0" stroke-width="3"/>
+          <line x1="${Cx}" y1="${Cy}" x2="${Bx1}" y2="${Ay}" stroke="#c86b0d" stroke-width="2.5" stroke-dasharray="${p2 === 0 ? 'none' : '5 3'}"/>
+          <line x1="${Cx}" y1="${Cy}" x2="${Bx2}" y2="${Ay}" stroke="#c73e3a" stroke-width="2.5" stroke-dasharray="${p2 === 1 ? 'none' : '5 3'}"/>
+          <circle cx="${Bx1}" cy="${Ay}" r="6" fill="#c86b0d"/><text x="${Bx1}" y="${Ay + 22}" text-anchor="middle" font-size="14" font-weight="800" fill="#c86b0d">B₁(銳角)</text>
+          <circle cx="${Bx2}" cy="${Ay}" r="6" fill="#c73e3a"/><text x="${Bx2}" y="${Ay + 22}" text-anchor="middle" font-size="14" font-weight="800" fill="#c73e3a">B₂(鈍角)</text>
+          <text x="${Ax - 14}" y="${Ay + 6}" font-size="15" font-weight="800">A (${p1}°)</text>
+          <text x="${Cx}" y="${Cy - 10}" text-anchor="middle" font-size="15" font-weight="800" fill="#3b4cc0">C</text>
+        ${svgFoot}`;
+        formula = `∠A=${p1}°、AC 固定、BC=r 固定 → 卻可畫出 △AB₁C 與 △AB₂C 兩個不全等三角形！`;
+        explains = ['三角形全等五大黃金判定：SSS、SAS（夾角）、ASA、AAS、RHS（直角斜邊一股）。', '切換滑桿 0/1：同樣的 ∠A、邊 AC、邊 BC，擺動半徑卻畫出銳角與鈍角兩個完全不同的三角形！', '記死：SSA 與 AAA 都不能證明全等！另外外角等於兩個不相鄰內角的和。'];
+      } else if (id === 122) {
+        const th = p1, sup = 180 - th;
+        const rad = (th * Math.PI) / 180;
+        const dx = 120 / Math.tan(rad);
+        const x1 = 300 + dx * 0.5, x2 = 300 - dx * 0.5;
+        const modeTxt = ['同位角相等', '內錯角相等', '同側內角互補（和 180°）'][p2] || '同位角相等';
+        svg = `${svgHead}
+          <line x1="60" y1="88" x2="540" y2="88" stroke="#141f33" stroke-width="3.5"/>
+          <line x1="60" y1="196" x2="540" y2="196" stroke="#141f33" stroke-width="3.5"/>
+          <line x1="${x1 + dx * 0.4}" y1="30" x2="${x2 - dx * 0.4}" y2="255" stroke="#3b4cc0" stroke-width="3"/>
+          <text x="82" y="80" font-size="15" font-weight="800">L₁ // L₂</text>
+          <circle cx="${x1 + 26}" cy="108" r="18" fill="#eaeefc" stroke="#3b4cc0" stroke-width="2"/><text x="${x1 + 26}" y="113" text-anchor="middle" font-size="13" font-weight="800" fill="#3b4cc0">${th}°</text>
+          <circle cx="${x2 + 26}" cy="176" r="18" fill="${p2 === 2 ? '#fdeceb' : '#f1f5f9'}" stroke="${p2 === 2 ? '#c73e3a' : '#94a3b8'}" stroke-width="2"/><text x="${x2 + 26}" y="181" text-anchor="middle" font-size="13" font-weight="800" fill="${p2 === 2 ? '#c73e3a' : '#475569'}">${sup}°</text>
+          <circle cx="${x2 - 26}" cy="176" r="18" fill="${p2 === 1 ? '#dcfce7' : '#f1f5f9'}" stroke="${p2 === 1 ? '#15803d' : '#94a3b8'}" stroke-width="2"/><text x="${x2 - 26}" y="181" text-anchor="middle" font-size="13" font-weight="800" fill="${p2 === 1 ? '#15803d' : '#475569'}">${th}°</text>
+          <circle cx="${x2 + 26}" cy="216" r="18" fill="${p2 === 0 ? '#fef1e1' : '#f1f5f9'}" stroke="${p2 === 0 ? '#c86b0d' : '#94a3b8'}" stroke-width="2"/><text x="${x2 + 26}" y="221" text-anchor="middle" font-size="13" font-weight="800" fill="${p2 === 0 ? '#c86b0d' : '#475569'}">${th}°</text>
+          <text x="300" y="264" text-anchor="middle" font-size="15.5" font-weight="800" fill="#0e7490">目前高亮：${modeTxt}（${th}° 與 ${p2 === 2 ? sup + '°' : th + '°'}）</text>
+        ${svgFoot}`;
+        formula = `θ = ${th}° ｜ 同位角 = ${th}° ｜ 內錯角 = ${th}° ｜ 同側內角 = ${sup}°`;
+        explains = ['兩平行線被一直線所截，會形成 8 個角，只需知道 1 個角就能推出全部 8 個角！', `切換高亮模式：同位角（F 字）與內錯角（Z 字）相等，同側內角（C 字）相加為 ${th}° + ${sup}° = 180°！`, '遇到折線閃電角題型，口訣是「逢轉折點就加畫一條平行輔助線」！'];
+      } else if (id === 123) {
+        const idx = Math.max(0, Math.min(5, Math.round(p1)));
+        const pts = [
+          '150,70 320,70 270,210 100,210',
+          '120,75 300,75 300,205 120,205',
+          '210,55 305,140 210,225 115,140',
+          '145,70 275,70 275,200 145,200',
+          '210,52 290,120 210,230 130,120',
+          '155,75 265,75 310,205 110,205',
+        ][idx];
+        const props = [
+          ['互相平分：✓', '等長：✗', '互相垂直：✗'],
+          ['互相平分：✓', '等長：✓', '互相垂直：✗'],
+          ['互相平分：✓', '等長：✗', '互相垂直：✓'],
+          ['互相平分：✓', '等長：✓', '互相垂直：✓'],
+          ['互相平分：僅一條平分另一條', '等長：✗', '互相垂直：✓'],
+          ['互相平分：✗', '等長：✓', '互相垂直：✗'],
+        ][idx];
+        const pairs = pts.split(' ').map((s) => s.split(',').map(Number));
+        svg = `${svgHead}
+          <polygon points="${pts}" fill="#eaeefc" stroke="#3b4cc0" stroke-width="3"/>
+          <line x1="${pairs[0][0]}" y1="${pairs[0][1]}" x2="${pairs[2][0]}" y2="${pairs[2][1]}" stroke="#c86b0d" stroke-width="2.5" stroke-dasharray="5 3"/>
+          <line x1="${pairs[1][0]}" y1="${pairs[1][1]}" x2="${pairs[3][0]}" y2="${pairs[3][1]}" stroke="#0e7490" stroke-width="2.5" stroke-dasharray="5 3"/>
+          <rect x="352" y="54" width="222" height="172" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="463" y="88" text-anchor="middle" font-size="18" font-weight="800" fill="#3b4cc0">${QUAD_NAMES[idx]}</text>
+          <text x="463" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="#141f33">${props[0]}</text>
+          <text x="463" y="160" text-anchor="middle" font-size="15" font-weight="700" fill="#141f33">${props[1]}</text>
+          <text x="463" y="194" text-anchor="middle" font-size="15" font-weight="700" fill="#141f33">${props[2]}</text>
+        ${svgFoot}`;
+        formula = `${QUAD_NAMES[idx]} 對角線性質：${props.join(' ｜ ')}`;
+        explains = ['用對角線三問「平分？等長？垂直？」就能秒分所有國中特殊四邊形！', '正方形同時擁有矩形（等長）與菱形（垂直）與平行四邊形（平分）全部性質。', '會考常考陷阱：等腰梯形對角線「等長」但並不互相平分！'];
+      } else if (id === 124) {
+        const ad = p1, db = p2, ab = ad + db, bc = 15, de = +(bc * ad / ab).toFixed(2);
+        const t = ad / ab;
+        const Ax = 190, Ay = 36, Bx = 80, By = 236, Cx = 320, Cy = 236;
+        const Dx = Ax + (Bx - Ax) * t, Dy = Ay + (By - Ay) * t;
+        const Ex = Ax + (Cx - Ax) * t, Ey = Ay + (Cy - Ay) * t;
+        svg = `${svgHead}
+          <polygon points="${Ax},${Ay} ${Dx},${Dy} ${Ex},${Ey}" fill="#eaeefc"/>
+          <polygon points="${Ax},${Ay} ${Bx},${By} ${Cx},${Cy}" fill="none" stroke="#141f33" stroke-width="3"/>
+          <line x1="${Dx}" y1="${Dy}" x2="${Ex}" y2="${Ey}" stroke="#c86b0d" stroke-width="3.5"/>
+          <text x="${Ax}" y="${Ay - 10}" text-anchor="middle" font-size="15" font-weight="800">A</text>
+          <text x="${Dx - 16}" y="${Dy + 5}" font-size="14" font-weight="800" fill="#c86b0d">D</text>
+          <text x="${Ex + 10}" y="${Ey + 5}" font-size="14" font-weight="800" fill="#c86b0d">E</text>
+          <text x="${Bx - 16}" y="${By + 8}" font-size="15" font-weight="800">B</text>
+          <text x="${Cx + 10}" y="${Cy + 8}" font-size="15" font-weight="800">C</text>
+          <text x="${(Dx + Ex) / 2}" y="${Dy - 8}" text-anchor="middle" font-size="14" font-weight="800" fill="#c86b0d">DE = ${de}</text>
+          <text x="${(Bx + Cx) / 2}" y="${By + 24}" text-anchor="middle" font-size="14" font-weight="800" fill="#3b4cc0">BC = ${bc}</text>
+          <rect x="355" y="48" width="222" height="176" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="466" y="80" text-anchor="middle" font-size="15.5" font-weight="800" fill="#0e7490">上比全 ＝ 中比底</text>
+          <text x="466" y="114" text-anchor="middle" font-size="15" font-weight="700">AD : AB = ${ad} : ${ab}</text>
+          <text x="466" y="144" text-anchor="middle" font-size="15" font-weight="800" fill="#c86b0d">DE = ${bc} × (${ad}/${ab}) = ${de}</text>
+          <text x="466" y="182" text-anchor="middle" font-size="13.5" fill="#c73e3a">✗ 陷阱：不可算成 ${ad}/${db}！</text>
+          <text x="466" y="208" text-anchor="middle" font-size="13.5" fill="#15803d">✓ △ADE ~ △ABC (AA)</text>
+        ${svgFoot}`;
+        formula = `DE // BC ⇒ AD : AB = DE : BC ⇒ ${ad} : ${ab} = ${de} : ${bc}`;
+        explains = ['平行線截出小三角形 △ADE 與大三角形 △ABC 相似，所以對應邊通通成比例！', `拉動 AD=${ad} 與 DB=${db}，全程長度是 AB=${ab}，因此 DE 佔 BC 的 ${ad}/${ab}。`, '全台灣最常失分陷阱：求中間線段 DE 必須用「上比全」，絕不是「上比下」！'];
+      } else if (id === 125) {
+        const k = p1, k2 = +(k * k).toFixed(2);
+        const s1 = 48, s2 = Math.min(185, s1 * k);
+        svg = `${svgHead}
+          <polygon points="64,218 ${64 + s1},218 64,${218 - s1}" fill="#bfdbfe" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="${64 + s1 / 2}" y="242" text-anchor="middle" font-size="14" font-weight="800" fill="#2563eb">邊長 1</text>
+          <text x="155" y="160" text-anchor="middle" font-size="20" font-weight="800" fill="#c86b0d">× ${k} 倍 ➔</text>
+          <polygon points="212,218 ${212 + s2},218 212,${218 - s2}" fill="#fde68a" stroke="#c86b0d" stroke-width="2.8"/>
+          <text x="${212 + s2 / 2}" y="242" text-anchor="middle" font-size="14" font-weight="800" fill="#c86b0d">邊長 ${k}</text>
+          <rect x="424" y="42" width="154" height="176" rx="14" fill="#eaeefc" stroke="#3b4cc0" stroke-width="2"/>
+          <text x="501" y="76" text-anchor="middle" font-size="15" font-weight="800" fill="#3b4cc0">相似比對照</text>
+          <text x="501" y="114" text-anchor="middle" font-size="15" font-weight="700">邊長比 = 1 : ${k}</text>
+          <text x="501" y="146" text-anchor="middle" font-size="15" font-weight="700">周長比 = 1 : ${k}</text>
+          <text x="501" y="186" text-anchor="middle" font-size="16" font-weight="800" fill="#c73e3a">面積比 = 1 : ${k2}</text>
+        ${svgFoot}`;
+        formula = `邊長比 = 1 : ${k} ｜ 周長比 = 1 : ${k} ｜ 面積比 = 1² : ${k}² = 1 : ${k2}`;
+        explains = ['相似三角形只要兩組對應角相等（AA）就成立，形狀相同、按比例 k 放大縮小！', `當邊長放大 ${k} 倍時，底變 ${k} 倍、高也變 ${k} 倍，所以面積一共放大 ${k2} 倍！`, '會考必考口訣：長度比照抄 k，面積比記得平方 k²！'];
+      } else if (id === 126) {
+        const r = p1, d = Math.min(r - 1, p2);
+        const half = Math.sqrt(r * r - d * d), full = 2 * half;
+        const Rpx = 96, cx = 195, cy = 142, dy = (d / r) * Rpx, hx = Math.sqrt(Math.max(0, Rpx * Rpx - dy * dy));
+        svg = `${svgHead}
+          <circle cx="${cx}" cy="${cy}" r="${Rpx}" fill="#f8fbff" stroke="#141f33" stroke-width="2.8"/>
+          <line x1="${cx - hx}" y1="${cy + dy}" x2="${cx + hx}" y2="${cy + dy}" stroke="#0e7490" stroke-width="4"/>
+          <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy + dy}" stroke="#3b4cc0" stroke-width="2.5"/>
+          <line x1="${cx}" y1="${cy}" x2="${cx + hx}" y2="${cy + dy}" stroke="#c86b0d" stroke-width="3"/>
+          <circle cx="${cx}" cy="${cy}" r="4.5" fill="#141f33"/>
+          <line x1="${cx + Rpx}" y1="36" x2="${cx + Rpx}" y2="248" stroke="#15803d" stroke-width="2.2" stroke-dasharray="5 3"/>
+          <line x1="${cx}" y1="${cy}" x2="${cx + Rpx}" y2="${cy}" stroke="#15803d" stroke-width="2"/>
+          <text x="${cx + hx / 2 + 8}" y="${cy + dy / 2 - 4}" font-size="14" font-weight="800" fill="#c86b0d">r=${r}</text>
+          <text x="${cx - 28}" y="${cy + dy / 2 + 4}" font-size="14" font-weight="800" fill="#3b4cc0">d=${d}</text>
+          <rect x="345" y="48" width="232" height="184" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="461" y="82" text-anchor="middle" font-size="16" font-weight="800" fill="#0e7490">弦心距垂直平分弦！</text>
+          <text x="461" y="118" text-anchor="middle" font-size="15" font-weight="700">半弦 = √(${r}² - ${d}²) = ${half.toFixed(2)}</text>
+          <text x="461" y="154" text-anchor="middle" font-size="16" font-weight="800" fill="#c86b0d">全弦長 = 2 × ${half.toFixed(2)} = ${full.toFixed(2)}</text>
+          <text x="461" y="196" text-anchor="middle" font-size="13.5" font-weight="700" fill="#15803d">綠線：圓心到切點必垂直切線 (90°)</text>
+        ${svgFoot}`;
+        formula = `半徑 r=${r}、弦心距 d=${d} ⇒ 半弦 = ${half.toFixed(2)} ⇒ 全弦長 = ${full.toFixed(2)}`;
+        explains = ['圓心到弦的垂直距離叫弦心距，它一定把弦平分成相等的兩半，形成直角三角形！', '只要連出圓心到弦端點的半徑 r，立刻用畢氏定理算出半弦長，再乘以 2 就是全弦長！', '忘記把「半弦長 × 2」是圓單元頭號粗心扣分點！'];
+      } else if (id === 127) {
+        const arcDeg = p1, pDeg = p2;
+        const cx = 215, cy = 144, R = 96;
+        const a1 = ((90 - arcDeg / 2) * Math.PI) / 180, a2 = ((90 + arcDeg / 2) * Math.PI) / 180;
+        const ap = (pDeg * Math.PI) / 180;
+        const x1 = cx + R * Math.cos(a1), y1 = cy + R * Math.sin(a1);
+        const x2 = cx + R * Math.cos(a2), y2 = cy + R * Math.sin(a2);
+        const px = cx + R * Math.cos(ap), py = cy + R * Math.sin(ap);
+        svg = `${svgHead}
+          <circle cx="${cx}" cy="${cy}" r="${R}" fill="#f8fbff" stroke="#94a3b8" stroke-width="2.4"/>
+          <path d="M ${x1} ${y1} A ${R} ${R} 0 0 1 ${x2} ${y2}" fill="none" stroke="#15803d" stroke-width="5"/>
+          <line x1="${cx}" y1="${cy}" x2="${x1}" y2="${y1}" stroke="#c86b0d" stroke-width="2.8"/>
+          <line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="#c86b0d" stroke-width="2.8"/>
+          <line x1="${px}" y1="${py}" x2="${x1}" y2="${y1}" stroke="#3b4cc0" stroke-width="2.8"/>
+          <line x1="${px}" y1="${py}" x2="${x2}" y2="${y2}" stroke="#3b4cc0" stroke-width="2.8"/>
+          <circle cx="${cx}" cy="${cy}" r="5" fill="#c86b0d"/>
+          <circle cx="${px}" cy="${py}" r="6" fill="#3b4cc0"/>
+          <text x="${cx}" y="${cy + 30}" text-anchor="middle" font-size="14" font-weight="800" fill="#c86b0d">${arcDeg}°</text>
+          <text x="${px}" y="${py - 12}" text-anchor="middle" font-size="14" font-weight="800" fill="#3b4cc0">P (${arcDeg / 2}°)</text>
+          <rect x="352" y="48" width="224" height="184" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="464" y="84" text-anchor="middle" font-size="15.5" font-weight="800" fill="#15803d">綠色所對弧 AB = ${arcDeg}°</text>
+          <text x="464" y="122" text-anchor="middle" font-size="16" font-weight="800" fill="#c86b0d">圓心角 ∠AOB = ${arcDeg}°</text>
+          <text x="464" y="158" text-anchor="middle" font-size="16" font-weight="800" fill="#3b4cc0">圓周角 ∠APB = ${arcDeg / 2}°</text>
+          <text x="464" y="200" text-anchor="middle" font-size="13.5" fill="#41516b">${arcDeg === 180 ? '★ 半圓所對圓周角恆為 90°！' : '拖動頂點 P，圓周角永遠不動！'}</text>
+        ${svgFoot}`;
+        formula = `所對弧 = ${arcDeg}° ｜ 圓心角 = ${arcDeg}° ｜ 圓周角 = ½ × ${arcDeg}° = ${arcDeg / 2}°`;
+        explains = ['圓心角頂點在圓心 O，度數＝所對弧；圓周角頂點在圓周 P，度數＝所對弧的一半！', '拖動第 2 條滑桿移動圓周頂點 P：不管 P 滑到哪裡，只要對到同一段弧，圓周角永遠是 ' + (arcDeg / 2) + '°！', '試著把弧度調到 180°（半圓），立刻驗證「直徑所對圓周角必為 90°」！'];
+      } else if (id === 128) {
+        const Ax = 210 + p1, Ay = 230 - p2, Bx = 115, By = 230, Cx = 305, Cy = 230;
+        // Centroid G
+        const Gx = (Ax + Bx + Cx) / 3, Gy = (Ay + By + Cy) / 3;
+        // Circumcenter O
+        const D = 2 * (Ax * (By - Cy) + Bx * (Cy - Ay) + Cx * (Ay - By)) || 1;
+        const Ox = ((Ax * Ax + Ay * Ay) * (By - Cy) + (Bx * Bx + By * By) * (Cy - Ay) + (Cx * Cx + Cy * Cy) * (Ay - By)) / D;
+        const Oy = ((Ax * Ax + Ay * Ay) * (Cx - Bx) + (Bx * Bx + By * By) * (Ax - Cx) + (Cx * Cx + Cy * Cy) * (Bx - Ax)) / D;
+        // Incenter I
+        const aLen = Math.hypot(Bx - Cx, By - Cy), bLen = Math.hypot(Ax - Cx, Ay - Cy), cLen = Math.hypot(Ax - Bx, Ay - By);
+        const per = aLen + bLen + cLen;
+        const Ix = (aLen * Ax + bLen * Bx + cLen * Cx) / per, Iy = (aLen * Ay + bLen * By + cLen * Cy) / per;
+        const maxSideSq = Math.max(aLen * aLen, bLen * bLen, cLen * cLen);
+        const otherSum = aLen * aLen + bLen * bLen + cLen * cLen - maxSideSq;
+        const triType = Math.abs(maxSideSq - otherSum) < 400 ? '直角三角形（外心在斜邊中點！）' : maxSideSq > otherSum ? '鈍角三角形（外心跑到外部！）' : '銳角三角形（三心皆在內部）';
+        svg = `${svgHead}
+          <polygon points="${Ax},${Ay} ${Bx},${By} ${Cx},${Cy}" fill="#f8fbff" stroke="#141f33" stroke-width="2.8"/>
+          <circle cx="${Ox}" cy="${Oy}" r="6.5" fill="#0e7490"/><text x="${Ox + 9}" y="${Oy + 4}" font-size="13" font-weight="800" fill="#0e7490">外心O</text>
+          <circle cx="${Ix}" cy="${Iy}" r="6.5" fill="#c86b0d"/><text x="${Ix + 9}" y="${Iy + 4}" font-size="13" font-weight="800" fill="#c86b0d">內心I</text>
+          <circle cx="${Gx}" cy="${Gy}" r="6.5" fill="#3b4cc0"/><text x="${Gx - 46}" y="${Gy + 4}" font-size="13" font-weight="800" fill="#3b4cc0">重心G</text>
+          <rect x="352" y="34" width="228" height="212" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="466" y="64" text-anchor="middle" font-size="14.5" font-weight="800" fill="#141f33">${triType}</text>
+          <text x="466" y="102" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0e7490">● 外心 O：中垂線 → 到三頂點等距</text>
+          <text x="466" y="140" text-anchor="middle" font-size="13.5" font-weight="700" fill="#c86b0d">● 內心 I：角平分線 → 到三邊等距</text>
+          <text x="466" y="178" text-anchor="middle" font-size="13.5" font-weight="700" fill="#3b4cc0">● 重心 G：三中線 → 2:1、面積六等分</text>
+          <text x="466" y="218" text-anchor="middle" font-size="13" fill="#41516b">拖動頂點 A 觀察外心 O 如何移動！</text>
+        ${svgFoot}`;
+        formula = triType;
+        explains = ['三心記憶口訣：「外中垂到點、內角平到邊、重中線二比一」！', '拖動頂點 A 的水平偏移與高度：銳角時三心都在裡面，鈍角時「只有外心 O 會跑出外面」！', '直角三角形最愛考：外接圓半徑 R ＝ 斜邊的一半！'];
+      } else if (id === 129) {
+        const h = p1, k = p2;
+        const toX = (x) => 300 + x * 32, toY = (y) => 170 - y * 20;
+        let path = '';
+        for (let x = h - 3.5; x <= h + 3.5; x += 0.15) {
+          const y = 0.6 * (x - h) * (x - h) + k;
+          if (y > 7.5 || y < -6) continue;
+          path += (path ? ' L ' : 'M ') + `${toX(x).toFixed(1)} ${toY(y).toFixed(1)}`;
+        }
+        svg = `${svgHead}
+          <line x1="60" y1="${toY(0)}" x2="540" y2="${toY(0)}" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="300" y1="22" x2="300" y2="256" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="${toX(h)}" y1="26" x2="${toX(h)}" y2="250" stroke="#c86b0d" stroke-width="2" stroke-dasharray="5 4"/>
+          <path d="${path}" fill="none" stroke="#3b4cc0" stroke-width="3.5"/>
+          <circle cx="${toX(h)}" cy="${toY(k)}" r="8" fill="#c86b0d"/>
+          <text x="${toX(h) + 12}" y="${toY(k) + 5}" font-size="15" font-weight="800" fill="#c86b0d">頂點 (${h}, ${k})</text>
+          <text x="${toX(h)}" y="266" text-anchor="middle" font-size="13.5" font-weight="700" fill="#c86b0d">對稱軸 x = ${h}</text>
+        ${svgFoot}`;
+        formula = `y = a(x ${h >= 0 ? '- ' + h : '+ ' + Math.abs(h)})² ${k >= 0 ? '+ ' + k : '- ' + Math.abs(k)}  ⇒  頂點 (${h}, ${k})、對稱軸 x = ${h}`;
+        explains = ['頂點式 y = a(x - h)² + k 讓你一眼讀出頂點 (h, k) 與對稱軸 x = h！', `把 h=${h}、k=${k} 拖動平移，整條拋物線形狀完全不變，只跟著頂點上下左右跑！`, '必檢迷思：y = (x + 3)² 的頂點是 (-3, 0) 不是 (+3, 0)，因為讓括號等於 0 的是 x = -3！'];
+      } else if (id === 130) {
+        const a = p1 === 0 ? 1 : p1, rEnd = p2;
+        const f = (x) => a * (x - 1) * (x - 1) + (a > 0 ? 1 : 6);
+        const toX = (x) => 220 + x * 46, toY = (y) => 210 - y * 16;
+        let path = '', seg = '';
+        for (let x = -2; x <= 5; x += 0.15) {
+          const y = f(x);
+          if (y < -4 || y > 12) continue;
+          const pt = `${toX(x).toFixed(1)} ${toY(y).toFixed(1)}`;
+          path += (path ? ' L ' : 'M ') + pt;
+          if (x >= 0 && x <= rEnd) seg += (seg ? ' L ' : 'M ') + pt;
+        }
+        const vals = [0, 1 <= rEnd ? 1 : 0, rEnd].map((x) => ({ x, y: f(x) }));
+        const minPt = vals.reduce((m, c) => c.y < m.y ? c : m), maxPt = vals.reduce((m, c) => c.y > m.y ? c : m);
+        svg = `${svgHead}
+          <rect x="${toX(0)}" y="24" width="${toX(rEnd) - toX(0)}" height="220" fill="#fef1e1" opacity="0.55"/>
+          <line x1="60" y1="${toY(0)}" x2="540" y2="${toY(0)}" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="${toX(0)}" y1="24" x2="${toX(0)}" y2="246" stroke="#94a3b8" stroke-width="2"/>
+          <path d="${path}" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>
+          <path d="${seg}" fill="none" stroke="#3b4cc0" stroke-width="4"/>
+          <circle cx="${toX(minPt.x)}" cy="${toY(minPt.y)}" r="7" fill="#15803d"/>
+          <circle cx="${toX(maxPt.x)}" cy="${toY(maxPt.y)}" r="7" fill="#c73e3a"/>
+          <text x="440" y="54" text-anchor="middle" font-size="14.5" font-weight="800" fill="#c86b0d">限定範圍 0 ≤ x ≤ ${rEnd}</text>
+          <text x="440" y="84" text-anchor="middle" font-size="14.5" font-weight="800" fill="#c73e3a">最大值 = ${maxPt.y}（在 x=${maxPt.x}）</text>
+          <text x="440" y="114" text-anchor="middle" font-size="14.5" font-weight="800" fill="#15803d">最小值 = ${minPt.y}（在 x=${minPt.x}）</text>
+        ${svgFoot}`;
+        formula = `範圍 0 ≤ x ≤ ${rEnd}：最大值 ${maxPt.y}（x=${maxPt.x}）、最小值 ${minPt.y}（x=${minPt.x}）`;
+        explains = ['a > 0 開口向上（頂點為最小值）；a < 0 開口向下（頂點為最大值）。', '黃色區塊是限定範圍 [0, ' + rEnd + ']，只有實線部分有效，極值必發生在頂點或左右端點！', '會考高頻陷阱：題目有限制範圍時，一定要檢查頂點有沒有落在範圍裡面！'];
+      } else if (id === 131) {
+        const pct = p1 / 100, r = p2, h = 5;
+        const rectW = 70 + pct * 190;
+        const latArea = (2 * r * h).toFixed(0), totArea = (2 * r * r + 2 * r * h).toFixed(0);
+        svg = `${svgHead}
+          <circle cx="150" cy="64" r="${22 + r * 3}" fill="#bfdbfe" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="150" y="69" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">底 πr²</text>
+          <rect x="${150 - rectW / 2}" y="108" width="${rectW}" height="82" rx="${(1 - pct) * 18}" fill="#fde68a" stroke="#c86b0d" stroke-width="2.5"/>
+          <text x="150" y="144" text-anchor="middle" font-size="14" font-weight="800" fill="#92400e">側面寬 = 2πr = ${2 * r}π</text>
+          <text x="150" y="168" text-anchor="middle" font-size="13" fill="#92400e">高 h = ${h}</text>
+          <circle cx="150" cy="232" r="${22 + r * 3}" fill="#bfdbfe" stroke="#2563eb" stroke-width="2.5"/>
+          <text x="150" y="237" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">底 πr²</text>
+          <rect x="330" y="54" width="244" height="172" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="452" y="88" text-anchor="middle" font-size="16" font-weight="800" fill="#3b4cc0">圓柱表面積拆解 (r=${r}, h=${h})</text>
+          <text x="452" y="124" text-anchor="middle" font-size="14.5" font-weight="700" fill="#2563eb">兩底面積 = 2 × ${r}²π = ${2 * r * r}π</text>
+          <text x="452" y="156" text-anchor="middle" font-size="14.5" font-weight="700" fill="#c86b0d">側面積 = 2π(${r})(${h}) = ${latArea}π</text>
+          <text x="452" y="194" text-anchor="middle" font-size="16.5" font-weight="800" fill="#15803d">總表面積 = ${totArea}π</text>
+        ${svgFoot}`;
+        formula = `表面積 = 2×底面積 + 底周長×高 = ${2 * r * r}π + ${latArea}π = ${totArea}π`;
+        explains = ['把立體柱體剪開攤平，側面就是一個長方形，寬度剛好等於底面周長！', '拖動展開進度滑桿，觀察圓柱側面如何攤平成寬 2πr、高 h 的長方形。', '記得柱體有「上下兩個底面」，算表面積最常少算其中一個底面！'];
+      } else if (id === 132) {
+        const out = p1;
+        const arr = [3, 3, 4, 5, out];
+        const mean = arr.reduce((a, b) => a + b, 0) / 5;
+        const med = arr[2];
+        const toX = (v) => 64 + (v / 52) * 470;
+        let dots = '';
+        arr.forEach((v, i) => {
+          dots += `<circle cx="${toX(v)}" cy="${i === 1 ? 128 : 154}" r="9" fill="${i === 4 ? '#c73e3a' : '#3b4cc0'}"/>`;
+          dots += `<text x="${toX(v)}" y="${i === 1 ? 112 : 184}" text-anchor="middle" font-size="13.5" font-weight="800" fill="${i === 4 ? '#c73e3a' : '#141f33'}">${v}</text>`;
+        });
+        svg = `${svgHead}
+          <line x1="56" y1="154" x2="550" y2="154" stroke="#64748b" stroke-width="2.5"/>
+          ${dots}
+          <line x1="${toX(med)}" y1="62" x2="${toX(med)}" y2="210" stroke="#15803d" stroke-width="3"/>
+          <text x="${toX(med) + 8}" y="76" font-size="14.5" font-weight="800" fill="#15803d">中位數 = ${med}（穩如泰山！）</text>
+          <line x1="${toX(mean)}" y1="88" x2="${toX(mean)}" y2="225" stroke="#c86b0d" stroke-width="3" stroke-dasharray="5 3"/>
+          <text x="${toX(mean)}" y="246" text-anchor="middle" font-size="15" font-weight="800" fill="#c86b0d">平均數 = ${mean.toFixed(1)}（被極端值拉走！）</text>
+          <text x="300" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="#41516b">資料（已排序）：[ ${arr.join(' , ')} ] ｜ 眾數 = 3</text>
+        ${svgFoot}`;
+        formula = `平均數 = ${mean.toFixed(1)} ｜ 中位數 = ${med} ｜ 眾數 = 3`;
+        explains = ['平均數看總和、中位數看排序後正中間、眾數看出現在最多次的數！', `把紅色極端值從 6 拉到 ${out}：橘色平均數立刻被大幅拉右，但綠色中位數完全不動！`, '求中位數第一鐵律：一定要先「由小到大排序」，沒排序直接挑中間一定錯！'];
+      } else if (id === 133) {
+        const q2 = p1, iqr = p2;
+        const q1 = Math.max(25, q2 - Math.round(iqr * 0.6)), q3 = Math.min(92, q1 + iqr);
+        const minV = Math.max(10, q1 - 15), maxV = Math.min(100, q3 + 12);
+        const toX = (v) => 55 + v * 4.9;
+        svg = `${svgHead}
+          <line x1="55" y1="210" x2="545" y2="210" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="${toX(minV)}" y1="130" x2="${toX(q1)}" y2="130" stroke="#141f33" stroke-width="3"/>
+          <line x1="${toX(q3)}" y1="130" x2="${toX(maxV)}" y2="130" stroke="#141f33" stroke-width="3"/>
+          <line x1="${toX(minV)}" y1="106" x2="${toX(minV)}" y2="154" stroke="#141f33" stroke-width="3"/>
+          <line x1="${toX(maxV)}" y1="106" x2="${toX(maxV)}" y2="154" stroke="#141f33" stroke-width="3"/>
+          <rect x="${toX(q1)}" y="96" width="${toX(q3) - toX(q1)}" height="68" fill="#eaeefc" stroke="#3b4cc0" stroke-width="3"/>
+          <line x1="${toX(q2)}" y1="96" x2="${toX(q2)}" y2="164" stroke="#c86b0d" stroke-width="4"/>
+          <text x="${(toX(minV) + toX(q1)) / 2}" y="120" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0e7490">25%</text>
+          <text x="${(toX(q1) + toX(q2)) / 2}" y="135" text-anchor="middle" font-size="12.5" font-weight="800" fill="#3b4cc0">25%</text>
+          <text x="${(toX(q2) + toX(q3)) / 2}" y="135" text-anchor="middle" font-size="12.5" font-weight="800" fill="#3b4cc0">25%</text>
+          <text x="${(toX(q3) + toX(maxV)) / 2}" y="120" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0e7490">25%</text>
+          <text x="${toX(minV)}" y="182" text-anchor="middle" font-size="13" font-weight="700">Min=${minV}</text>
+          <text x="${toX(q1)}" y="182" text-anchor="middle" font-size="13" font-weight="800" fill="#3b4cc0">Q1=${q1}</text>
+          <text x="${toX(q2)}" y="84" text-anchor="middle" font-size="14" font-weight="800" fill="#c86b0d">Q2=${q2}</text>
+          <text x="${toX(q3)}" y="182" text-anchor="middle" font-size="13" font-weight="800" fill="#3b4cc0">Q3=${q3}</text>
+          <text x="${toX(maxV)}" y="182" text-anchor="middle" font-size="13" font-weight="700">Max=${maxV}</text>
+          <text x="300" y="42" text-anchor="middle" font-size="16" font-weight="800" fill="#15803d">四分位距 IQR = Q3 - Q1 = ${q3} - ${q1} = ${q3 - q1} ｜ 全距 = ${maxV - minV}</text>
+          <text x="300" y="246" text-anchor="middle" font-size="14" font-weight="700" fill="#c73e3a">⚠️ 每段永遠都是 25% 人數！格子較寬只代表分數較分散，不代表人較多！</text>
+        ${svgFoot}`;
+        formula = `IQR = Q3 - Q1 = ${q3 - q1}（涵蓋中間 50% 學生）｜ 全距 = ${maxV - minV}`;
+        explains = ['盒狀圖用五個關鍵數（Min、Q1、Q2、Q3、Max）把全班資料切成 4 等份，每份各 25%！', '四分位距 IQR = Q3 - Q1 衡量中間 50% 資料的離散程度，不受極端高分低分影響。', '會考最愛考觀念題：比較兩區間誰「人數多」？答案是每段都一樣 25%，不能看寬度猜人數！'];
+      } else if (id === 134) {
+        const red = p1, white = 6 - red, tot = 6, noRep = p2 === 1;
+        const tot2 = noRep ? tot - 1 : tot, red2 = noRep ? Math.max(0, red - 1) : red;
+        const num = red * red2, den = tot * tot2, g = gcd(num, den);
+        svg = `${svgHead}
+          <text x="300" y="34" text-anchor="middle" font-size="16.5" font-weight="800" fill="${noRep ? '#c73e3a' : '#0e7490'}">袋中 ${red} 紅 ${white} 白（共 6 球）｜ ${noRep ? '取後不放回（分母變 5！）' : '取後放回（分母仍是 6）'}</text>
+          <circle cx="80" cy="145" r="24" fill="#eaeefc" stroke="#3b4cc0" stroke-width="2.5"/><text x="80" y="150" text-anchor="middle" font-size="14" font-weight="800" fill="#3b4cc0">起點</text>
+          <line x1="104" y1="138" x2="240" y2="90" stroke="#c73e3a" stroke-width="3"/>
+          <line x1="104" y1="152" x2="240" y2="200" stroke="#64748b" stroke-width="2.5"/>
+          <rect x="240" y="70" width="94" height="40" rx="10" fill="#fdeceb" stroke="#c73e3a" stroke-width="2"/><text x="287" y="96" text-anchor="middle" font-size="14" font-weight="800" fill="#b91c1c">第1抽紅 ${red}/${tot}</text>
+          <rect x="240" y="180" width="94" height="40" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><text x="287" y="206" text-anchor="middle" font-size="14" font-weight="700">第1抽白 ${white}/${tot}</text>
+          <line x1="334" y1="90" x2="430" y2="76" stroke="#c73e3a" stroke-width="3"/>
+          <line x1="334" y1="90" x2="430" y2="128" stroke="#64748b" stroke-width="2"/>
+          <rect x="430" y="56" width="142" height="40" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/><text x="501" y="81" text-anchor="middle" font-size="14" font-weight="800" fill="#15803d">第2抽紅 ${red2}/${tot2}</text>
+          <rect x="430" y="108" width="142" height="38" rx="10" fill="#f1f5f9" stroke="#94a3b8"/><text x="501" y="132" text-anchor="middle" font-size="13.5">第2抽白 ${white}/${tot2}</text>
+          <text x="300" y="252" text-anchor="middle" font-size="16" font-weight="800" fill="#3b4cc0">連抽兩紅機率 = (${red}/${tot}) × (${red2}/${tot2}) = ${num}/${den} ${num > 0 ? `= ${num / g}/${den / g}` : '= 0'}</text>
+        ${svgFoot}`;
+        formula = `連抽 2 紅 = (${red}/${tot}) × (${red2}/${tot2}) = ${num > 0 ? `${num / g}/${den / g}` : '0'}`;
+        explains = ['樹狀圖把每次抽球的分支清楚畫出來，沿著路徑把機率「相乘」就能算出事件機率！', `切換放回／不放回：不放回時第二抽總球數變成 ${tot2}、紅球變成 ${red2}，機率截然不同！`, '若只有 1 顆紅球且「取後不放回」，連抽兩紅機率直接是 0！'];
+      } else {
+        const s = Math.max(1, Math.min(4, Math.round(p1)));
+        const isGeo = p2 === 1;
+        const boxes = isGeo
+          ? ['1. 圈條件與標圖', '2. 連輔助線／找相似', '3. 寫清判定依據', '4. 檢驗合理性與單位']
+          : ['1. 圈已知與單位', '2. 設未知數 x 列式', '3. 分步求解寫過程', '4. 代回驗算合理性'];
+        let flow = '';
+        boxes.forEach((b, i) => {
+          const active = i + 1 === s, done = i + 1 < s;
+          const x = 32 + i * 140;
+          flow += `<rect x="${x}" y="82" width="122" height="92" rx="12" fill="${active ? '#3b4cc0' : done ? '#dcfce7' : '#f1f5f9'}" stroke="${active ? '#2d3b9e' : done ? '#15803d' : '#cbd5e1'}" stroke-width="2.5"/>`;
+          flow += `<text x="${x + 61}" y="124" text-anchor="middle" font-size="13.5" font-weight="800" fill="${active ? '#fff' : done ? '#15803d' : '#41516b'}">${b.slice(0, 6)}</text>`;
+          flow += `<text x="${x + 61}" y="148" text-anchor="middle" font-size="12.5" font-weight="700" fill="${active ? '#e0e7ff' : '#64748b'}">${b.slice(6)}</text>`;
+          if (i < 3) flow += `<text x="${x + 131}" y="134" text-anchor="middle" font-size="18" font-weight="800" fill="#c86b0d">➜</text>`;
+        });
+        svg = `${svgHead}
+          <text x="300" y="42" text-anchor="middle" font-size="17" font-weight="800" fill="#3b4cc0">會考非選滿分 4 步驟（${isGeo ? '幾何證明題型' : '生活素養代數題型'}）</text>
+          ${flow}
+          <rect x="44" y="200" width="512" height="52" rx="12" fill="#fef1e1" stroke="#c86b0d" stroke-width="2"/>
+          <text x="300" y="232" text-anchor="middle" font-size="14.5" font-weight="800" fill="#9a3412">目前焦點第 ${s} 步：${['先標出題目給的每個數字、角度與單位！', isGeo ? '連半徑、作高或平行線，找到 AA 相似或畢氏直角！' : '清楚寫出「設 x 為…」與聯立／二次方程式！', isGeo ? '每步註明理由（如 ∵DE//BC ∴∠ADE=∠B，AA 相似）！' : '完整呈現化簡計算，不要跳步寫神祕答案！', '檢查答案是否為正數、整數、符合題目範圍並寫清單位！'][s - 1]}</text>
+        ${svgFoot}`;
+        formula = `第 ${s} 步／共 4 步：${boxes[s - 1]}`;
+        explains = ['會考非選採 0～3 分評分：有正確策略拿 1 分、過程微瑕拿 2 分、推論完整無誤拿滿分 3 分！', '切換代數／幾何模式與步驟滑桿，養成考前固定檢查清單習慣。', '就算最後算錯一點點，只要設未知數與列式／推論依據寫清楚，依然能保住大部分分數！'];
+      }
+
+      return { svg, formula, explains };
+    }
+
+    // =========================================================================
+    // Home List Rendering
+    // =========================================================================
+    function renderUnitGrid() {
+      const q = (st.query || '').trim().toLowerCase();
+      const filtered = UNITS.filter((u) => {
+        if (st.gradeFilter !== 'all' && String(u.grade) !== st.gradeFilter) return false;
+        if (!q) return true;
+        const hay = `${u.title} ${u.summary} ${u.misconception} ${(u.keywords || []).join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      });
+      dom.unitGrid.innerHTML = '';
+      if (!filtered.length) {
+        dom.unitGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--ink-muted);padding:24px;">找不到符合的國中數學單元，試試其他關鍵詞吧！</p>';
+        return;
+      }
+      filtered.forEach((u) => {
+        const card = document.createElement('article');
+        card.className = 'unit-card';
+        const gLbl = u.grade === 7 ? '國一（7年級）' : u.grade === 8 ? '國二（8年級）' : '國三（9年級）';
+        card.innerHTML = `
+          <div class="unit-card-head">
+            <span class="grade-tag g${u.grade}">${gLbl}</span>
+            <span style="font-size:0.78rem;font-weight:700;color:var(--accent);">▶ 互動動畫</span>
+          </div>
+          <h3>${esc(u.title)}</h3>
+          <p>${esc(u.summary)}</p>
+          <div class="unit-miscon-mini">⚠️ ${esc(u.misconception)}</div>
+        `;
+        card.addEventListener('click', () => openUnit(u.id));
+        dom.unitGrid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // Lab Rendering & Interactive Controls
+    // =========================================================================
+    function stopAutoAnim() {
+      if (st.animTimer) {
+        clearInterval(st.animTimer);
+        st.animTimer = null;
+      }
+      if (dom.playAnimBtn) dom.playAnimBtn.textContent = '▶ 自動演示動畫';
+    }
+
+    function renderLabScene() {
+      if (!st.activeUnit) return;
+      const { svg, formula, explains } = renderUnitScene(st.activeUnit.id, st.p1, st.p2, st.step);
+      dom.svgStage.innerHTML = svg;
+      dom.formulaBar.textContent = formula;
+      dom.stepExplain.textContent = explains[st.step] || st.activeUnit.summary;
+      dom.stepTabs.querySelectorAll('.step-tab').forEach((btn) => {
+        btn.classList.toggle('is-active', Number(btn.dataset.step) === st.step);
+      });
+    }
+
+    function buildControls(unit) {
+      const spec = LAB_SPECS[unit.id] || LAB_SPECS[100];
+      st.p1 = spec.c1[4];
+      st.p2 = spec.c2[4];
+      dom.controlsHost.innerHTML = '';
+
+      const makeRow = (cfg, key) => {
+        const [label, min, max, stepVal] = cfg;
+        const row = document.createElement('div');
+        row.className = 'ctrl-row';
+        const valSpan = document.createElement('span');
+        valSpan.className = 'ctrl-val';
+        const fmtVal = (v) => unit.id === 123 && key === 'p1' ? QUAD_NAMES[v] : String(v);
+        valSpan.textContent = fmtVal(st[key]);
+
+        const head = document.createElement('div');
+        head.className = 'ctrl-head';
+        head.innerHTML = `<span>${esc(label)}</span>`;
+        head.appendChild(valSpan);
+
+        const wrap = document.createElement('div');
+        wrap.className = 'ctrl-slider-wrap';
+        const minus = document.createElement('button');
+        minus.type = 'button'; minus.className = 'mini-step-btn'; minus.textContent = '−';
+        const range = document.createElement('input');
+        range.type = 'range'; range.min = min; range.max = max; range.step = stepVal; range.value = st[key];
+        const plus = document.createElement('button');
+        plus.type = 'button'; plus.className = 'mini-step-btn'; plus.textContent = '+';
+
+        const update = (nv) => {
+          const clamped = Math.max(min, Math.min(max, +(nv).toFixed(2)));
+          st[key] = clamped;
+          range.value = clamped;
+          valSpan.textContent = fmtVal(clamped);
+          renderLabScene();
+        };
+        range.addEventListener('input', () => update(Number(range.value)));
+        minus.addEventListener('click', () => { stopAutoAnim(); update(st[key] - stepVal); });
+        plus.addEventListener('click', () => { stopAutoAnim(); update(st[key] + stepVal); });
+
+        wrap.append(minus, range, plus);
+        row.append(head, wrap);
+        dom.controlsHost.appendChild(row);
+      };
+
+      makeRow(spec.c1, 'p1');
+      if (spec.c2[1] !== spec.c2[2]) makeRow(spec.c2, 'p2');
+
+      // Quiz
+      dom.quizQuestion.textContent = spec.q;
+      dom.quizOptions.innerHTML = '';
+      dom.quizFeedback.classList.add('is-hidden');
+      spec.opts.forEach((optText, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'quiz-opt';
+        b.textContent = `${['A', 'B', 'C'][i]}. ${optText}`;
+        b.addEventListener('click', () => {
+          dom.quizOptions.querySelectorAll('.quiz-opt').forEach((x, idx) => {
+            x.classList.remove('is-ok', 'is-no');
+            if (idx === spec.ans) x.classList.add('is-ok');
+            else if (idx === i) x.classList.add('is-no');
+          });
+          dom.quizFeedback.classList.remove('is-hidden');
+          dom.quizFeedback.textContent = (i === spec.ans ? '✅ 答對了！' : '💡 再看仔細喔：') + spec.exp;
+        });
+        dom.quizOptions.appendChild(b);
+      });
+    }
+
+    function openUnit(unitId) {
+      stopAutoAnim();
+      const idx = UNITS.findIndex((u) => u.id === Number(unitId));
+      if (idx < 0) return;
+      const unit = UNITS[idx];
+      st.activeUnit = unit;
+      st.step = 0;
+
+      dom.homeView.classList.add('is-hidden');
+      dom.labView.classList.remove('is-hidden');
+      dom.labGradeTag.className = `grade-tag g${unit.grade}`;
+      dom.labGradeTag.textContent = unit.grade === 7 ? '國一（7年級）' : unit.grade === 8 ? '國二（8年級）' : '國三（9年級）';
+      dom.labTitle.textContent = unit.title;
+      dom.labExampleText.textContent = `📌 範例：${unit.example}`;
+      dom.labMisconText.textContent = unit.misconception;
+      dom.unitCounter.textContent = `國中第 ${idx + 1} / ${UNITS.length} 單元`;
+      dom.prevUnitBtn.disabled = idx === 0;
+      dom.nextUnitBtn.disabled = idx === UNITS.length - 1;
+
+      buildControls(unit);
+      renderLabScene();
+
+      // Update embedded send bar & notify parent drawer for 1-9 ladder bar
+      if (isEmbedded) {
+        dom.tutorSendBar.classList.add('is-visible');
+        dom.tutorSendTitle.textContent = `✨ 目前圖解：國中 ${unit.grade} 年級「${unit.title}」`;
+        dom.tutorSendMiscon.textContent = `⚠️ 迷思提醒：${unit.misconception}`;
+        try {
+          window.parent.postMessage({ type: 'JH_MATH_WORDS_UNIT_CHANGED', unitId: unit.id, grade: unit.grade }, '*');
+        } catch (_) {}
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showHome() {
+      stopAutoAnim();
+      st.activeUnit = null;
+      dom.labView.classList.add('is-hidden');
+      dom.homeView.classList.remove('is-hidden');
+      if (isEmbedded) {
+        dom.tutorSendBar.classList.remove('is-visible');
+        try {
+          window.parent.postMessage({ type: 'JH_MATH_WORDS_UNIT_CHANGED', unitId: -1, grade: null }, '*');
+        } catch (_) {}
+      }
+    }
+
+    function buildJuniorHighCanvasPrompt(unit) {
+      return [
+        `你是「台灣國中 ${unit.grade} 年級數學視覺化互動教練」（繁體中文、台灣國中 108 課綱與會考用語）。`,
+        `請針對國中 ${unit.grade} 年級核心觀念「${unit.title}」打造一個免費 Gemini Canvas 4 關卡互動圖解動畫網頁，一步步引導我徹底弄懂（嚴禁一次給答案）：`,
+        `- 📘 核心定義：${unit.summary}`,
+        `- 📌 代表範例：${unit.example}`,
+        `- ⚠️ 必檢常見迷思：「${unit.misconception}」→ 請在第 1 關先用彩色靜態 SVG 圖形確認我沒有掉進這個誤解！`,
+        '',
+        '【Gemini Canvas 圖形必顯示 4 大鐵律】',
+        '1. 務必在本次回覆中「實際輸出」完整可執行的 ```html 單一 HTML 網頁程式碼（以 `<!DOCTYPE html>` 開頭、`</html>` 結尾，≤220 行，不連任何外部 CDN）。',
+        '2. 首幀靜態 `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" style="display:block;width:100%;max-width:640px;height:auto;background:#fff;border-radius:12px;">` 立即有彩色圖解（藍＝已知、橘＝焦點、綠＝答對；字體 ≥18px），嚴禁用 `document.createElement` 建立 SVG。',
+        '3. 內建 4 關鎖定互動分頁（找線索→動畫推導→破迷思辨析→會考小挑戰）與「▶ 播放」「↻ 重播」「💡 提示」按鈕，答對本關才解鎖下一關！',
+        '4. 先用 2 句話打招呼並點出本單元關鍵，緊接著立刻輸出完整 ```html ... ``` 程式碼讓我點「預覽（Preview）」開始學習！'
+      ].join('\n');
+    }
+
+    function openPromptDialog() {
+      if (!st.activeUnit) return;
+      dom.promptText.value = buildJuniorHighCanvasPrompt(st.activeUnit);
+      dom.promptDlg.showModal();
+    }
+
+    function emitSendToTutor() {
+      if (!isEmbedded || !st.activeUnit) return;
+      stopAutoAnim();
+      const u = st.activeUnit;
+      window.parent.postMessage({
+        type: 'MATH_WORDS_SEND_TO_TUTOR',
+        payload: {
+          id: u.id,
+          grade: u.grade,
+          title: u.title,
+          term: u.title,
+          summary: u.summary,
+          misconception: u.misconception,
+          example: u.example,
+        },
+      }, '*');
+    }
+
+    // Event wiring
+    dom.gradePills.querySelectorAll('.pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        st.gradeFilter = btn.dataset.g || 'all';
+        dom.gradePills.querySelectorAll('.pill-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+        renderUnitGrid();
+      });
+    });
+    dom.searchBox.addEventListener('input', () => {
+      st.query = dom.searchBox.value;
+      renderUnitGrid();
+    });
+    dom.backListBtn.addEventListener('click', showHome);
+    dom.stepTabs.querySelectorAll('.step-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        st.step = Number(btn.dataset.step) || 0;
+        renderLabScene();
+      });
+    });
+    dom.playAnimBtn.addEventListener('click', () => {
+      if (st.animTimer) { stopAutoAnim(); return; }
+      if (!st.activeUnit) return;
+      const spec = LAB_SPECS[st.activeUnit.id] || LAB_SPECS[100];
+      const [_, min, max, stepVal] = spec.c1;
+      dom.playAnimBtn.textContent = '⏹️ 停止演示';
+      let dir = 1;
+      st.animTimer = setInterval(() => {
+        let nv = +(st.p1 + dir * stepVal).toFixed(2);
+        if (nv > max) { nv = max - stepVal; dir = -1; }
+        if (nv < min) { nv = min + stepVal; dir = 1; }
+        st.p1 = nv;
+        const firstRange = dom.controlsHost.querySelector('input[type="range"]');
+        const firstVal = dom.controlsHost.querySelector('.ctrl-val');
+        if (firstRange) firstRange.value = nv;
+        if (firstVal) firstVal.textContent = st.activeUnit.id === 123 ? QUAD_NAMES[nv] : String(nv);
+        renderLabScene();
+      }, 650);
+    });
+    dom.resetParamBtn.addEventListener('click', () => {
+      stopAutoAnim();
+      if (st.activeUnit) { buildControls(st.activeUnit); renderLabScene(); }
+    });
+    dom.prevUnitBtn.addEventListener('click', () => {
+      if (!st.activeUnit) return;
+      const idx = UNITS.findIndex((u) => u.id === st.activeUnit.id);
+      if (idx > 0) openUnit(UNITS[idx - 1].id);
+    });
+    dom.nextUnitBtn.addEventListener('click', () => {
+      if (!st.activeUnit) return;
+      const idx = UNITS.findIndex((u) => u.id === st.activeUnit.id);
+      if (idx >= 0 && idx < UNITS.length - 1) openUnit(UNITS[idx + 1].id);
+    });
+    dom.openPromptDlgBtn.addEventListener('click', openPromptDialog);
+    dom.tutorBarGeminiBtn.addEventListener('click', openPromptDialog);
+    dom.tutorSendBtn.addEventListener('click', emitSendToTutor);
+    dom.closeDlgBtn.addEventListener('click', () => dom.promptDlg.close());
+    dom.copyPromptOnlyBtn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(dom.promptText.value); } catch (_) { dom.promptText.select(); document.execCommand('copy'); }
+      dom.copyPromptOnlyBtn.textContent = '✅ 已複製！';
+      setTimeout(() => { dom.copyPromptOnlyBtn.textContent = '📋 僅複製指令'; }, 1600);
+    });
+    dom.copyLaunchGeminiBtn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(dom.promptText.value); } catch (_) { dom.promptText.select(); document.execCommand('copy'); }
+      window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer');
+    });
+
+    // Parent Drawer postMessage Bridge
+    window.addEventListener('message', (ev) => {
+      const msg = ev && ev.data;
+      if (!msg || typeof msg !== 'object') return;
+      if (msg.type === 'JH_MATH_WORDS_SYNC') {
+        if (msg.theme) document.documentElement.dataset.tutorTheme = msg.theme;
+        if (msg.stop) { stopAutoAnim(); return; }
+        if (Number.isInteger(msg.unitId) && msg.unitId >= 100) {
+          openUnit(msg.unitId);
+        } else if (Number.isInteger(msg.grade) && msg.grade >= 7 && msg.grade <= 9) {
+          showHome();
+          st.gradeFilter = String(msg.grade);
+          dom.gradePills.querySelectorAll('.pill-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.g === st.gradeFilter));
+          if (typeof msg.query === 'string') { st.query = msg.query; dom.searchBox.value = msg.query; }
+          renderUnitGrid();
+        } else if (msg.showHome) {
+          showHome();
+        }
+      }
+    });
+
+    // Init theme from localStorage when opened standalone
+    try {
+      const t = localStorage.getItem('sh_tutor_color_theme_v1') || localStorage.getItem('jh_tutor_color_theme_v1');
+      if (t) document.documentElement.dataset.tutorTheme = t === 'mint' || t === 'contrast' ? t : 'paper';
+    } catch (_) {}
+
+    renderUnitGrid();
+    if (isEmbedded) {
+      window.parent.postMessage({ type: 'JH_MATH_WORDS_READY' }, '*');
+    }
+  })();
+  </script>
+</body>
+</html>
